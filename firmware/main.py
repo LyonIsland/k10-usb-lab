@@ -1,0 +1,171 @@
+"""Forme K10 project entry point. Keep USB/BLE polling active after startup."""
+# The packer enables this only for programs that request an AP at power-on.
+import os
+import json
+
+_guard = 'k1001_camera_audio.pending'
+_report = 'k1001_camera_probe.json'
+def _record(stage, **details):
+    result = {'stage': stage}
+    result.update(details)
+    with open(_report + '.tmp', 'w') as out:
+        out.write(json.dumps(result))
+    os.rename(_report + '.tmp', _report)
+    print('K10_CAMERA_BOOT', result)
+    return result
+
+_camera_trial = _guard not in os.listdir()
+_camera_pending = None
+if _camera_trial:
+    # If startup aborts before live frames and the AP are ready, use Wi-Fi priority on the next boot.
+    with open(_guard, 'w') as pending:
+        pending.write('1')
+    stage = 'before_wifi_init'
+    cold_native = None
+    started = False
+    try:
+        _record(stage)
+        import project_program as trial_program
+        from k10_base import Camera
+        cold_native = Camera()
+        cold_native.cam = trial_program.SingleBufferDriver(cold_native.cam)
+        cold_native.init()
+        started = True
+        stage = 'before_wifi_capture'
+        _record(stage)
+        first = cold_native.camera_capture()
+        if not isinstance(first, (bytes, bytearray, memoryview)) or len(first) != trial_program.FRAME_BYTES:
+            raise ValueError('Incomplete camera frame')
+        _record('before_wifi_frame_ok', size=len(first))
+        del first
+        _camera_pending = cold_native
+
+        class BootCameraBridge(trial_program.CameraBridge):
+            def start(self):
+                global _camera_pending
+                if _camera_pending is None:
+                    return super().start()
+                self.native = _camera_pending
+                _camera_pending = None
+
+        trial_program.CameraBridge = BootCameraBridge
+    except Exception as error:
+        _record(stage + '_failed', error=str(error))
+        if started and cold_native is not None:
+            try:
+                cold_native.cam.deinit()
+            except Exception:
+                pass
+    cold_native = None
+    import gc
+    gc.collect()
+
+EARLY_AP = True
+if EARLY_AP:
+    startup_ap = None
+    startup_ap_error = None
+    try:
+        import network
+        interface = getattr(network, "AP_IF", None)
+        if interface is None:
+            interface = network.WLAN.IF_AP
+        startup_ap = network.WLAN(interface)
+    except Exception as error:
+        startup_ap_error = "%s %s" % (type(error).__name__, error)
+        if _camera_trial and _camera_pending is not None:
+            _record('wifi_init_failed_after_camera_frame', error=startup_ap_error)
+            # The one-shot marker was consumed. A fresh boot restores Wi-Fi priority.
+            import machine
+            machine.reset()
+
+
+class DeferredAudio:
+    def __init__(self, factory):
+        self._factory = factory
+        self._device = None
+
+    def __getattr__(self, name):
+        if name.startswith('__'):
+            raise AttributeError(name)
+        if self._device is None:
+            self._device = self._factory()
+        return getattr(self._device, name)
+
+
+def load_peripherals():
+    import k10_base
+    speaker, mic = k10_base.Speaker, k10_base.Mic
+    # The vendor module constructs both singletons at import time. Only these
+    # two no-argument constructions need to be deferred in the camera build.
+    try:
+        k10_base.Speaker = lambda: DeferredAudio(speaker)
+        k10_base.Mic = lambda: DeferredAudio(mic)
+        import unihiker_k10
+        from unihiker_k10 import _unihiker_k10 as devices
+    finally:
+        k10_base.Speaker, k10_base.Mic = speaker, mic
+    # Preserve the public constructors for callers requesting a new device.
+    devices.Speaker, devices.Mic = speaker, mic
+    unihiker_k10.Speaker, unihiker_k10.Mic = speaker, mic
+
+load_peripherals()
+from forme_k10 import Board, emit, run
+
+
+
+class ProjectBoard(Board):
+    def __init__(self):
+        Board.__init__(self)
+        if EARLY_AP:
+            self.startup_ap = startup_ap
+            self.startup_ap_error = startup_ap_error
+        self.camera_boot_confirmed = False
+        self.project_tick = None
+        try:
+            import project_program
+            project_program.on_boot(self)
+            self.project_tick = getattr(project_program, "on_tick", None)
+        except Exception as error:
+            emit({"type": "startup_error", "error": str(error)})
+
+    def tick(self):
+        Board.tick(self)
+        if self.project_tick:
+            try:
+                self.project_tick(self)
+                state = self._camera_web
+                if not self.camera_boot_confirmed and state.portal_ready() and state.latest is not None:
+                    self.camera_boot_confirmed = True
+                    if _guard in os.listdir():
+                        os.remove(_guard)
+                    emit({'type': 'camera_http_ready', 'frame_bytes': len(state.latest)})
+            except Exception as error:
+                self.project_tick = None
+                emit({"type": "project_tick_error", "error": str(error)})
+
+    def capabilities(self, params):
+        result = Board.capabilities(self, params)
+        import k10_base
+        result['mic_methods'] = dir(k10_base.Mic)
+        result['speaker_methods'] = dir(k10_base.Speaker)
+        return result
+
+    def probe(self, params):
+        result = Board.probe(self, params)
+        import time
+        state = getattr(self, '_camera_web', None)
+        try:
+            with open(_report) as src:
+                report = json.loads(src.read(512))
+        except (ValueError, OSError):
+            report = {'stage': 'not_run'}
+        fresh = bool(state and state.latest is not None and time.ticks_diff(time.ticks_ms(), state.frame_at) < 1500)
+        report.update({'boot': 'camera_first' if _camera_trial else 'wifi_first',
+                       'ap': bool(state and state.portal_ready()), 'lan': state.ip if state else '',
+                       'fresh_frame': fresh, 'audio_startup': 'deferred'})
+        result['camera_boot_report'] = report
+        result["startup_program"] = "k10-usb-lab-camera-audio"
+        return result
+
+
+run(ProjectBoard())
