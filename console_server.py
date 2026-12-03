@@ -52,7 +52,7 @@ class Console:
         self.ota_package = None
         self.ota_cached = None
         self.ota_checked = 0
-        self.folder = k10.LOCAL / ('console-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S'))
+        self.folder = k10.LOCAL / ('console-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S') + '-' + secrets.token_hex(4))
         self.folder.mkdir(parents=True)
         self.logfile = (self.folder / 'serial.log').open('a', encoding='utf8', buffering=1)
         self.samples = (self.folder / 'metrics.jsonl').open('a', encoding='utf8', buffering=1)
@@ -129,7 +129,8 @@ class Console:
         return result
 
     def submit(self, action, package=None):
-        allowed = {'pause', 'resume', 'gc', 'sensors', 'benchmark', 'restart', 'snapshot', 'experiments', 'ota_update', 'ota_rollback'}
+        allowed = {'pause', 'resume', 'gc', 'sensors', 'benchmark', 'restart', 'snapshot', 'experiments',
+                   'ota_update', 'ota_rollback', 'display_1s', 'display_2s', 'display_off'}
         if action not in allowed:
             raise ValueError('Unsupported action')
         with self.lock:
@@ -162,6 +163,9 @@ class Console:
             elif action in ('gc', 'sensors', 'benchmark'):
                 method = {'gc': 'lab_gc', 'sensors': 'sensors', 'benchmark': 'lab_benchmark'}[action]
                 row['result'], row['latency_ms'], _ = self.rpc(method)
+            elif action in ('display_1s', 'display_2s', 'display_off'):
+                row['result'], row['latency_ms'], _ = self.rpc('lab_display', params={
+                    'enabled': action != 'display_off', 'interval_ms': 1000 if action == 'display_1s' else 2000})
             elif action == 'restart':
                 row['result'], row['latency_ms'], _ = self.rpc('lab_restart')
                 self.close_port()
@@ -211,7 +215,9 @@ class Console:
                     data, latency, received = self.rpc('lab_status')
                     if not data.get('lab_version'):
                         raise RuntimeError('Install lab telemetry first')
+                    sensor_data, sensor_latency, _ = self.rpc('sensors')
                     sample = {'time': time.time(), 'latency_ms': latency, 'rx_bytes': received, **data}
+                    sample.update(sensors=sensor_data, sensor_latency_ms=sensor_latency)
                     with self.lock:
                         self.latest = sample
                         self.last_seen = sample['time']
@@ -296,11 +302,18 @@ def handler(console, allowed_hosts):
                 return self.reply(200, console.state())
             if path == '/api/experiments':
                 return self.reply(200, experiment_results())
+            if path == '/api/feature-memory':
+                try:
+                    report = json.loads((k10.LOCAL / 'feature-memory-latest.json').read_text(encoding='utf8'))
+                except (OSError, ValueError):
+                    report = None
+                return self.reply(200, report)
             if path == '/api/ota/status':
                 return self.reply(200, console.ota_state())
             assets = {'/': ('index.html', 'text/html; charset=utf-8'),
                       '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
                       '/ota.js': ('ota.js', 'text/javascript; charset=utf-8'),
+                      '/sensors.js': ('sensors.js', 'text/javascript; charset=utf-8'),
                       '/style.css': ('style.css', 'text/css; charset=utf-8')}
             if path in assets:
                 filename, mime = assets[path]

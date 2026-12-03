@@ -70,6 +70,14 @@ class ConsoleTests(unittest.TestCase):
         self.assertTrue(self.console.paused)
         self.assertIsNone(self.console.busy)
 
+    def test_two_sessions_in_same_second_keep_separate_evidence(self):
+        other = console_server.Console('mock', paused=True)
+        try:
+            self.assertNotEqual(other.folder, self.console.folder)
+        finally:
+            other.logfile.close()
+            other.samples.close()
+
     def test_http_control_and_file_boundaries(self):
         hosts = set()
         server = ThreadingHTTPServer(('127.0.0.1', 0), console_server.handler(self.console, hosts))
