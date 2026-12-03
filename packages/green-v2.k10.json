@@ -1,0 +1,17 @@
+{
+  "manifest": {
+    "format": 1,
+    "version": "green-v2",
+    "entry": "app.py",
+    "files": [
+      {
+        "name": "app.py",
+        "size": 728,
+        "sha256": "f977e9316b46117974b18fa9445a99b628911b42d1e1cd8d9404381cc07e73e2"
+      }
+    ]
+  },
+  "contents": {
+    "app.py": "IiIiT1RBIGRlbW8gdjI6IHF1aWV0IGdyZWVuIHB1bHNlLCBkcml2ZW4gYnkgbm9uYmxvY2tpbmcgdGlja3MuIiIiCmltcG9ydCB0aW1lClZFUlNJT04gPSAnZ3JlZW4tdjInCmxhc3RfY2hhbmdlID0gTm9uZQpvbiA9IEZhbHNlCnRyYW5zaXRpb25zID0gMAoKZGVmIHN0YXJ0KGJvYXJkKToKICAgIGJvYXJkLnJnYih7J2NvbG9yJzogJyMwMGNjNjYnLCAnYnJpZ2h0bmVzcyc6IDJ9KQogICAgYm9hcmQudGV4dCh7J3RleHQnOiAnT1RBIGdyZWVuLXYyXG5XaS1GaSB1cGRhdGUgaXMgcnVubmluZycsICdmb250X3NpemUnOiAyNH0pCgpkZWYgdGljayhib2FyZCwgbm93KToKICAgIGdsb2JhbCBsYXN0X2NoYW5nZSwgb24sIHRyYW5zaXRpb25zCiAgICBpZiBsYXN0X2NoYW5nZSBpcyBOb25lIG9yIHRpbWUudGlja3NfZGlmZihub3csIGxhc3RfY2hhbmdlKSA+PSAxMDAwOgogICAgICAgIGxhc3RfY2hhbmdlID0gbm93CiAgICAgICAgb24gPSBub3Qgb24KICAgICAgICB0cmFuc2l0aW9ucyArPSAxCiAgICAgICAgYm9hcmQucmdiKHsnY29sb3InOiAnIzAwY2M2NicgaWYgb24gZWxzZSAnIzAwMDAwMCcsICdicmlnaHRuZXNzJzogMn0pCgpkZWYgc3RhdHVzKCk6CiAgICByZXR1cm4geyd2ZXJzaW9uJzogVkVSU0lPTiwgJ2JlaGF2aW9yJzogJ2dyZWVuIHB1bHNlIGV2ZXJ5IDFzJywgJ29uJzogb24sICd0cmFuc2l0aW9ucyc6IHRyYW5zaXRpb25zLCAnYXVkaW8nOiAnZGlzYWJsZWQnfQo="
+  }
+}

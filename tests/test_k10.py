@@ -107,7 +107,10 @@ class Transfer(unittest.TestCase):
                 cwd = os.getcwd()
                 try:
                     os.chdir(board)
-                    exec(args[6], {})
+                    # MicroPython replaces an existing destination on rename;
+                    # Windows CPython os.rename does not. Emulate the board.
+                    with patch('os.rename', os.replace):
+                        exec(args[6], {})
                 finally:
                     os.chdir(cwd)
 
