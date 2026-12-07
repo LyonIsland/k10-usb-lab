@@ -1,0 +1,37 @@
+{
+  "evidence_only": true,
+  "manifest": {
+    "format": 1,
+    "version": "sensor-av-inputs-20261207T224301-198",
+    "entry": "app.py",
+    "files": [
+      {
+        "name": "app.py",
+        "size": 15256,
+        "sha256": "6da98badaf32ecaec7ba0256f35dd0d126bda1d453dd0d1813f5aeeac6133b6a"
+      },
+      {
+        "name": "audio.py",
+        "size": 5155,
+        "sha256": "6414de0f71afda9a3980f93531cd0ed03ae339d60c265fcc432bb88ee06f1520"
+      },
+      {
+        "name": "inputs.py",
+        "size": 3236,
+        "sha256": "200f210c8058e0c470a849a130ee7b766f684665409b5324454ffdae83586536"
+      },
+      {
+        "name": "profiles.py",
+        "size": 822,
+        "sha256": "c0f9cca961bec5e2990b4705cd9ff8cd4f0445faf8087626bb7c18b5deccb14b"
+      },
+      {
+        "name": "settings.py",
+        "size": 81,
+        "sha256": "ac92c832ebe5ee277d6d5e7e61b58cb3167e7d1ae1991f42c92ae917ea1cc516"
+      }
+    ]
+  },
+  "original_package_sha256": "9820a5cec639f9040351f680dbda751d3b4998760d973aaec3f3c1274c2f538e",
+  "note": "历史试运行清单。使用交接包中的源码和验证脚本重新打包，可为本轮生成新配置。"
+}

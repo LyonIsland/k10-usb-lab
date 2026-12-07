@@ -5,6 +5,7 @@ PROFILES = {
     'microphone': (False, True, 150, 1100, 0),
     'camera_stress': (True, False, 120, 500, 420),
     'audio_camera': (True, True, 175, 1100, 1150),
+    'audio_camera_inputs': (True, True, 175, 1100, 1150),
     'camera': (True, False, 160, 1000, 780),
     'climate': (False, False, 160, 1100, 0),
     'light': (False, False, 160, 1100, 0),
@@ -17,5 +18,7 @@ INPUT_GROUPS = {
     'light': ('light',),
     'accelerometer': ('acceleration',),
     'buttons': ('buttons',),
+    'microphone': (),
+    'audio_camera': (),
 }
 DEFAULT_INPUTS = ('climate', 'light', 'acceleration', 'buttons')

@@ -15,15 +15,16 @@ from threading import Event, Thread
 import time
 
 from apps.sensor_lab.profiles import DEFAULT_INPUTS, INPUT_GROUPS, PROFILES
+from apps.sensor_lab.audio import RATE, SAMPLES_PER_BLOCK
 from input_audio_receiver import AudioReceiver
 from ota_client import Client, ROOT, build_package
 
 
 ALL_PROFILES = ('climate', 'light', 'accelerometer', 'buttons', 'controls', 'microphone',
-                'camera_stress', 'audio_camera', 'camera')
+                'camera_stress', 'audio_camera', 'audio_camera_inputs', 'camera')
 FRAME_BYTES = 160 * 120 * 2
 DURATIONS = {name: 12 for name in INPUT_GROUPS}
-DURATIONS.update(controls=22, microphone=25, camera_stress=30, camera=30, audio_camera=40)
+DURATIONS.update(controls=22, microphone=25, camera_stress=30, camera=30, audio_camera=40, audio_camera_inputs=40)
 
 
 def now():
@@ -100,29 +101,32 @@ def deploy(client, package):
     raise RuntimeError('Unreachable upload state')
 
 
-def make_package(profile, folder, stamp):
+def make_package(profile, folder, stamp, media_trace='', i2s_after_wifi=False):
     source = ROOT / 'apps/sensor_lab'
     package_folder = folder / 'source'
     package_folder.mkdir()
     for path in source.glob('*.py'):
         shutil.copyfile(path, package_folder / path.name)
     token = secrets.token_hex(16) if PROFILES[profile][1] else ''
-    settings = 'PROFILE = %r\nAUDIO_TOKEN = %r\n' % (profile, token)
+    settings = ('PROFILE = %r\nAUDIO_TOKEN = %r\nMEDIA_TRACE = %r\nI2S_AFTER_WIFI = %r\n'
+                % (profile, token, media_trace, i2s_after_wifi))
     (package_folder / 'settings.py').write_text(settings, encoding='utf8')
     if token:
         write_json(folder / 'receiver.json', {'audio_token': token})
-    package = build_package(package_folder, 'sensor-%s-%s' % (profile.replace('_', '-'), stamp))
+    version_profile = 'av-inputs' if profile == 'audio_camera_inputs' else profile.replace('_', '-')
+    package = build_package(package_folder, 'sensor-%s-%s' % (version_profile, stamp))
     write_json(folder / 'package.json', package)
     return package
 
 
 @contextmanager
-def collect_audio(host, token):
+def collect_audio(host, token, cursor=0):
     if not token:
         yield None
         return
     stop = Event()
     receiver = AudioReceiver(host, token)
+    receiver.cursor = cursor
     worker = Thread(target=receiver.run, args=(stop,), daemon=True)
     worker.start()
     try:
@@ -132,11 +136,15 @@ def collect_audio(host, token):
         worker.join(5)
 
 
-def sample(host, profile, folder, seconds, frames=True, initial=None, audio_token=''):
+def sample(host, profile, folder, seconds, frames=True, initial=None, audio_token='', frame_limit=12):
     rows, images, bursts = [], [], []
-    deadline = time.monotonic() + seconds
+    if audio_token and initial is None:
+        initial, _ = get_state(host)
+    cursor = (initial.get('audio_capture') or {}).get('blocks', 0) if initial else 0
+    started = time.monotonic()
+    deadline = started + seconds
     camera, microphone, *_ = PROFILES[profile]
-    with (folder / 'samples.jsonl').open('w', encoding='utf8', buffering=1) as output, collect_audio(host, audio_token) as audio:
+    with (folder / 'samples.jsonl').open('w', encoding='utf8', buffering=1) as output, collect_audio(host, audio_token, cursor) as audio:
         while time.monotonic() < deadline:
             row = {'time': now()}
             try:
@@ -148,7 +156,7 @@ def sample(host, profile, folder, seconds, frames=True, initial=None, audio_toke
             except (OSError, RuntimeError, ValueError, http.client.HTTPException) as exc:
                 row['error'] = str(exc)
             state = row.get('state', {}).get('status', {})
-            if camera and frames and not state.get('paused') and len(images) < 12:
+            if camera and frames and not state.get('paused') and (frame_limit is None or len(images) < frame_limit):
                 request_count = 2 if profile == 'camera_stress' and len(bursts) < 4 else 1
                 if request_count == 2:
                     with ThreadPoolExecutor(max_workers=request_count) as pool:
@@ -166,6 +174,8 @@ def sample(host, profile, folder, seconds, frames=True, initial=None, audio_toke
     first = good[0] if good else {}
     initial = initial or first
     start, end = initial.get('status', {}), last.get('status', {})
+    board_seconds = max(0, last.get('uptime_ms', 0) - initial.get('uptime_ms', 0)) / 1000
+    host_seconds = max(time.monotonic() - started, .001)
     names = INPUT_GROUPS.get(profile, DEFAULT_INPUTS) + (('mic',) if microphone else ())
     counts = {name: end.get('counts', {}).get(name, 0) for name in names}
     ranges = {}
@@ -199,19 +209,32 @@ def sample(host, profile, folder, seconds, frames=True, initial=None, audio_toke
                         'values_in_hardware_ranges': ranges_valid,
                         'no_new_sensor_errors': bool(good) and not last.get('initialization_errors') and not any(error_delta.values()),
                         'screen_update_reported': bool(end.get('lcd')),
-                        'rgb_output_reported': last.get('rgb') is not None}
+                        'rgb_output_reported': bool(good) and (last.get('rgb_enabled') is False or last.get('rgb') is not None)}
+    report['host_observed_seconds'] = round(host_seconds, 3)
+    report['board_observed_seconds'] = round(board_seconds, 3)
+    report['timing_us'] = last.get('timing_us') or {}
+    if camera:
+        report['board_capture_fps'] = round(report['frames_advanced'] / board_seconds, 3) if board_seconds else None
+        report['host_received_fps'] = round(report['host_frames_ok'] / host_seconds, 3)
     if microphone:
         report['checks']['mic_reads_nonzero'] = any(last.get('mic_max') or [])
         report['audio_startup_error'] = last.get('audio_error')
     if audio is not None:
         stats = audio.status()
         report['audio'] = stats
+        captured = max(0, (last.get('audio_capture') or {}).get('blocks', 0) - cursor)
+        board_pcm_seconds = captured * SAMPLES_PER_BLOCK / RATE
+        report['board_audio_window'] = {'blocks': captured, 'pcm_seconds': round(board_pcm_seconds, 3),
+                                        'elapsed_seconds': round(board_seconds, 3)}
         report['checks']['stereo_pcm_on_host'] = stats['blocks'] >= 10 and all(stats['peak'])
         report['checks']['audio_continuity'] = (
             report['checks']['stereo_pcm_on_host'] and not stats['missing_blocks'] and not stats['detected_resets']
             and stats['observed_span_s'] > 0
             and stats['nominal_pcm_seconds'] >= .90 * stats['observed_span_s']
             and stats['max_capture_gap_ms'] <= 240)
+        report['checks']['board_audio_continuity'] = bool(board_seconds and board_pcm_seconds >= .95 * board_seconds)
+        report['checks']['interactive_audio_delivery'] = (report['checks']['audio_continuity'] and
+                                                          stats['max_network_gap_ms'] <= 300)
     if camera and frames:
         report['checks']['fresh_frame_path'] = (report['frames_advanced'] > 0 and
                                                report['host_frames_ok'] >= 3 and
@@ -248,7 +271,55 @@ def check_rollback(client, target, folder, stamp):
     return {'passed': False, 'reason': 'The intentional failure unexpectedly started'}
 
 
-def run(host, profiles, collect_seconds=None, resilience=False):
+def audio_gate(sampled, with_camera):
+    required = ['continued_polling', 'all_inputs_advanced', 'values_in_hardware_ranges', 'no_new_sensor_errors',
+                'audio_continuity', 'board_audio_continuity', 'stereo_pcm_on_host']
+    if with_camera:
+        required.append('fresh_frame_path')
+    return all(sampled['checks'].get(name) for name in required)
+
+
+def missing_media_prerequisite(profile, qualified):
+    if PROFILES[profile][0] and 'microphone' not in qualified:
+        return 'The microphone-only qualification must pass first'
+    if profile == 'audio_camera_inputs' and 'audio_camera' not in qualified:
+        return 'The camera and microphone qualification must pass before adding inputs'
+
+
+def qualify_audio(client, host, profile, folder, package, seconds, entry):
+    camera = PROFILES[profile][0]
+    target = package['manifest']['version']
+    trial = client.deploy(package, trial_only=True)['after']
+    entry['trial'] = trial
+    token = json.loads((folder / 'receiver.json').read_text())['audio_token']
+    screening = folder / 'trial-window'
+    screening.mkdir()
+    try:
+        # OTA status/confirmation hashes resident files. Measure input after
+        # that traffic and the initial transfer queue have drained.
+        time.sleep(3)
+        initial = sample(host, profile, screening, 20, audio_token=token, frame_limit=None)
+        entry['short_trial'] = initial
+        write_json(screening / 'result.json', initial)
+        if not audio_gate(initial, camera):
+            entry['qualification_passed'] = False
+            return initial
+        client.confirm_trial(trial)
+        time.sleep(3)
+        result = sample(host, profile, folder, seconds, audio_token=token, frame_limit=None)
+        entry['qualification_passed'] = audio_gate(result, camera)
+        return result
+    finally:
+        if not entry.get('qualification_passed'):
+            try:
+                current = client.status()
+                if current.get('active_version') == target:
+                    entry['restored_version'] = client.rollback()['after']['active_version']
+            except (OSError, RuntimeError, ValueError, http.client.HTTPException) as exc:
+                entry['restore_error'] = str(exc)
+
+
+def run(host, profiles, collect_seconds=None, resilience=False, qualify_seconds=None):
     stamp = datetime.now().astimezone().strftime('%Y%m%dT%H%M%S%f')
     version_stamp = stamp[:15] + '-' + stamp[-3:]
     folder = ROOT / '.local/sensor-lab' / stamp
@@ -257,6 +328,7 @@ def run(host, profiles, collect_seconds=None, resilience=False):
     report = {'time': now(), 'transport': 'Wi-Fi HTTP OTA; USB not opened',
               'host': host, 'profiles': {}, 'completed': False}
     c = Client(host)
+    qualified_media = set()
     try:
         initial_status = c.status()
         report['initial_version'] = initial_status['running_version']
@@ -273,6 +345,16 @@ def run(host, profiles, collect_seconds=None, resilience=False):
                 log.mkdir()
                 entry = report['profiles'][profile] = {}
                 try:
+                    if qualify_seconds is not None and PROFILES[profile][1]:
+                        missing = missing_media_prerequisite(profile, qualified_media)
+                        if missing:
+                            entry['skipped'] = missing
+                            continue
+                        package = make_package(profile, log, version_stamp)
+                        entry.update(qualify_audio(c, host, profile, log, package, qualify_seconds, entry))
+                        if entry['qualification_passed']:
+                            qualified_media.add(profile)
+                        continue
                     package = make_package(profile, log, version_stamp)
                     board = deploy(c, package)
                     entry.update(version=board['running_version'], ota_confirmed=not board['pending'],
@@ -291,7 +373,7 @@ def run(host, profiles, collect_seconds=None, resilience=False):
                 except (OSError, RuntimeError, ValueError, http.client.HTTPException) as exc:
                     entry['error'] = str(exc)
                 finally:
-                    print('RESULT', profile, json.dumps({k: entry[k] for k in ('checks', 'error', 'reboot', 'rollback') if k in entry}), flush=True)
+                    print('RESULT', profile, json.dumps({k: entry[k] for k in ('checks', 'qualification_passed', 'skipped', 'error', 'reboot', 'rollback') if k in entry}), flush=True)
                     write_json(log / 'result.json', entry)
                     write_json(folder / 'summary.json', report)
         report['completed'] = True
@@ -313,5 +395,7 @@ if __name__ == '__main__':
     parser.add_argument('--observe-seconds', type=int, choices=range(10, 301),
                         help='Collect physical input events using the currently installed sensor profile')
     parser.add_argument('--resilience', action='store_true', help='Also verify restart and intentional OTA rollback')
+    parser.add_argument('--qualify-audio', type=int, metavar='SECONDS', choices=range(30, 301),
+                        help='Check audio continuity in trial first, then run a sustained test; microphone precedes combined profiles')
     args = parser.parse_args()
-    run(args.host, tuple(args.profile or ALL_PROFILES), args.observe_seconds, args.resilience)
+    run(args.host, tuple(args.profile or ALL_PROFILES), args.observe_seconds, args.resilience, args.qualify_audio)

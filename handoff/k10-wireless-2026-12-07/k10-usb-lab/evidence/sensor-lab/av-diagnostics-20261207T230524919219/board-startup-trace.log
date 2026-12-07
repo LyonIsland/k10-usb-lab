@@ -1,0 +1,12 @@
+20261207T230524919219
+start 122880B 0ms
+camera_init 122880B 0ms
+camera_prime 90112B 3404ms
+camera_ready 90112B 3404ms
+network prepare queued False 9216B 0ms
+network secure_start queued False 9216B 0ms
+network address queued False 7680B 0ms
+network ready connecting False 7168B 0ms
+network ready connected True 2304B 0ms
+i2s_init 2048B 0ms
+i2s_unavailable 2048B 0ms Less than 24 KiB contiguous DMA before I2S

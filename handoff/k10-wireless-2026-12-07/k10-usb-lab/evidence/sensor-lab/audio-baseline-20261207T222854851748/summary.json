@@ -1,0 +1,352 @@
+{
+  "host": "192.0.2.1",
+  "transport": "Wi-Fi HTTP OTA and audio pull",
+  "before": {
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+      "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661",
+      "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707"
+    },
+    "core_integrity": true,
+    "active_version": "voice-face-ab-20261207T170257",
+    "last_error": null,
+    "app_tick_us": null,
+    "protocol": 1,
+    "previous_version": "sensor-controls-20261207T164953-062",
+    "app_ticks": 0,
+    "active_slot": "b",
+    "tick_budget_ms": 200,
+    "application": {},
+    "upload_in_progress": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "boot_id": "7ed38b87396eca78",
+    "healthy": false,
+    "pending": false,
+    "core_ready": true,
+    "running_version": null
+  },
+  "qualification_passed": false,
+  "trial": {
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+      "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661",
+      "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707"
+    },
+    "core_integrity": true,
+    "active_version": "sensor-microphone-20261207T222854-748",
+    "last_error": null,
+    "app_tick_us": 14252,
+    "protocol": 1,
+    "previous_version": "voice-face-ab-20261207T170257",
+    "app_ticks": 50,
+    "active_slot": "a",
+    "tick_budget_ms": 1500,
+    "application": {
+      "lcd": true,
+      "profile": "microphone",
+      "counts": {
+        "mic": 44
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "upload_in_progress": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "boot_id": "7b7085d682a7eac4",
+    "healthy": true,
+    "pending": true,
+    "core_ready": true,
+    "running_version": "sensor-microphone-20261207T222854-748"
+  },
+  "sample": {
+    "polls_ok": 15,
+    "polls_total": 15,
+    "http_errors": [],
+    "counters": {
+      "mic": 334
+    },
+    "advances": {
+      "mic": 283
+    },
+    "ranges": {
+      "mic": [
+        [
+          117,
+          1321
+        ],
+        [
+          113,
+          1400
+        ]
+      ]
+    },
+    "error_delta": {},
+    "mode_history": [
+      "normal",
+      "sound"
+    ],
+    "events": [
+      [
+        3544,
+        "output",
+        "normal"
+      ],
+      [
+        4933,
+        "output",
+        "sound"
+      ],
+      [
+        6492,
+        "output",
+        "normal"
+      ],
+      [
+        10608,
+        "output",
+        "sound"
+      ],
+      [
+        11694,
+        "output",
+        "normal"
+      ],
+      [
+        22955,
+        "output",
+        "sound"
+      ],
+      [
+        25483,
+        "output",
+        "normal"
+      ]
+    ],
+    "pool_dma_min_b": 11264,
+    "pool_python_min_b": 7233952,
+    "mic_max": [
+      2286,
+      2183
+    ],
+    "frames_advanced": 0,
+    "host_frames_ok": 0,
+    "host_frame_requests": 0,
+    "unique_frame_digests": 0,
+    "simultaneous_frame_rounds": [],
+    "last_state": {
+      "baseline": {},
+      "dma_b": [
+        122880,
+        106496,
+        11264
+      ],
+      "audio_capture": {
+        "i2s_read_count": 744,
+        "i2s_read_max_us": 1292,
+        "elapsed_ms": 30163,
+        "blocks": 334,
+        "max_interval_ms": 989,
+        "max_poll_gap_ms": 1327,
+        "buffered_bytes": 3072
+      },
+      "values": {
+        "mic": [
+          215,
+          167
+        ]
+      },
+      "output_modes": [
+        "normal",
+        "sound"
+      ],
+      "status": {
+        "lcd": true,
+        "profile": "microphone",
+        "counts": {
+          "mic": 334
+        },
+        "mode": "normal",
+        "frames": 0,
+        "scenario": "sensor-lab",
+        "paused": false
+      },
+      "uptime_ms": 30108,
+      "timing_us": {
+        "audio_send": [
+          293,
+          349875,
+          2675
+        ],
+        "i2s_init": [
+          1,
+          2910785,
+          2910785
+        ],
+        "output": [
+          115,
+          19409,
+          1445
+        ],
+        "tick": [
+          405,
+          6299493,
+          790276
+        ],
+        "i2s_collect": [
+          405,
+          6131307,
+          789456
+        ],
+        "audio_response": [
+          48,
+          15959567,
+          1054180
+        ],
+        "screen_update": [
+          14,
+          223947,
+          203029
+        ]
+      },
+      "python_free_b": 7503648,
+      "sample_period_ms": 150,
+      "events": [
+        [
+          3544,
+          "output",
+          "normal"
+        ],
+        [
+          4933,
+          "output",
+          "sound"
+        ],
+        [
+          6492,
+          "output",
+          "normal"
+        ],
+        [
+          10608,
+          "output",
+          "sound"
+        ],
+        [
+          11694,
+          "output",
+          "normal"
+        ],
+        [
+          22955,
+          "output",
+          "sound"
+        ],
+        [
+          25483,
+          "output",
+          "normal"
+        ]
+      ],
+      "rgb": [
+        6,
+        3,
+        0
+      ],
+      "frame_period_ms": 0,
+      "mic_max": [
+        2286,
+        2183
+      ],
+      "errors": {},
+      "audio_error": null,
+      "capture_ms": null,
+      "initialization_errors": {}
+    },
+    "checks": {
+      "continued_polling": true,
+      "all_inputs_advanced": true,
+      "values_in_hardware_ranges": true,
+      "no_new_sensor_errors": true,
+      "screen_update_reported": true,
+      "rgb_output_reported": true,
+      "mic_reads_nonzero": true,
+      "stereo_pcm_on_host": true,
+      "audio_continuity": false
+    },
+    "audio_startup_error": null,
+    "audio": {
+      "blocks": 312,
+      "bytes": 1277952,
+      "last_seq": 316,
+      "missing_blocks": 2,
+      "detected_resets": 0,
+      "max_capture_gap_ms": 989,
+      "max_adjacent_capture_gap_ms": 989,
+      "max_network_gap_ms": 1108,
+      "nominal_pcm_seconds": 19.968,
+      "observed_span_s": 20.407,
+      "peak": [
+        2286,
+        2183
+      ],
+      "payload_sha256": "b6a6c4cd6832f9c221b0da4ac441d0bfb617e2cbe0a5619092b31c13bcdd8dcb",
+      "last_errors": []
+    }
+  },
+  "final_status": {
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+      "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661",
+      "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707"
+    },
+    "core_integrity": true,
+    "active_version": "voice-face-ab-20261207T170257",
+    "last_error": "User requested rollback",
+    "app_tick_us": 40,
+    "protocol": 1,
+    "previous_version": null,
+    "app_ticks": 130,
+    "active_slot": "b",
+    "tick_budget_ms": 1500,
+    "application": {
+      "commands_rendered": 0,
+      "asr_ready": false,
+      "lcd_ready": true,
+      "scenario": "voice-face",
+      "dma_before_after_voice": [],
+      "last_command_id": null,
+      "mode": "wifi-update",
+      "expression": "ready"
+    },
+    "upload_in_progress": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "boot_id": "9d273a9c812ae894",
+    "healthy": true,
+    "pending": false,
+    "core_ready": true,
+    "running_version": "voice-face-ab-20261207T170257"
+  }
+}

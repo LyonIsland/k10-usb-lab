@@ -15,7 +15,7 @@
 ```sh
 python ota_client.py status --host <板屏的LAN地址>
 python validate_sensor_lab.py --host <板屏的LAN地址> --profile climate
-python validate_sensor_lab.py --host <板屏的LAN地址> --profile camera --profile microphone --profile audio_camera
+python validate_sensor_lab.py --host <板屏的LAN地址> --profile microphone --profile audio_camera --profile audio_camera_inputs --qualify-audio 90
 python validate_wifi_transport.py --host <板屏的LAN地址> --camera
 ```
 
@@ -27,7 +27,7 @@ python validate_wifi_transport.py --host <板屏的LAN地址> --camera
 | 按键和联动 | `--profile buttons`、`--profile controls` | A/B 低有效，短按须跨两次采样。用 `--observe-seconds 30` 或更长时间记录动作 |
 | 相机 | `--profile camera`、`--profile camera_stress` | 160×120 RGB565 单缓冲，浏览器从 `/camera` 读取 `/frame`。并发档对两路 HTTP 取帧 |
 | 双麦克风 | `--profile microphone` | `StereoCapture` 分块采样；接收器用序号、时间戳和字节数检查丢块、实际速率及间隔 |
-| 音视频加传感器 | `--profile audio_camera` | 视频、立体声和低带宽输入同跑，检查 DMA、帧与音频连续性。只有实测通过的组合可作为后续默认值 |
+| 音视频加传感器 | `--profile audio_camera_inputs` | 视频、立体声和低带宽输入同跑，检查 DMA、帧与音频连续性。只有实测通过的组合可作为后续默认值 |
 | 无线传输与恢复 | `validate_wifi_transport.py` | 断开 HTTP、重复块、错序、校验失败、取消、写入中重启、确认后重启和回滚；`--camera` 在准备传输期间顺带读帧 |
 
 可复用板端文件在 [sensor_lab](../apps/sensor_lab/)，包括 `inputs.py`、`audio.py`、`profiles.py` 和 `app.py`。每轮生成的 `settings.py` 选定组合。电脑端在 [input_audio_receiver.py](../input_audio_receiver.py)，可通过本机浏览器播放最近的 WAV；浏览器页面源码位于 `firmware/project_program.py` 和对应接收器内。分析电脑回放时要取本轮音频配置 `receiver.json`。电脑主动请求板上的帧和 PCM 块；让 K10 主动上传视频时复用 [camera_push](../apps/camera_push/) 与 [camera_relay.py](../camera_relay.py)。
@@ -92,3 +92,35 @@ Mac 和 K10 接入同一个手机热点。K10 配网成功后以板屏 LAN 地�
 [实物联动观察](sensor-lab/20261207T165806039826/summary.json)取得 36/36 次状态回包，事件环记录到 `tilt`、A 按下/松开并暂停、B 按下/松开并切换手动状态。暂停优先级更高，所以该顺序下输出继续保持 `paused`。观察窗口里的环境光约 337–342，未记录到 `dark`，遮光联动保留为待复测。温湿度没有新增错误，启动累计仍有一条 AHT20 忙超时。
 
 实板测试结束后已用 Wi-Fi 将语音表情应用重新部署为 B 的已确认版本 `voice-face-ab-20261207T170257`。现场按 RST 再按 B，屏幕进入 `LISTENING`。试运行包和读回记录见 [语音应用恢复](voice-face/after-sensor-campaign/summary.json)。
+
+## 2026-12-07 夜间双麦连续性排查
+
+再次从 A 模式连接本机所在局域网。应用仍经 Wi-Fi 部署。重新编排为 `microphone` 单项、相机加双麦、相机加双麦再加低带宽输入。只有双麦单项通过短试运行和持续观测，才进入相机组合。使用 [课堂输入规范](../INPUT_STANDARD.md) 中的命令复测。
+
+| 改动 | 实板发现 | 复用结论 |
+| --- | --- | --- |
+| I²S 改用可轮询的非阻塞流读取 | 20.407 秒收 312 块，对应 19.968 秒 PCM；缺 2 块，最大相邻采集间隔 989 ms。单次 I²S 读取最长约 1.3 ms。 | 改善吞吐，连续性仍失败。见 [首轮](sensor-lab/audio-baseline-20261207T222854851748/summary.json)。 |
+| 固定大小的采集环形缓冲 | 做数据拼接时，板上 MicroPython 的 `bytes.join` 对 `memoryview` 操作导致音频请求关闭，板端采集计数持续增加。 | 改用 `bytearray` 明确组包，并新增序号、覆盖范围和打包测试。见 [封包兼容性故障](sensor-lab/20261207T223310096128/summary.json)。 |
+| 修复封包并热身后测 | 短测收到 323 块、零缺块，最大采集间隔 177 ms。70 秒持续测试中，电脑收到的 988 块序号连续；板端观察 69.371 秒只产生 62.848 秒的 PCM，最长相邻采集间隔 828 ms。 | 序号连续只覆盖已经入环的数据；仍要比较板端时间和实际采集样本数。持续资格失败，程序恢复原已确认应用。见 [长测](sensor-lab/20261207T223606269931/summary.json)。 |
+| 复用 HTTP 响应缓冲，纯媒体档关闭灯光输出，屏幕只在地址变化时更新 | 90 秒测试收 1,403 块，零序号缺块，无重启。板端 88.992 秒产生 88.704 秒 PCM，最低连续 DMA 11,264 B。主机测得相邻采集块最大间隔 209 ms，网络到达最大间隔 1,374 ms。 | 本轮双麦连续采集和缓冲接收达标。主机到达抖动仍高，低延时互动需另测。随后才增加相机。见 [双麦与组合验收](sensor-lab/20261207T224301888198/summary.json)。 |
+| 连续性通过后叠加相机 | 组合包无线提交，A 模式未在试运行窗口恢复到可供确认的状态，最终状态为 `Trial not confirmed within 60 seconds`，恢复双麦版。 | 此轮未取得相机组合健康状态和帧率，第二级组合仍待有效复测。后续用串口只读启动日志区分摄像头、I²S 和 Wi-Fi 初始化。 |
+
+## 音视频并发的启动定位
+
+- 用户重新进入 A 后，诊断包全部通过 Wi-Fi 写入。只读 USB 串口未收到板端启动标记。重试后使用无线临时读回应用取得板上阶段记录，随后回到双麦版。[串口尝试](sensor-lab/av-diagnostics-20261207T225614132741/summary.json) · [无线启动轨迹](sensor-lab/av-diagnostics-20261207T230206870387/board-startup-trace.log)
+- 这轮先启动相机，再启动双麦。相机初始化后连续 DMA 最大块从 122,880 B 变为 90,112 B，相机首帧成功。随后 I²S 初始化成功，最大块变为 69,632 B。Wi-Fi 热点驱动构造阶段进入 `driver_failed`，未得到 LAN 地址，当时最大块为 59,392 B。连续剩余量单独记录，具体驱动错误不凭剩余量推断。[试运行与回退](sensor-lab/av-diagnostics-20261207T230206870387/summary.json)
+- 同轮记录了 1,852 ms 的长应用轮次。回退原文只显示已测的 `i2s_collect=11ms`，该值不解释剩余耗时。此轮尚未进入持续收帧、收音，因此并发帧率和 LAN 发送耗时没有有效样本。
+- 对照把 I²S 推迟到相机和 Wi-Fi 已就绪。Wi-Fi 热点准备时最大连续 DMA 块降为 9,216 B，联网后 2,304 B，到双麦启动入口是 2,048 B。当前配置的 24 KiB 启动保护阻止 I²S 初始化。继续按相机和 Wi-Fi 单组合测得最低 1,920 B。[对照启动轨迹](sensor-lab/av-diagnostics-20261207T230524919219/board-startup-trace.log)
+- 该对照收帧 12/12，板端 0.842 fps，电脑 0.584 fps。应用分段最大耗时为相机取帧 35.537 ms、视频 socket 发送 1.513 ms、完整视频响应 377.542 ms、应用屏幕更新 285.800 ms。音频采样、网络发送及媒体同步指标缺少有效样本，另行验收。自动回退后再用临时应用读回记录并恢复双麦版。[本轮分段数据](sensor-lab/av-diagnostics-20261207T230524919219/trial-window/result.json) · [整轮结果](sensor-lab/av-diagnostics-20261207T230524919219/summary.json)
+
+## 环境光单项复测
+
+通过 Wi-Fi 临时部署 `light`。35 秒窗口内收到 24/24 次状态，估算照度在 145.60–161.34，只有 `normal` 事件。此次采样没有覆盖一次可辨认的遮光和恢复事件。测试后已无线回到健康的双麦确认版，常驻文件哈希匹配。[环境光实测与恢复](sensor-lab/light-stimulus-20261207T230847443197/summary.json)
+
+第二轮提前等板屏明确显示 `light`，将监听窗口延长到两分钟。现场完成遮住和移开。状态回包 84/84，估算照度 0–152.03，捕捉到 `dark` 后恢复为 `normal` 的实物事件。临时确认应用在观测结束后回滚，读回双麦版完整且健康。[遮光与恢复结果](sensor-lab/light-stimulus-20261207T231650686441/summary.json)
+
+## 双麦稳定性对照
+
+第一次 90 秒达标后，使用同样的 48 块环形缓冲和每次最多 6 块的传输参数再次部署。短测通过，持续试验期间板端在 89.969 秒内产生 89.664 秒 PCM，收到的相邻序号之间最长采集间隔 214 ms。电脑只收到 1,284 块，序号缺 100 块，最长到达间隔 1,852 ms。最低连续 DMA 仍为 11,264 B。问题出在板端已产生的数据未及时到达电脑，需验证更大的传输批次和有界排队缓冲。该轮自动保留先前成功的双麦版作为 B 应用。[二次长测与回退](sensor-lab/20261207T231255542619/microphone/result.json)
+
+最后将应用环形缓冲扩大到 96 块，每个响应最多 12 块。短测通过，随后 90.887 秒内电脑收到 1,410 块、零序号缺块、无重启。板端在 89.602 秒生成 89.280 秒 PCM，采集块最大相邻间隔 225 ms，最低连续 DMA 11,264 B。主机到达间隔最大 1,629 ms，仍高于 300 ms 的低延时门槛。B 当前已确认项为 `sensor-microphone-20261207T232111-443`。[新缓冲配置实测](sensor-lab/20261207T232111961443/microphone/result.json)

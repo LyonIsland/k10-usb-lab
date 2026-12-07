@@ -21,14 +21,14 @@ def record(ssid, signal=-60, channel=6, security=3, hidden=False):
 class WifiScanTests(unittest.TestCase):
     def test_results_preserve_ssids_and_use_strongest_match(self):
         results = portal['visible_networks']([
-            record('[现场网络名称已移除]'.encode(), -61, 1),
+            record('中文测试热点'.encode(), -61, 1),
             record(b'Guest ', -55, security=0),
-            record('[现场网络名称已移除]'.encode(), -38, 11),
+            record('中文测试热点'.encode(), -38, 11),
             record(b'Hidden', hidden=True), record(b'Five GHz', channel=36),
             record(b'k1001'), record(b'\xff'), record(b''),
         ], 'k1001')
         self.assertEqual(results, [
-            {'ssid': '[现场网络名称已移除]', 'channel': 11, 'rssi': -38, 'secure': True},
+            {'ssid': '中文测试热点', 'channel': 11, 'rssi': -38, 'secure': True},
             {'ssid': 'Guest ', 'channel': 6, 'rssi': -55, 'secure': False},
         ])
 
@@ -110,7 +110,7 @@ const requests = [];
 const alerts = [];
 let poll;
 let scanState = 'idle';
-const ssid = '[现场网络名称已移除]';
+const ssid = '中文测试热点';
 const sandbox = {
   AbortController, TextEncoder, setTimeout, clearTimeout, alert(message) {alerts.push(message)},
   setInterval(fn) {poll = fn},

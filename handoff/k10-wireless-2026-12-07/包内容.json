@@ -2,21 +2,23 @@
   "upstream": "https://github.com/LyonIsland/k10-usb-lab",
   "base_commit": "9e8915f59b2f55ae9eb9e7d73f3db2c48b7a6199",
   "includes_local_source_changes": true,
-  "source_files": 68,
-  "evidence_files": 289,
+  "source_files": 71,
+  "evidence_files": 362,
   "historical_packages_with_payload": 28,
-  "historical_packages_manifest_only": 4,
+  "historical_packages_manifest_only": 17,
   "verification": {
-    "local_regressions_passed": 71,
-    "python_files_compiled": 170,
+    "local_regressions_passed": 75,
+    "python_files_parsed": 174,
     "full_ota_packages_validated_including_examples": 30,
-    "historical_manifests_validated": 4,
-    "resolved_readme_and_runbook_links": 50,
+    "historical_manifests_retained": 17,
+    "resolved_readme_standard_runbook_links": 75,
     "hardware_evidence_summaries_compared": 5
   },
   "public_export": {
     "local_export_kept": true,
     "personal_identifiers_scrubbed": true,
     "modified_existing_file_count": 13
-  }
+  },
+  "updated_on": "2026-12-08",
+  "supplement_runs": 12
 }

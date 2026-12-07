@@ -1,0 +1,39 @@
+{
+  "host": "192.0.2.1",
+  "transport": "Wi-Fi application deployment",
+  "serial_read_only": true,
+  "microphone_evidence": ".local/sensor-lab/20261207T224301888198/microphone/result.json",
+  "before": {
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+      "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661",
+      "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707"
+    },
+    "core_integrity": true,
+    "active_version": "sensor-microphone-20261207T224301-198",
+    "last_error": "Trial not confirmed within 60 seconds",
+    "app_tick_us": null,
+    "protocol": 1,
+    "previous_version": null,
+    "app_ticks": 0,
+    "active_slot": "a",
+    "tick_budget_ms": 200,
+    "application": {},
+    "upload_in_progress": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "boot_id": "2501e3aafaa128de",
+    "healthy": false,
+    "pending": false,
+    "core_ready": true,
+    "running_version": null
+  },
+  "error": "Application did not become healthy: {'core_sha256': {'forme_k10.py': 'd832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a', 'lab_support.py': '71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2', 'project_program.py': '60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35', 'main.py': '9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661', 'ota_runtime.py': 'b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707'}, 'core_integrity': True, 'active_version': 'sensor-audio-camera-20261207T225614-741', 'last_error': None, 'app_tick_us': None, 'protocol': 1, 'previous_version': 'sensor-microphone-20261207T224301-198', 'app_ticks': 0, 'active_slot': 'b', 'tick_budget_ms': 200, 'application': {}, 'upload_in_progress': False, 'limits': {'chunk_bytes': 512, 'package_bytes': 65536, 'file_bytes': 32768, 'files': 6}, 'boot_id': '2501e3aafaa128de', 'healthy': False, 'pending': True, 'core_ready': True, 'running_version': None}",
+  "restore_error": "K10 did not return to A Dev over Wi-Fi"
+}

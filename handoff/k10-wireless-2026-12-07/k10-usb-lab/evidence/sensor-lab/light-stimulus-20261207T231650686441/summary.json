@@ -1,0 +1,328 @@
+{
+  "trial": {
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+      "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661",
+      "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707"
+    },
+    "core_integrity": true,
+    "active_version": "sensor-light-20261207T231650-441",
+    "last_error": null,
+    "app_tick_us": 159,
+    "protocol": 1,
+    "previous_version": "sensor-microphone-20261207T224301-198",
+    "app_ticks": 125,
+    "active_slot": "b",
+    "tick_budget_ms": 1500,
+    "application": {
+      "lcd": true,
+      "profile": "light",
+      "counts": {
+        "light": 24
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "upload_in_progress": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "boot_id": "e5be7b42fcb6b65c",
+    "healthy": true,
+    "pending": true,
+    "core_ready": true,
+    "running_version": "sensor-light-20261207T231650-441"
+  },
+  "temporary_confirmation": {
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+      "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661",
+      "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707"
+    },
+    "core_integrity": true,
+    "active_version": "sensor-light-20261207T231650-441",
+    "last_error": null,
+    "app_tick_us": 210,
+    "protocol": 1,
+    "previous_version": "sensor-microphone-20261207T224301-198",
+    "app_ticks": 135,
+    "active_slot": "b",
+    "tick_budget_ms": 1500,
+    "application": {
+      "lcd": true,
+      "profile": "light",
+      "counts": {
+        "light": 27
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "upload_in_progress": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "boot_id": "e5be7b42fcb6b65c",
+    "healthy": true,
+    "pending": false,
+    "core_ready": true,
+    "running_version": "sensor-light-20261207T231650-441"
+  },
+  "polls_ok": 84,
+  "polls_total": 84,
+  "http_errors": [],
+  "counters": {
+    "light": 570
+  },
+  "advances": {
+    "light": 542
+  },
+  "ranges": {
+    "light": [
+      [
+        0.0,
+        152.03
+      ]
+    ]
+  },
+  "error_delta": {},
+  "mode_history": [
+    "normal",
+    "dark"
+  ],
+  "events": [
+    [
+      4307,
+      "output",
+      "normal"
+    ],
+    [
+      16541,
+      "output",
+      "dark"
+    ],
+    [
+      25831,
+      "output",
+      "normal"
+    ],
+    [
+      28401,
+      "output",
+      "dark"
+    ],
+    [
+      32501,
+      "output",
+      "normal"
+    ],
+    [
+      63050,
+      "output",
+      "dark"
+    ],
+    [
+      75991,
+      "output",
+      "normal"
+    ]
+  ],
+  "pool_dma_min_b": 15360,
+  "pool_python_min_b": 7995648,
+  "mic_max": null,
+  "frames_advanced": 0,
+  "host_frames_ok": 0,
+  "host_frame_requests": 0,
+  "unique_frame_digests": 0,
+  "simultaneous_frame_rounds": [],
+  "last_state": {
+    "errors": {},
+    "timing_us": {
+      "inputs": [
+        570,
+        1559560,
+        674080
+      ],
+      "tick": [
+        3248,
+        1991878,
+        674956
+      ],
+      "output": [
+        570,
+        62787,
+        1151
+      ],
+      "screen_update": [
+        60,
+        434217,
+        312644
+      ]
+    },
+    "python_free_b": 8073440,
+    "sample_period_ms": 160,
+    "status": {
+      "lcd": true,
+      "profile": "light",
+      "counts": {
+        "light": 570
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "baseline": {
+      "light": 117.24
+    },
+    "audio_capture": null,
+    "capture_ms": null,
+    "dma_b": [
+      122880,
+      122880,
+      15360
+    ],
+    "output_modes": [
+      "normal",
+      "dark"
+    ],
+    "mic_max": null,
+    "values": {
+      "light": 145.6
+    },
+    "frame_period_ms": 0,
+    "uptime_ms": 135025,
+    "rgb": [
+      6,
+      3,
+      0
+    ],
+    "audio_error": null,
+    "initialization_errors": {},
+    "events": [
+      [
+        4307,
+        "output",
+        "normal"
+      ],
+      [
+        16541,
+        "output",
+        "dark"
+      ],
+      [
+        25831,
+        "output",
+        "normal"
+      ],
+      [
+        28401,
+        "output",
+        "dark"
+      ],
+      [
+        32501,
+        "output",
+        "normal"
+      ],
+      [
+        63050,
+        "output",
+        "dark"
+      ],
+      [
+        75991,
+        "output",
+        "normal"
+      ]
+    ],
+    "rgb_enabled": true
+  },
+  "checks": {
+    "continued_polling": true,
+    "all_inputs_advanced": true,
+    "values_in_hardware_ranges": true,
+    "no_new_sensor_errors": true,
+    "screen_update_reported": true,
+    "rgb_output_reported": true,
+    "dark_then_recovered": true
+  },
+  "host_observed_seconds": 121.192,
+  "board_observed_seconds": 119.96,
+  "timing_us": {
+    "inputs": [
+      570,
+      1559560,
+      674080
+    ],
+    "tick": [
+      3248,
+      1991878,
+      674956
+    ],
+    "output": [
+      570,
+      62787,
+      1151
+    ],
+    "screen_update": [
+      60,
+      434217,
+      312644
+    ]
+  },
+  "restored": {
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+      "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661",
+      "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707"
+    },
+    "core_integrity": true,
+    "active_version": "sensor-microphone-20261207T224301-198",
+    "last_error": "User requested rollback",
+    "app_tick_us": 1128,
+    "protocol": 1,
+    "previous_version": null,
+    "app_ticks": 89,
+    "active_slot": "a",
+    "tick_budget_ms": 1500,
+    "application": {
+      "lcd": true,
+      "profile": "microphone",
+      "counts": {
+        "mic": 52
+      },
+      "mode": "sound",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "upload_in_progress": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "boot_id": "cb503491cf28e23c",
+    "healthy": true,
+    "pending": false,
+    "core_ready": true,
+    "running_version": "sensor-microphone-20261207T224301-198"
+  }
+}

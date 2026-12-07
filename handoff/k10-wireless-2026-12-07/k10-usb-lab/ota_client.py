@@ -131,7 +131,7 @@ class Client:
             time.sleep(1)
         raise TimeoutError('Application did not become healthy: %r' % last)
 
-    def deploy(self, package, progress=print):
+    def deploy(self, package, progress=print, *, trial_only=False):
         validate_package(package)
         before = self.status()
         manifest = package['manifest']
@@ -163,15 +163,9 @@ class Client:
         if trial['core_sha256'] != before['core_sha256']:
             raise RuntimeError('Resident component changed; refusing confirmation')
 
-        def confirmed(state):
-            if state['running_version'] != version or state['core_sha256'] != before['core_sha256']:
-                raise RuntimeError(state.get('last_error') or 'Trial changed before confirmation')
-            return not state['pending']
-
-        self.retry_post('confirm', {'version': version}, confirmed)
-        after = self.status()
-        if after['pending'] or after['running_version'] != manifest['version']:
-            raise RuntimeError('Confirmation did not persist')
+        if trial_only:
+            return {'before': before, 'after': trial}
+        after = self.confirm_trial(trial)
         result = {'transport': 'Wi-Fi HTTP only', 'host': self.host, 'version': manifest['version'],
                   'before': before, 'after': after, 'resident_unchanged': True, 'events': self.events}
         folder = ROOT / '.local/ota-runs'
@@ -180,6 +174,21 @@ class Client:
         evidence.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf8')
         progress('Confirmed application: ' + manifest['version'] + '; evidence: ' + str(evidence))
         return result
+
+    def confirm_trial(self, trial):
+        version = trial['running_version']
+
+        def confirmed(state):
+            if (state['running_version'] != version or state['boot_id'] != trial['boot_id'] or
+                    state['core_sha256'] != trial['core_sha256']):
+                raise RuntimeError(state.get('last_error') or 'Trial changed before confirmation')
+            return not state['pending']
+
+        self.retry_post('confirm', {'version': version}, confirmed)
+        after = self.status()
+        if not confirmed(after):
+            raise RuntimeError('Confirmation did not persist')
+        return after
 
     def rollback(self):
         before = self.status()

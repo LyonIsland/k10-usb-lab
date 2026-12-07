@@ -2,6 +2,8 @@
 
 这份交接包用于把 K10 当作输入设备开发。在 A 模式通过 Wi‑Fi 部署应用，电脑通过局域网读取摄像头、双麦克风和板载传感器。确认成功的应用会保留，重新开机按 B 可运行。
 
+**2026-12-08 更新**　收录 12 月 7 日晚间的实板补测、原始数据及复用脚本。
+
 ## 从哪里开始
 
 | 内容 | 文件或目录 |
@@ -12,6 +14,7 @@
 | 板端可复用输入模块 | [温湿度、光照、三轴加速度和按键](k10-usb-lab/apps/sensor_lab/inputs.py) · [双麦采集](k10-usb-lab/apps/sensor_lab/audio.py) · [组合配置](k10-usb-lab/apps/sensor_lab/profiles.py) |
 | 电脑端、浏览器和示例应用 | [无线工具](k10-usb-lab/ota_client.py) · [音频接收与浏览器回放](k10-usb-lab/input_audio_receiver.py) · [视频接收和观看页](k10-usb-lab/camera_relay.py) · [示例应用](k10-usb-lab/apps/) |
 | 实板复测脚本 | [最小无线部署](k10-usb-lab/validate_dev_ota.py) · [输入组合](k10-usb-lab/validate_sensor_lab.py) · [无线异常](k10-usb-lab/validate_wifi_transport.py) · [STA 断开与恢复](k10-usb-lab/evidence/wifi-transport/recheck_station.py) |
+| 课堂输入标准和验收 | [课堂输入开发规范](k10-usb-lab/INPUT_STANDARD.md) · [音视频启动诊断](k10-usb-lab/validate_media_diagnostics.py) · [遮光复测](k10-usb-lab/validate_light_stimulus.py) |
 | 资源预算与项目完整说明 | [相机与 DMA 资源基线](k10-usb-lab/CAMERA_PSRAM_PLAN.md) · [原项目说明](k10-usb-lab/README.md) |
 
 ## 在另一台电脑上复用
@@ -27,7 +30,7 @@ python validate_dev_ota.py --host 192.168.1.50
 python validate_sensor_lab.py --host 192.168.1.50 --profile climate
 python validate_sensor_lab.py --host 192.168.1.50 --profile camera
 python validate_wifi_transport.py --host 192.168.1.50 --camera
-python validate_sensor_lab.py --host 192.168.1.50 --profile microphone
+python validate_sensor_lab.py --host 192.168.1.50 --profile microphone --qualify-audio 90
 ```
 
 测试输出写入项目内的 `.local/`。本交接包随附的历史数据在 `evidence/`，便于同时查看旧结果和新一轮的输出。测试板端重连可以运行 `python evidence/wifi-transport/recheck_station.py --host 192.168.1.50`，该脚本会暂时断开 K10 的客户端 Wi‑Fi 并记录重连时间。
@@ -37,9 +40,10 @@ python validate_sensor_lab.py --host 192.168.1.50 --profile microphone
 ## 实板结论与复测边界
 
 - **已验证**　A 按键进入无线开发，B 启动已确认应用；Mac 与 K10 同连手机热点时完成部署、启停、重启、回退和输入采集。板端主动断开 Wi‑Fi 后 **7.073 秒**恢复，`boot_id` 保持一致。双客户端相机取帧 **12/12** 成功。
-- **输入联动**　温湿度、环境光、三轴加速度及 A/B 按键可用。实物记录有倾斜及 A/B 按下、松开事件，遮光阈值仍需对照复测。
-- **未通过**　双麦 PCM 到达电脑后可解码，采集仍有断续。相机和双麦同跑两次均超过试运行时限并回退。保留成功、改善和失败的原始记录。
-- **待测组网**　在 Windows、macOS 上各自跑一次同路由器和电脑自开热点。用相同版本、采样配置、测试时长和客户端数量比较。
+- **输入联动**　温湿度、环境光、三轴加速度及 A/B 按键各有实板记录。补测遮光取得 84/84 次状态回包，遮住触发 `dark`，移开恢复 `normal`。[遮光复测](k10-usb-lab/evidence/sensor-lab/light-stimulus-20261207T231650686441/summary.json)
+- **双麦缓冲采集通过**　96 块环形缓冲、批次上限 12 块。90.887 秒收 1,410 块，零缺块、无重启，连续 DMA 余量最低 11,264 B。电脑端最长到达间隔 1.629 秒，低延时互动仍待验收。[双麦长测](k10-usb-lab/evidence/sensor-lab/20261207T232111961443/microphone/result.json)
+- **音视频并发未通过**　双麦先启动时，Wi-Fi 热点驱动初始化失败。相机与 Wi-Fi 先启动时，电脑收帧 12/12，启动双麦前只剩约 2 KiB 连续 DMA，触发当前配置的 24 KiB 启动保护。[两种顺序和分段耗时](k10-usb-lab/evidence/K10-WIRELESS-DEBUG.md#音视频并发的启动定位)
+- **待验证**　低延时双麦、音视频并发、板载口令识别与 Wi-Fi 同跑，以及外接传感器与 Windows、macOS 的同路由器和电脑热点对照。组网比较使用相同版本、采样配置、测试时长和客户端数量。
 
 ## 历史记录和密钥
 

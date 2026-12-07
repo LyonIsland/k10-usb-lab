@@ -1,0 +1,90 @@
+{
+  "host": "192.0.2.1",
+  "transport": "Wi-Fi application deployment",
+  "serial_read_only": false,
+  "microphone_evidence": ".local/sensor-lab/20261207T224301888198/microphone/result.json",
+  "before": {
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+      "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661",
+      "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707"
+    },
+    "core_integrity": true,
+    "active_version": "sensor-microphone-20261207T224301-198",
+    "last_error": "Trial not confirmed within 60 seconds",
+    "app_tick_us": 1019,
+    "protocol": 1,
+    "previous_version": null,
+    "app_ticks": 3893,
+    "active_slot": "a",
+    "tick_budget_ms": 1500,
+    "application": {
+      "lcd": true,
+      "profile": "microphone",
+      "counts": {
+        "mic": 2106
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "upload_in_progress": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "boot_id": "8b51ed02ee1a7458",
+    "healthy": true,
+    "pending": false,
+    "core_ready": true,
+    "running_version": "sensor-microphone-20261207T224301-198"
+  },
+  "error": "Device rolled back: RuntimeError: tick=1852ms i2s_collect=11ms dma=59392",
+  "restored": {
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+      "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661",
+      "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707"
+    },
+    "core_integrity": true,
+    "active_version": "sensor-microphone-20261207T224301-198",
+    "last_error": "RuntimeError: tick=1852ms i2s_collect=11ms dma=59392",
+    "app_tick_us": 4849,
+    "protocol": 1,
+    "previous_version": null,
+    "app_ticks": 90,
+    "active_slot": "a",
+    "tick_budget_ms": 1500,
+    "application": {
+      "lcd": true,
+      "profile": "microphone",
+      "counts": {
+        "mic": 55
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "upload_in_progress": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "boot_id": "9417a03b15844d8e",
+    "healthy": true,
+    "pending": false,
+    "core_ready": true,
+    "running_version": "sensor-microphone-20261207T224301-198"
+  },
+  "media_trace": "20261207T230206870387\nstart 122880B 0ms \ncamera_init 122880B 0ms \ncamera_prime 90112B 2784ms \ncamera_ready 90112B 2784ms \ni2s_init 90112B 2784ms \ni2s_ready 69632B 2784ms \nnetwork driver_failed queued False 59392B 0ms \n"
+}

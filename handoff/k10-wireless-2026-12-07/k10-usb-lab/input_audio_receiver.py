@@ -106,22 +106,23 @@ class AudioReceiver:
                     self.last_tick = None
                     self.frames.clear()
                     self.restarts += 1
-                return
+                return False
             if response.status == 204:
-                return
+                return False
             if response.status != 200:
                 raise RuntimeError('Audio HTTP %d' % response.status)
             data = response.read(MAX_AUDIO_RESPONSE + 1)
             session, frames = decode(data)
             self.record(session, frames, time.monotonic())
+            return True
         finally:
             connection.close()
 
     def run(self, stop):
         while not stop.is_set():
             try:
-                self.pull()
-                stop.wait(.07)
+                if not self.pull():
+                    stop.wait(.025)
             except (OSError, ValueError, RuntimeError, http.client.HTTPException) as exc:
                 with self.lock:
                     self.errors = (self.errors + [str(exc)])[-5:]

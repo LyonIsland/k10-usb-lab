@@ -1,0 +1,247 @@
+{
+  "polls_ok": 15,
+  "polls_total": 15,
+  "http_errors": [],
+  "counters": {
+    "mic": 331
+  },
+  "advances": {
+    "mic": 287
+  },
+  "ranges": {
+    "mic": [
+      [
+        94,
+        2375
+      ],
+      [
+        108,
+        3077
+      ]
+    ]
+  },
+  "error_delta": {},
+  "mode_history": [
+    "normal",
+    "sound"
+  ],
+  "events": [
+    [
+      3756,
+      "output",
+      "normal"
+    ],
+    [
+      5675,
+      "output",
+      "sound"
+    ],
+    [
+      6732,
+      "output",
+      "normal"
+    ],
+    [
+      11245,
+      "output",
+      "sound"
+    ],
+    [
+      13138,
+      "output",
+      "normal"
+    ]
+  ],
+  "pool_dma_min_b": 11264,
+  "pool_python_min_b": 7745488,
+  "mic_max": [
+    6390,
+    6560
+  ],
+  "frames_advanced": 0,
+  "host_frames_ok": 0,
+  "host_frame_requests": 0,
+  "unique_frame_digests": 0,
+  "simultaneous_frame_rounds": [],
+  "last_state": {
+    "baseline": {},
+    "dma_b": [
+      122880,
+      106496,
+      11264
+    ],
+    "audio_capture": {
+      "max_interval_ms": 1763,
+      "max_poll_gap_ms": 1768,
+      "i2s_read_max_us": 1748,
+      "pcm_prepare_max_us": 89667,
+      "i2s_read_count": 898,
+      "buffered_bytes": 0,
+      "elapsed_ms": 29640,
+      "blocks": 331
+    },
+    "values": {
+      "mic": [
+        125,
+        116
+      ]
+    },
+    "output_modes": [
+      "normal",
+      "sound"
+    ],
+    "status": {
+      "lcd": true,
+      "profile": "microphone",
+      "counts": {
+        "mic": 331
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "uptime_ms": 29573,
+    "timing_us": {
+      "screen_update": [
+        14,
+        219602,
+        203089
+      ],
+      "i2s_init": [
+        1,
+        3307650,
+        3307650
+      ],
+      "i2s_collect": [
+        559,
+        2059809,
+        95609
+      ],
+      "output": [
+        126,
+        104968,
+        86268
+      ],
+      "tick": [
+        559,
+        2295391,
+        100651
+      ]
+    },
+    "python_free_b": 7822224,
+    "sample_period_ms": 150,
+    "events": [
+      [
+        3756,
+        "output",
+        "normal"
+      ],
+      [
+        5675,
+        "output",
+        "sound"
+      ],
+      [
+        6732,
+        "output",
+        "normal"
+      ],
+      [
+        11245,
+        "output",
+        "sound"
+      ],
+      [
+        13138,
+        "output",
+        "normal"
+      ]
+    ],
+    "rgb": [
+      6,
+      3,
+      0
+    ],
+    "frame_period_ms": 0,
+    "mic_max": [
+      6390,
+      6560
+    ],
+    "errors": {},
+    "audio_error": null,
+    "capture_ms": null,
+    "initialization_errors": {}
+  },
+  "checks": {
+    "continued_polling": true,
+    "all_inputs_advanced": true,
+    "values_in_hardware_ranges": true,
+    "no_new_sensor_errors": true,
+    "screen_update_reported": true,
+    "rgb_output_reported": true,
+    "mic_reads_nonzero": true,
+    "stereo_pcm_on_host": false,
+    "audio_continuity": false,
+    "board_audio_continuity": false
+  },
+  "host_observed_seconds": 20.719,
+  "board_observed_seconds": 19.614,
+  "timing_us": {
+    "screen_update": [
+      14,
+      219602,
+      203089
+    ],
+    "i2s_init": [
+      1,
+      3307650,
+      3307650
+    ],
+    "i2s_collect": [
+      559,
+      2059809,
+      95609
+    ],
+    "output": [
+      126,
+      104968,
+      86268
+    ],
+    "tick": [
+      559,
+      2295391,
+      100651
+    ]
+  },
+  "audio_startup_error": null,
+  "audio": {
+    "blocks": 0,
+    "bytes": 0,
+    "last_seq": 44,
+    "missing_blocks": 0,
+    "detected_resets": 0,
+    "max_capture_gap_ms": 0,
+    "max_adjacent_capture_gap_ms": 0,
+    "max_network_gap_ms": 0,
+    "nominal_pcm_seconds": 0.0,
+    "observed_span_s": 0,
+    "peak": [
+      0,
+      0
+    ],
+    "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "last_errors": [
+      "Remote end closed connection without response",
+      "Remote end closed connection without response",
+      "Remote end closed connection without response",
+      "Remote end closed connection without response",
+      "Remote end closed connection without response"
+    ]
+  },
+  "board_audio_window": {
+    "blocks": 287,
+    "pcm_seconds": 18.368,
+    "elapsed_seconds": 19.614
+  }
+}

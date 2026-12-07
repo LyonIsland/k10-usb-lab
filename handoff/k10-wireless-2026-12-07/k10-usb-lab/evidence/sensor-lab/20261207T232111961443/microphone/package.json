@@ -1,0 +1,37 @@
+{
+  "evidence_only": true,
+  "manifest": {
+    "format": 1,
+    "version": "sensor-microphone-20261207T232111-443",
+    "entry": "app.py",
+    "files": [
+      {
+        "name": "app.py",
+        "size": 17365,
+        "sha256": "50d00fcdb8616b27aad7d36d1ed0003f1936fe44faea020f0c835a1acf879a35"
+      },
+      {
+        "name": "audio.py",
+        "size": 5325,
+        "sha256": "dc796bf7f6c525a23640ce13749fe5170bc776cf3538b13a7f32ba7059ee7385"
+      },
+      {
+        "name": "inputs.py",
+        "size": 3236,
+        "sha256": "200f210c8058e0c470a849a130ee7b766f684665409b5324454ffdae83586536"
+      },
+      {
+        "name": "profiles.py",
+        "size": 822,
+        "sha256": "c0f9cca961bec5e2990b4705cd9ff8cd4f0445faf8087626bb7c18b5deccb14b"
+      },
+      {
+        "name": "settings.py",
+        "size": 112,
+        "sha256": "7736a96de8f688c7825c9cbf578767bc21ef98e4e86e615411f6506aad732083"
+      }
+    ]
+  },
+  "original_package_sha256": "47c80754af84cdf1030a6e40f82dddd3772d789c50ce97f98b0a93139648ea78",
+  "note": "历史试运行清单。使用交接包中的源码和验证脚本重新打包，可为本轮生成新配置。"
+}

@@ -3,7 +3,7 @@ import struct
 import unittest
 import wave
 
-from apps.sensor_lab.audio import BATCH_BLOCKS, BLOCK_BYTES, CHANNELS, HEADER, MAGIC, RATE, StereoCapture
+from apps.sensor_lab.audio import BATCH_BLOCKS, BLOCK_BYTES, CHANNELS, HEADER, MAGIC, RATE, RING_BLOCKS, StereoCapture
 from input_audio_receiver import AudioReceiver, decode
 
 
@@ -38,8 +38,16 @@ class AudioProtocolTests(unittest.TestCase):
     def test_fetch_catches_up_in_a_bounded_batch(self):
         source = StereoCapture.__new__(StereoCapture)
         source.session = 9
-        source.blocks = [(sequence, sequence * 64, b'\0' * BLOCK_BYTES) for sequence in range(1, 16)]
+        source.ring = [memoryview(bytes([slot]) * BLOCK_BYTES) for slot in range(RING_BLOCKS + 1)]
+        source.stamps = [slot * 64 for slot in range(RING_BLOCKS + 1)]
+        source.sequence = 5 + BATCH_BLOCKS
         session, frames = decode(source.fetch(4))
         self.assertEqual(session, 9)
         self.assertEqual([frame[0] for frame in frames], list(range(5, 5 + BATCH_BLOCKS)))
-        self.assertIsNone(source.fetch(15))
+        self.assertEqual(frames[0][2][0], 4)
+        _, partial = decode(source.fetch(source.sequence - 1))
+        self.assertEqual([frame[0] for frame in partial], [source.sequence])
+        self.assertIsNone(source.fetch(source.sequence))
+        source.sequence = RING_BLOCKS + 5
+        _, expired = decode(source.fetch(0))
+        self.assertEqual(expired[0][0], 6)

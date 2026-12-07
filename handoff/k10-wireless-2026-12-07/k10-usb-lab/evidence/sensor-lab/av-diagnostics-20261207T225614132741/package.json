@@ -1,0 +1,37 @@
+{
+  "evidence_only": true,
+  "manifest": {
+    "format": 1,
+    "version": "sensor-audio-camera-20261207T225614-741",
+    "entry": "app.py",
+    "files": [
+      {
+        "name": "app.py",
+        "size": 15908,
+        "sha256": "2e9f8fa4a5f49a9a230db618093ea2289de810ddbbccb0987b82fa6bfd564251"
+      },
+      {
+        "name": "audio.py",
+        "size": 5155,
+        "sha256": "6414de0f71afda9a3980f93531cd0ed03ae339d60c265fcc432bb88ee06f1520"
+      },
+      {
+        "name": "inputs.py",
+        "size": 3236,
+        "sha256": "200f210c8058e0c470a849a130ee7b766f684665409b5324454ffdae83586536"
+      },
+      {
+        "name": "profiles.py",
+        "size": 822,
+        "sha256": "c0f9cca961bec5e2990b4705cd9ff8cd4f0445faf8087626bb7c18b5deccb14b"
+      },
+      {
+        "name": "settings.py",
+        "size": 74,
+        "sha256": "8e8084aeaf3fe7974d81a3a5d9366a4a8bf8737c15e7da39feb11372b7ab6abd"
+      }
+    ]
+  },
+  "original_package_sha256": "73f9980724b87cd5ffa2b2d7247da571137042791c0874ce2cfb59efd6630da1",
+  "note": "历史试运行清单。使用交接包中的源码和验证脚本重新打包，可为本轮生成新配置。"
+}

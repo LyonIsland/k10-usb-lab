@@ -1,0 +1,9 @@
+{"method": "GET", "path": "/dev/ota/status", "sent_bytes": 0, "status": 200, "elapsed_ms": 1158.4}
+{"method": "GET", "path": "/dev/ota/status", "sent_bytes": 0, "link_error": "TimeoutError", "elapsed_ms": 6001.4}
+{"method": "GET", "path": "/dev/ota/status", "sent_bytes": 0, "link_error": "TimeoutError", "elapsed_ms": 6000.8}
+{"method": "GET", "path": "/dev/ota/status", "sent_bytes": 0, "link_error": "TimeoutError", "elapsed_ms": 6002.7}
+{"method": "GET", "path": "/dev/ota/status", "sent_bytes": 0, "link_error": "TimeoutError", "elapsed_ms": 6001.8}
+{"method": "GET", "path": "/dev/ota/status", "sent_bytes": 0, "link_error": "TimeoutError", "elapsed_ms": 6001.6}
+{"method": "GET", "path": "/dev/ota/status", "sent_bytes": 0, "link_error": "TimeoutError", "elapsed_ms": 6001.2}
+{"method": "GET", "path": "/dev/ota/status", "sent_bytes": 0, "link_error": "TimeoutError", "elapsed_ms": 6001.8}
+{"method": "GET", "path": "/dev/ota/status", "sent_bytes": 0, "link_error": "TimeoutError", "elapsed_ms": 6001.6}

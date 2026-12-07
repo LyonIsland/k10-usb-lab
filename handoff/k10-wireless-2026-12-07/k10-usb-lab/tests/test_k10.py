@@ -98,7 +98,7 @@ class Transfer(unittest.TestCase):
 
             def remote(port, *args, capture=False):
                 if args[0] == 'eval':
-                    return 'K10ID-REDACTED'
+                    return 'K10ID-1234abcd'
                 src, dst = args[2:4]
                 if str(src).startswith(':'):
                     dst.write_bytes((board / src[1:]).read_bytes())

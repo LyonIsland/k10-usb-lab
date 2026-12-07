@@ -1,0 +1,204 @@
+{
+  "polls_ok": 12,
+  "polls_total": 12,
+  "http_errors": [],
+  "counters": {
+    "mic": 0
+  },
+  "advances": {
+    "mic": 0
+  },
+  "ranges": {},
+  "error_delta": {},
+  "mode_history": [
+    "ready"
+  ],
+  "events": [
+    [
+      3760,
+      "output",
+      "ready"
+    ]
+  ],
+  "pool_dma_min_b": 1920,
+  "pool_python_min_b": 7805360,
+  "mic_max": null,
+  "frames_advanced": 16,
+  "host_frames_ok": 12,
+  "host_frame_requests": 12,
+  "unique_frame_digests": 12,
+  "simultaneous_frame_rounds": [],
+  "last_state": {
+    "errors": {},
+    "timing_us": {
+      "screen_update": [
+        15,
+        296146,
+        285800
+      ],
+      "camera_init": [
+        1,
+        3404209,
+        3404209
+      ],
+      "tick": [
+        704,
+        2222756,
+        751517
+      ],
+      "camera_prime": [
+        1,
+        23239,
+        23239
+      ],
+      "output": [
+        130,
+        15684,
+        2146
+      ],
+      "video_send": [
+        95,
+        104576,
+        1513
+      ],
+      "video_response": [
+        11,
+        3471108,
+        377542
+      ],
+      "camera_capture": [
+        20,
+        218460,
+        35537
+      ]
+    },
+    "python_free_b": 7866160,
+    "sample_period_ms": 175,
+    "status": {
+      "lcd": true,
+      "profile": "audio_camera",
+      "counts": {},
+      "mode": "ready",
+      "frames": 20,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "baseline": {},
+    "audio_capture": null,
+    "capture_ms": 3,
+    "dma_b": [
+      122880,
+      90112,
+      2048,
+      1920
+    ],
+    "output_modes": [
+      "ready"
+    ],
+    "mic_max": null,
+    "values": {},
+    "frame_period_ms": 1150,
+    "uptime_ms": 33628,
+    "rgb": null,
+    "audio_error": "Less than 24 KiB contiguous DMA before I2S",
+    "initialization_errors": {},
+    "events": [
+      [
+        3760,
+        "output",
+        "ready"
+      ]
+    ],
+    "rgb_enabled": false
+  },
+  "checks": {
+    "continued_polling": true,
+    "all_inputs_advanced": false,
+    "values_in_hardware_ranges": false,
+    "no_new_sensor_errors": true,
+    "screen_update_reported": true,
+    "rgb_output_reported": true,
+    "mic_reads_nonzero": false,
+    "stereo_pcm_on_host": false,
+    "audio_continuity": false,
+    "board_audio_continuity": false,
+    "interactive_audio_delivery": false,
+    "fresh_frame_path": true
+  },
+  "host_observed_seconds": 20.555,
+  "board_observed_seconds": 19.001,
+  "timing_us": {
+    "screen_update": [
+      15,
+      296146,
+      285800
+    ],
+    "camera_init": [
+      1,
+      3404209,
+      3404209
+    ],
+    "tick": [
+      704,
+      2222756,
+      751517
+    ],
+    "camera_prime": [
+      1,
+      23239,
+      23239
+    ],
+    "output": [
+      130,
+      15684,
+      2146
+    ],
+    "video_send": [
+      95,
+      104576,
+      1513
+    ],
+    "video_response": [
+      11,
+      3471108,
+      377542
+    ],
+    "camera_capture": [
+      20,
+      218460,
+      35537
+    ]
+  },
+  "board_capture_fps": 0.842,
+  "host_received_fps": 0.584,
+  "audio_startup_error": "Less than 24 KiB contiguous DMA before I2S",
+  "audio": {
+    "blocks": 0,
+    "bytes": 0,
+    "last_seq": 0,
+    "missing_blocks": 0,
+    "detected_resets": 0,
+    "max_capture_gap_ms": 0,
+    "max_adjacent_capture_gap_ms": 0,
+    "max_network_gap_ms": 0,
+    "nominal_pcm_seconds": 0.0,
+    "observed_span_s": 0,
+    "peak": [
+      0,
+      0
+    ],
+    "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "last_errors": [
+      "Audio HTTP 503",
+      "Audio HTTP 503",
+      "Audio HTTP 503",
+      "Audio HTTP 503",
+      "Audio HTTP 503"
+    ]
+  },
+  "board_audio_window": {
+    "blocks": 0,
+    "pcm_seconds": 0.0,
+    "elapsed_seconds": 19.001
+  }
+}

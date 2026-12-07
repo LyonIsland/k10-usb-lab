@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from validate_sensor_lab import ALL_PROFILES, make_package
+from validate_sensor_lab import ALL_PROFILES, audio_gate, make_package, missing_media_prerequisite
 
 with patch.dict(sys.modules, {'machine': SimpleNamespace(I2C=object, Pin=object),
                               'project_program': SimpleNamespace(camera_dma_largest=lambda: 0)}):
@@ -60,6 +60,57 @@ class SensorMathTests(unittest.TestCase):
 
 
 class PackageTests(unittest.TestCase):
+    def test_media_startup_trace_is_tagged_and_bounded(self):
+        lab = app.SensorLab.__new__(app.SensorLab)
+        lab.media_probe, lab.trace_lines = True, 0
+        lab.audio_error = None
+        lab.timing = {}
+        lab.last_tick_phase = ('camera_init', 12400)
+        with tempfile.TemporaryDirectory() as parent:
+            path = Path(parent) / 'startup.trace'
+            with patch.object(app, 'TRACE_PATH', path), patch.object(app, 'MEDIA_TRACE', 'run-123'), \
+                    patch.object(app, 'camera_dma_largest', return_value=11264), patch('builtins.print'), \
+                    patch.object(app.time, 'ticks_us', side_effect=range(100), create=True), \
+                    patch.object(app.time, 'ticks_diff', lambda a, b: a - b, create=True):
+                for idx in range(20):
+                    lab.media_log('checkpoint-%d' % idx)
+            lines = path.read_text().splitlines()
+            self.assertEqual(lines[:2], ['run-123', 'checkpoint-0 11264B 12ms '])
+            self.assertEqual(len(lines), 12)
+
+    def test_media_load_advances_only_after_the_preceding_stage_passes(self):
+        self.assertIsNone(missing_media_prerequisite('microphone', set()))
+        self.assertIsNotNone(missing_media_prerequisite('audio_camera', set()))
+        self.assertIsNone(missing_media_prerequisite('audio_camera', {'microphone'}))
+        self.assertIsNotNone(missing_media_prerequisite('audio_camera_inputs', {'microphone'}))
+        self.assertIsNone(missing_media_prerequisite('audio_camera_inputs', {'microphone', 'audio_camera'}))
+
+    def test_media_gate_requires_board_coverage_and_additional_camera_frames(self):
+        checks = {name: True for name in ('continued_polling', 'all_inputs_advanced', 'values_in_hardware_ranges',
+                                          'no_new_sensor_errors', 'audio_continuity', 'stereo_pcm_on_host')}
+        self.assertFalse(audio_gate({'checks': checks}, False))
+        checks['board_audio_continuity'] = True
+        self.assertTrue(audio_gate({'checks': checks}, False))
+        self.assertFalse(audio_gate({'checks': checks}, True))
+        checks['fresh_frame_path'] = True
+        self.assertTrue(audio_gate({'checks': checks}, True))
+
+    def test_closed_audio_socket_returns_its_buffer_to_the_pool(self):
+        client = Mock()
+        client.send.side_effect = [3, OSError('disconnected')]
+        instrumentation = SimpleNamespace(audio_buffers=[], record=Mock())
+        storage = bytearray(16)
+        with patch.object(app.time, 'ticks_us', side_effect=range(10), create=True), \
+                patch.object(app.time, 'ticks_diff', lambda a, b: a - b, create=True):
+            conn = app.MeasuredSocket(client, instrumentation, 'audio', (b'123', b'456'), storage)
+            self.assertEqual(conn.send(b'123'), 3)
+            with self.assertRaises(OSError):
+                conn.send(b'456')
+            conn.close()
+        self.assertEqual(instrumentation.audio_buffers, [storage])
+        self.assertEqual([record.args[0] for record in instrumentation.record.call_args_list],
+                         ['audio_send', 'audio_send'])
+
     def test_first_tick_keeps_the_installed_ota_route(self):
         ota_route = Mock()
         lab = app.SensorLab.__new__(app.SensorLab)
@@ -67,6 +118,7 @@ class PackageTests(unittest.TestCase):
         lab.original_route = None
         lab.enabled = ()
         lab.mic = lab.camera = None
+        lab.media_probe = False
         lab.next_poll = 1
         with patch.object(app.time, 'ticks_diff', lambda a, b: a - b, create=True):
             lab.tick(0)

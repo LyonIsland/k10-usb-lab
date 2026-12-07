@@ -4,12 +4,12 @@
   "previous_hardware_observations": [
     {
       "scenario": "Wi-Fi OTA, heartbeat and reboot",
-      "evidence": "evidence/devkit-runs/ota-smoke-20261207T001934-a3a41a/summary.json",
+      "evidence": ".local/devkit-runs/ota-smoke-20261207T001934-a3a41a/summary.json",
       "validated": true
     },
     {
       "scenario": "K10 camera over Wi-Fi to local Mac",
-      "evidence": "evidence/camera-public/live-lan-validation.json",
+      "evidence": ".local/camera-public/live-lan-validation.json",
       "size": [
         160,
         120
@@ -18,7 +18,7 @@
     },
     {
       "scenario": "K10 camera via a temporary public tunnel",
-      "evidence": "evidence/camera-public/public-validation.json",
+      "evidence": ".local/camera-public/public-validation.json",
       "size": [
         160,
         120
@@ -29,14 +29,14 @@
     },
     {
       "scenario": "Dark frame and public tunnel throttling",
-      "evidence": "evidence/camera-public/black-frame-check.json",
+      "evidence": ".local/camera-public/black-frame-check.json",
       "reported_dark_mean_8bit": 4.84,
       "normal_local_luminance_8bit": 149.31,
       "public_frame_issues_seen": true
     },
     {
       "scenario": "On-board two-channel microphone amplitude",
-      "evidence": "evidence/voice-face/mic-metrics-validation.json",
+      "evidence": ".local/voice-face/mic-metrics-validation.json",
       "quiet_peaks": [
         [
           137,
@@ -76,7 +76,7 @@
     },
     {
       "scenario": "On-board offline speech, two face commands",
-      "evidence": "evidence/voice-face/offline-validation.json",
+      "evidence": ".local/voice-face/offline-validation.json",
       "standalone_results": {
         "faces": [
           "smile",
@@ -109,5 +109,23 @@
     "real_k10": true,
     "hosted_hotspot_tests": "pending for macOS and Windows",
     "comparable_router_tests": "pending for macOS and Windows"
-  }
+  },
+  "followup_audio_qualification": {
+    "updated_at": "2026-12-07T23:08:12.108594+08:00",
+    "local_lan": true,
+    "first_measurement": "audio-baseline-20261207T222854851748/summary.json",
+    "firmware_buffer_compatibility": "20261207T223310096128/summary.json",
+    "steady_state_regression": "20261207T223606269931/summary.json",
+    "current_run": "20261207T224301888198/summary.json",
+    "standard": "../../INPUT_STANDARD.md",
+    "av_read_only_usb_attempt": "av-diagnostics-20261207T225614132741/summary.json",
+    "av_startup_trace": "av-diagnostics-20261207T230206870387/board-startup-trace.log",
+    "av_i2s_after_wifi": "av-diagnostics-20261207T230524919219/trial-window/result.json",
+    "av_i2s_after_wifi_trace": "av-diagnostics-20261207T230524919219/board-startup-trace.log",
+    "physical_light_followup": "light-stimulus-20261207T231650686441/summary.json",
+    "audio_repeat_with_drops": "20261207T231255542619/microphone/result.json",
+    "audio_larger_batches": "20261207T232111961443/microphone/result.json",
+    "latest_confirmed_version": "sensor-microphone-20261207T232111-443"
+  },
+  "archive_updated_on": "2026-12-08"
 }

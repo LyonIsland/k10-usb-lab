@@ -37,7 +37,7 @@
 
 USB `lab_status.mode` 的三个值是 `select`、`development`、`run`，可用来核对启动状态。旧版固定相机模式的历史结果仍保存在本机。
 
-本交接包的实板调试手册位于 [evidence/K10-WIRELESS-DEBUG.md](evidence/K10-WIRELESS-DEBUG.md)。其中链接到实际部署包、失败日志、复用脚本和网络兼容性记录。后续执行测试会写入本机 `.local/`。
+本机实板调试手册位于 `.local/K10-WIRELESS-DEBUG.md`。其中链接到实际部署包、失败日志、复用脚本和网络兼容性记录。
 
 ### A 模式重新配网
 
@@ -97,6 +97,8 @@ python ota_client.py status --host 192.168.0.254
 将示例 IP 换成 K10 的局域网地址。语音任务先启动，等待原生任务初始化命令表后再注册口令。语音回调只记录命令，屏幕在应用主循环更新。通过只读串口验收时，`VOICE_DISPLAY` 中命令 ID 1 对应笑脸，2 对应哭脸。
 
 ### A Dev 传感器组合测试与本地 Agent 工作流
+
+课堂用法、复用配置和验收门槛见 [K10 课堂输入开发规范](INPUT_STANDARD.md)。
 
 开机按 A 进入开发模式。若屏幕显示 `LISTENING`、`SMILE` 或 `CRY`，先按 RST 回到菜单再选 A。将命令里的 IP 换成板子的局域网地址。
 
@@ -217,7 +219,7 @@ MicroPython 解释器；任意 Python 仍能直接操作文件系统、改硬件
 先在控制台暂停采样并释放串口，再执行（端口以 `k10.cmd ports` 为准）：
 
 ```powershell
-.\.venv\Scripts\python.exe -X utf8 install_ota.py --port COM6 --expected-device K10ID-REDACTED
+.\.venv\Scripts\python.exe -X utf8 install_ota.py --port COM6 --expected-device K10ID-dcb4d92b4d34
 ```
 
 安装器保存原应用及被替换的扩展文件，核对设备标识，校验传输哈希后安装并重启。

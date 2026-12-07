@@ -1,0 +1,217 @@
+{
+  "polls_ok": 16,
+  "polls_total": 16,
+  "http_errors": [],
+  "counters": {
+    "mic": 404
+  },
+  "advances": {
+    "mic": 298
+  },
+  "ranges": {
+    "mic": [
+      [
+        126,
+        229
+      ],
+      [
+        131,
+        263
+      ]
+    ]
+  },
+  "error_delta": {},
+  "mode_history": [
+    "normal"
+  ],
+  "events": [
+    [
+      3748,
+      "output",
+      "normal"
+    ]
+  ],
+  "pool_dma_min_b": 11264,
+  "pool_python_min_b": 7740576,
+  "mic_max": [
+    408,
+    359
+  ],
+  "frames_advanced": 0,
+  "host_frames_ok": 0,
+  "host_frame_requests": 0,
+  "unique_frame_digests": 0,
+  "simultaneous_frame_rounds": [],
+  "last_state": {
+    "errors": {},
+    "timing_us": {
+      "audio_send": [
+        353,
+        440979,
+        44467
+      ],
+      "i2s_init": [
+        1,
+        3401348,
+        3401348
+      ],
+      "output": [
+        152,
+        14075,
+        199
+      ],
+      "tick": [
+        626,
+        2952625,
+        143629
+      ],
+      "i2s_collect": [
+        626,
+        2724482,
+        143439
+      ],
+      "audio_response": [
+        74,
+        14126439,
+        370255
+      ],
+      "screen_update": [
+        2,
+        290849,
+        287854
+      ]
+    },
+    "python_free_b": 7740576,
+    "sample_period_ms": 150,
+    "status": {
+      "lcd": true,
+      "profile": "microphone",
+      "counts": {
+        "mic": 404
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "baseline": {},
+    "audio_capture": {
+      "max_interval_ms": 1846,
+      "max_poll_gap_ms": 1808,
+      "i2s_read_max_us": 1754,
+      "pcm_prepare_max_us": 133121,
+      "i2s_read_count": 1031,
+      "buffered_bytes": 0,
+      "elapsed_ms": 32000,
+      "blocks": 404
+    },
+    "capture_ms": null,
+    "dma_b": [
+      122880,
+      106496,
+      11264
+    ],
+    "output_modes": [
+      "normal"
+    ],
+    "mic_max": [
+      408,
+      359
+    ],
+    "values": {
+      "mic": [
+        202,
+        177
+      ]
+    },
+    "frame_period_ms": 0,
+    "uptime_ms": 31836,
+    "rgb": null,
+    "audio_error": null,
+    "initialization_errors": {},
+    "events": [
+      [
+        3748,
+        "output",
+        "normal"
+      ]
+    ],
+    "rgb_enabled": false
+  },
+  "checks": {
+    "continued_polling": true,
+    "all_inputs_advanced": true,
+    "values_in_hardware_ranges": true,
+    "no_new_sensor_errors": true,
+    "screen_update_reported": true,
+    "rgb_output_reported": true,
+    "mic_reads_nonzero": true,
+    "stereo_pcm_on_host": true,
+    "audio_continuity": true,
+    "board_audio_continuity": true,
+    "interactive_audio_delivery": false
+  },
+  "host_observed_seconds": 20.292,
+  "board_observed_seconds": 19.117,
+  "timing_us": {
+    "audio_send": [
+      353,
+      440979,
+      44467
+    ],
+    "i2s_init": [
+      1,
+      3401348,
+      3401348
+    ],
+    "output": [
+      152,
+      14075,
+      199
+    ],
+    "tick": [
+      626,
+      2952625,
+      143629
+    ],
+    "i2s_collect": [
+      626,
+      2724482,
+      143439
+    ],
+    "audio_response": [
+      74,
+      14126439,
+      370255
+    ],
+    "screen_update": [
+      2,
+      290849,
+      287854
+    ]
+  },
+  "audio_startup_error": null,
+  "audio": {
+    "blocks": 315,
+    "bytes": 1290240,
+    "last_seq": 421,
+    "missing_blocks": 0,
+    "detected_resets": 0,
+    "max_capture_gap_ms": 204,
+    "max_adjacent_capture_gap_ms": 204,
+    "max_network_gap_ms": 610,
+    "nominal_pcm_seconds": 20.16,
+    "observed_span_s": 20.123,
+    "peak": [
+      414,
+      349
+    ],
+    "payload_sha256": "5dd4f27a77ad4b6c8f1739d677f0356295bd7cddb96cd2f593cc1c6568765b38",
+    "last_errors": []
+  },
+  "board_audio_window": {
+    "blocks": 298,
+    "pcm_seconds": 19.072,
+    "elapsed_seconds": 19.117
+  }
+}

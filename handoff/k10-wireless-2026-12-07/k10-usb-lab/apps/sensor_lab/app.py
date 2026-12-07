@@ -2,13 +2,14 @@
 
 import gc
 import time
-from .audio import StereoCapture
+from .audio import MAX_RESPONSE_BYTES, StereoCapture
 from .inputs import ClimateBusy, Inputs
 from .profiles import DEFAULT_INPUTS, INPUT_GROUPS, PROFILES
-from .settings import AUDIO_TOKEN, PROFILE
+from .settings import AUDIO_TOKEN, I2S_AFTER_WIFI, MEDIA_TRACE, PROFILE
 from project_program import camera_dma_largest
 
 tick_budget_ms = 1500
+TRACE_PATH = 'user_apps/media-startup.trace'
 COLORS = {'ready': (0, 2, 2), 'normal': (6, 3, 0), 'dark': (0, 0, 7),
           'tilt': (6, 0, 6), 'humid': (0, 7, 4), 'sound': (7, 0, 0),
           'paused': (0, 2, 4), 'manual': (0, 6, 0)}
@@ -24,7 +25,43 @@ def status():
 
 
 def tick(board, now):
+    started = time.ticks_us()
     lab.tick(now)
+    elapsed = time.ticks_diff(time.ticks_us(), started)
+    lab.record('tick', elapsed)
+    if elapsed > tick_budget_ms * 1000:
+        worst = lab.last_tick_phase
+        raise RuntimeError('tick=%dms %s=%dms dma=%d' % (
+            elapsed // 1000, worst[0], worst[1] // 1000, camera_dma_largest()))
+
+
+class MeasuredSocket:
+    def __init__(self, sock, app, kind, parts, storage=None):
+        self.sock = sock
+        self.app = app
+        self.kind = kind
+        self.remaining = sum(len(part) for part in parts)
+        self.started = time.ticks_us()
+        self.storage = storage
+
+    def send(self, data):
+        started = time.ticks_us()
+        try:
+            sent = self.sock.send(data)
+        finally:
+            self.app.record(self.kind + '_send', time.ticks_diff(time.ticks_us(), started))
+        self.remaining -= sent
+        return sent
+
+    def close(self):
+        if self.remaining == 0:
+            self.app.record(self.kind + '_response', time.ticks_diff(time.ticks_us(), self.started))
+        try:
+            self.sock.close()
+        finally:
+            if self.storage is not None:
+                self.app.audio_buffers.append(self.storage)
+                self.storage = None
 
 
 class SensorLab:
@@ -34,27 +71,33 @@ class SensorLab:
         self.enabled = INPUT_GROUPS.get(PROFILE, DEFAULT_INPUTS)
         self.camera = None
         self.mic = None
+        self.audio_buffers = []
         self.audio_error = None
         self.last_sound = None
+        self.timing = {}
+        self.last_tick_phase = ('other', 0)
+        self.media_probe = camera and microphone
+        self.media_network = None
+        self.trace_lines = 0
+        self.defer_i2s = self.media_probe and I2S_AFTER_WIFI
         self.memory = [camera_dma_largest()]
+        self.media_log('start')
         if camera:
-            self.web.prepare_camera()
+            self.media_log('camera_init')
+            self.timed('camera_init', self.web.prepare_camera)
             if not board.camera_ready:
                 raise RuntimeError('Camera: ' + self.web.camera_error)
             self.camera = self.web.camera
-            self.camera.read_frame()
-        if microphone:
-            try:
-                if camera and camera_dma_largest() < 24576:
-                    raise MemoryError('Less than 24 KiB contiguous DMA before I2S')
-                self.mic = StereoCapture()
-            except (OSError, MemoryError, ValueError) as exc:
-                self.audio_error = str(exc)[:120]
+            self.media_log('camera_prime')
+            self.timed('camera_prime', self.camera.read_frame)
+            self.media_log('camera_ready')
+        if microphone and not self.defer_i2s:
+            self.start_microphone()
         self.memory.append(camera_dma_largest())
-        self.inputs = Inputs(self.enabled)
+        self.inputs = Inputs(self.enabled) if self.enabled else None
         from machine import Pin
         from neopixel import NeoPixel
-        self.pixels = NeoPixel(Pin(46, Pin.OUT), 3)
+        self.pixels = NeoPixel(Pin(46, Pin.OUT), 3) if self.enabled else None
         now = time.ticks_ms()
         self.started = now
         self.next_poll = self.next_frame = self.next_aht = now
@@ -74,10 +117,62 @@ class SensorLab:
         self.buttons = self.candidate = None
         self.output = ''
         self.lcd_text = None
+        self.screen_ip = None
         self.next_lcd = now
         self.original_route = None
         self.original_overlay = self.web.overlay
         self.web.overlay = self.overlay
+
+    def record(self, name, elapsed):
+        stats = self.timing.get(name)
+        if stats is None:
+            self.timing[name] = [1, elapsed, elapsed]
+        else:
+            stats[0] += 1
+            stats[1] += elapsed
+            stats[2] = max(elapsed, stats[2])
+
+    def start_microphone(self):
+        self.media_log('i2s_init')
+        try:
+            if self.camera is not None and camera_dma_largest() < 24576:
+                raise MemoryError('Less than 24 KiB contiguous DMA before I2S')
+            if AUDIO_TOKEN:
+                self.audio_buffers = [bytearray(MAX_RESPONSE_BYTES) for _ in range(2)]
+            self.mic = self.timed('i2s_init', StereoCapture)
+        except (OSError, MemoryError, ValueError) as exc:
+            self.audio_error = str(exc)[:120]
+            self.audio_buffers = []
+        self.media_log('i2s_ready' if self.mic is not None else 'i2s_unavailable')
+
+    def media_log(self, phase, detail=''):
+        if self.media_probe:
+            dma = camera_dma_largest()
+            elapsed = self.last_tick_phase[1] // 1000
+            note = (detail or self.audio_error or '').replace('\n', ' ')[:68]
+            print('K10_MEDIA', phase, 'dma', dma, note)
+            if MEDIA_TRACE and self.trace_lines < 11:
+                self.timed('startup_trace', self.write_trace, phase, dma, elapsed, note)
+
+    def write_trace(self, phase, dma, elapsed, note):
+        try:
+            with open(TRACE_PATH, 'w' if self.trace_lines == 0 else 'a') as trace:
+                if self.trace_lines == 0:
+                    trace.write(MEDIA_TRACE + '\n')
+                trace.write('%s %dB %dms %s\n' % (phase, dma, elapsed, note))
+        except OSError as exc:
+            print('K10_MEDIA trace_write_failed', type(exc).__name__)
+        self.trace_lines += 1
+
+    def timed(self, name, action, *args):
+        started = time.ticks_us()
+        try:
+            return action(*args)
+        finally:
+            elapsed = time.ticks_diff(time.ticks_us(), started)
+            self.record(name, elapsed)
+            if elapsed > self.last_tick_phase[1]:
+                self.last_tick_phase = (name, elapsed)
 
     def event(self, kind, value, now):
         self.events.append((time.ticks_diff(now, self.started), kind, value))
@@ -159,7 +254,8 @@ class SensorLab:
     def poll_mic(self, now):
         ready = self.read('mic', lambda: self.mic.collect(now))
         if ready:
-            self.save('mic', self.mic.peak)
+            self.values['mic'] = self.mic.peak
+            self.counts['mic'] = self.mic.sequence
             if max(self.mic.peak) >= 900:
                 self.last_sound = now
 
@@ -188,26 +284,38 @@ class SensorLab:
         else:
             mode = 'normal' if self.values else 'ready'
         if mode != self.output:
-            self.pixels.fill(COLORS[mode])
-            self.pixels.write()
+            if self.pixels is not None:
+                self.pixels.fill(COLORS[mode])
+                self.pixels.write()
             self.output = mode
             if mode not in self.observed_modes:
                 self.observed_modes.append(mode)
             self.event('output', mode, now)
 
     def tick(self, now):
+        self.last_tick_phase = ('other', 0)
+        if self.media_probe:
+            state = (self.web.ap_step, self.web.wifi_state, bool(self.web.ip))
+            if state != self.media_network:
+                self.media_network = state
+                self.media_log('network %s %s %s' % state, self.web.ap_error or self.web.network_error)
+            if self.defer_i2s and self.web.ip:
+                self.defer_i2s = False
+                self.start_microphone()
+                self.memory.append(camera_dma_largest())
         if self.original_route is None:
             # Dev installs its OTA router after start() and before the first tick.
             self.original_route = self.web.route
             self.web.route = self.route
         if 'climate' in self.enabled:
-            self.poll_climate(now)
+            self.timed('climate', self.poll_climate, now)
         if self.mic is not None:
-            self.poll_mic(now)
+            self.timed('i2s_collect', self.poll_mic, now)
         if time.ticks_diff(now, self.next_poll) >= 0:
             self.next_poll = time.ticks_add(now, self.poll_ms)
-            self.poll_sensors(now)
-            self.decide(now)
+            if self.enabled:
+                self.timed('inputs', self.poll_sensors, now)
+            self.timed('output', self.decide, now)
         # Reserve and prime the camera before Wi-Fi. Start continuous captures
         # after the station has an address to leave the initial join time to Wi-Fi.
         if (self.camera is not None and self.web.ip and not self.pause and
@@ -215,17 +323,24 @@ class SensorLab:
             self.next_frame = time.ticks_add(now, self.frame_ms)
             started = time.ticks_ms()
             try:
-                self.camera.read_frame()
+                self.timed('camera_capture', self.camera.read_frame)
+                if self.frame_count == 0:
+                    self.media_log('first_frame')
                 self.frame_count += 1
                 self.frame_time_ms = time.ticks_diff(time.ticks_ms(), started)
             except (OSError, ValueError, RuntimeError) as exc:
                 self.error('camera', exc)
 
     def overlay(self):
+        if self.mic is not None and self.screen_ip == self.web.ip:
+            return
         now = time.ticks_ms()
         if time.ticks_diff(now, self.next_lcd) < 0:
             return
         self.next_lcd = time.ticks_add(now, 2000)
+        self.timed('screen_update', self.update_screen)
+
+    def update_screen(self):
         if self.web.label is None:
             self.original_overlay()
             self.web.label.set_pos(4, 36)
@@ -235,6 +350,7 @@ class SensorLab:
         if text != self.lcd_text:
             self.web.label.set_text(text)
             self.lcd_text = text
+        self.screen_ip = self.web.ip
 
     def status(self):
         return {'scenario': 'sensor-lab', 'profile': PROFILE, 'counts': self.counts,
@@ -246,12 +362,15 @@ class SensorLab:
         if method == b'GET' and path == b'/sensor-lab/state':
             self.web.json_response(client, '200 OK', {
                 'status': self.status(), 'values': self.values, 'errors': self.errors,
-                'initialization_errors': self.inputs.config_errors, 'baseline': self.baseline,
+                'initialization_errors': self.inputs.config_errors if self.inputs else {}, 'baseline': self.baseline,
                 'events': self.events, 'output_modes': self.observed_modes,
-                'rgb': COLORS.get(self.output), 'mic_max': self.mic.max_peak if self.mic else None,
+                'rgb': COLORS.get(self.output) if self.pixels is not None else None,
+                'rgb_enabled': self.pixels is not None, 'mic_max': self.mic.max_peak if self.mic else None,
                 'audio_capture': self.mic.status() if self.mic else None,
                 'audio_error': self.audio_error,
                 'capture_ms': self.frame_time_ms, 'dma_b': self.memory + [camera_dma_largest()],
+                'uptime_ms': time.ticks_diff(time.ticks_ms(), self.started),
+                'timing_us': self.timing,
                 'python_free_b': gc.mem_free(), 'sample_period_ms': self.poll_ms,
                 'frame_period_ms': self.frame_ms})
         elif method == b'GET' and path.startswith(b'/sensor-lab/audio/'):
@@ -268,10 +387,22 @@ class SensorLab:
             if int(session) not in (0, self.mic.session):
                 self.web.json_response(client, '409 Conflict', {'error': 'Audio source restarted'})
                 return
-            body = self.mic.fetch(int(cursor))
-            if body:
-                self.web.response(client, '200 OK', 'application/octet-stream', body)
-            else:
+            if not self.audio_buffers:
+                self.web.json_response(client, '503 Service Unavailable', {'error': 'Audio responses busy'})
+                return
+            storage = self.audio_buffers.pop()
+            try:
+                body = self.mic.fetch(int(cursor), storage)
+                if body:
+                    self.web.response(client, '200 OK', 'application/octet-stream', body)
+                    client['socket'] = MeasuredSocket(client['socket'], self, 'audio', client['parts'], storage)
+                    storage = None
+            finally:
+                if storage is not None:
+                    self.audio_buffers.append(storage)
+            if not body:
                 self.web.response(client, '204 No Content', 'application/octet-stream', b'')
         else:
             self.original_route(client)
+            if method == b'GET' and path == b'/frame' and client.get('parts'):
+                client['socket'] = MeasuredSocket(client['socket'], self, 'video', client['parts'])
