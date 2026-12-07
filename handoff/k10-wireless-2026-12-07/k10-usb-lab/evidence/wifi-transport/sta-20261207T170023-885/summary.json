@@ -1,0 +1,10 @@
+{
+  "started": "2026-12-07T17:00:23.885024+08:00",
+  "host": "172.20.10.7",
+  "passed": true,
+  "boot_before": "aec3d9ac40d9696b",
+  "boot_after": "aec3d9ac40d9696b",
+  "recovery_ms": 7073,
+  "restored_version": "sensor-controls-20261207T164953-062",
+  "finished": "2026-12-07T17:01:46.170471+08:00"
+}

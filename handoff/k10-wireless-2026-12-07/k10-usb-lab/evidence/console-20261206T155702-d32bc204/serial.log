@@ -1,0 +1,13 @@
+{"time": 1796572623.012457, "text": "ESP-ROM:esp32s3-20210327"}
+{"time": 1796572623.012733, "text": "Build:Mar 27 2021"}
+{"time": 1796572623.013584, "text": "rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)"}
+{"time": 1796572623.0139, "text": "Saved PC:0x40383afa"}
+{"time": 1796572623.015363, "text": "SPIWP:0xee"}
+{"time": 1796572623.015575, "text": "mode:DIO, clock div:1"}
+{"time": 1796572623.017569, "text": "load:0x3fce2820,len:0x105c"}
+{"time": 1796572623.020202, "text": "load:0x403c8700,len:0x4"}
+{"time": 1796572623.022144, "text": "load:0x403c8704,len:0xb38"}
+{"time": 1796572623.024517, "text": "load:0x403cb700,len:0x2e40"}
+{"time": 1796572623.031956, "text": "entry 0x403c888c"}
+{"time": 1796572628.34555, "text": "@K10 {\"protocol\": 1, \"adapter\": \"0.3.0\", \"type\": \"ready\"}"}
+{"time": 1796572628.3616378, "text": "@K10 {\"error\": \"Unknown method\", \"id\": \"c5435cde27b3\", \"ok\": false}"}

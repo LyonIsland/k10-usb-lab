@@ -1,0 +1,133 @@
+{
+  "transport": "A Dev Wi-Fi HTTP",
+  "usb_data_ports_detected": 1,
+  "previous_version": "voice-face-20261207T020047",
+  "version": "voice-face-20261207T020505",
+  "boot_id": "80b7de1dd9c3b7d6",
+  "board": {
+    "native_events": 0,
+    "asr_ready": true,
+    "dma_stages": [
+      122880,
+      110592,
+      15360,
+      2304
+    ],
+    "scenario": "voice-face",
+    "last_native_id": null,
+    "commands_rendered": 0,
+    "wake_events": 0,
+    "commands_seen": 0,
+    "codec": {
+      "address": 17,
+      "after": [
+        128,
+        58,
+        1,
+        1,
+        26,
+        26
+      ],
+      "before": [
+        128,
+        58,
+        1,
+        1,
+        16,
+        16
+      ]
+    },
+    "last_command_id": 0,
+    "lcd_ready": true,
+    "expression": "ready"
+  },
+  "observations": [
+    {
+      "source": "Mac speaker",
+      "phrase": "笑脸",
+      "native_events_before": 0,
+      "observed_at": "2026-12-07T02:06:07.110641+08:00",
+      "native_events": 0,
+      "asr_ready": true,
+      "dma_stages": [
+        122880,
+        110592,
+        15360,
+        2304
+      ],
+      "scenario": "voice-face",
+      "last_native_id": null,
+      "commands_rendered": 0,
+      "wake_events": 1,
+      "commands_seen": 0,
+      "codec": {
+        "address": 17,
+        "after": [
+          128,
+          58,
+          1,
+          1,
+          26,
+          26
+        ],
+        "before": [
+          128,
+          58,
+          1,
+          1,
+          16,
+          16
+        ]
+      },
+      "last_command_id": 0,
+      "lcd_ready": true,
+      "expression": "ready"
+    },
+    {
+      "source": "Mac speaker",
+      "phrase": "苦脸",
+      "native_events_before": 0,
+      "observed_at": "2026-12-07T02:06:13.492432+08:00",
+      "native_events": 0,
+      "asr_ready": true,
+      "dma_stages": [
+        122880,
+        110592,
+        15360,
+        2304
+      ],
+      "scenario": "voice-face",
+      "last_native_id": null,
+      "commands_rendered": 0,
+      "wake_events": 1,
+      "commands_seen": 0,
+      "codec": {
+        "address": 17,
+        "after": [
+          128,
+          58,
+          1,
+          1,
+          26,
+          26
+        ],
+        "before": [
+          128,
+          58,
+          1,
+          1,
+          16,
+          16
+        ]
+      },
+      "last_command_id": 0,
+      "lcd_ready": true,
+      "expression": "ready"
+    }
+  ],
+  "microphone_signal_check": "mic-metrics-validation.json",
+  "spoken_test": {
+    "passed": false,
+    "reason": "Native offline engine emitted no command for repeated spoken tests; both microphone channels independently captured the local test voice."
+  }
+}

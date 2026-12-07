@@ -1,0 +1,37 @@
+{
+  "evidence_only": true,
+  "manifest": {
+    "format": 1,
+    "version": "sensor-audio-camera-20261207T162853-855",
+    "entry": "app.py",
+    "files": [
+      {
+        "name": "app.py",
+        "size": 10697,
+        "sha256": "6503357407fcd2fbaf4fca5f2567e8070834490d19fd9d2e8ca9f149fff6a6dc"
+      },
+      {
+        "name": "audio.py",
+        "size": 2203,
+        "sha256": "4882fe14654b78020ba54489fc9a187dab88431cf8fdcce412571a28f293024f"
+      },
+      {
+        "name": "inputs.py",
+        "size": 3103,
+        "sha256": "d1221459679640d502a193f5caae2b3d5c252f178f317fb30817436b1b8122de"
+      },
+      {
+        "name": "profiles.py",
+        "size": 718,
+        "sha256": "243f95a7d764bedb112885bab89f96c5cc12e20b7911868bd17920b8c58ef071"
+      },
+      {
+        "name": "settings.py",
+        "size": 74,
+        "sha256": "fc855947feb9e7c22b382f958dbddb5a4a1bbf8d710a1de4585d65fbd26a1fee"
+      }
+    ]
+  },
+  "original_package_sha256": "25b09cd575df4299797038dd3f0ff6eba587e036f5b4f3b6cd86c9781380fe1b",
+  "note": "历史包含测试凭据或临时链接。保留原始清单和校验值，请用最新源码重新生成可部署包。"
+}

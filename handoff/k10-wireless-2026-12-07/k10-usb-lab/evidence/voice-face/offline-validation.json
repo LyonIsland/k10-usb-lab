@@ -1,0 +1,23 @@
+{
+  "running_version": "voice-face-offline-20261207T022856",
+  "wifi_install_confirmed": true,
+  "screen_mode": "wifi-update",
+  "standalone_spoken_test": {
+    "version": "offline-diagnostic-20261207T022745",
+    "result": {
+      "faces": [
+        "smile",
+        "cry"
+      ],
+      "dma": [
+        122880,
+        36864
+      ],
+      "count": 2,
+      "startup_dma": 122880
+    }
+  },
+  "input_source": "Mac speaker playback to K10 built-in microphones",
+  "inference_device": "K10; Wi-Fi disabled during speech processing",
+  "button": "hold B for about two seconds while in A Dev"
+}

@@ -1,0 +1,15 @@
+{
+  "version": "offline-diagnostic-20261207T022745",
+  "result": {
+    "faces": [
+      "smile",
+      "cry"
+    ],
+    "dma": [
+      122880,
+      36864
+    ],
+    "count": 2,
+    "startup_dma": 122880
+  }
+}

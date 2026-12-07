@@ -1,0 +1,106 @@
+{
+  "host": "172.20.10.7",
+  "scope": "Real board over Wi-Fi HTTP, USB unused",
+  "cases": {
+    "duplicate_chunk": {
+      "offset_after_retry": 512
+    },
+    "reconnect_resume": {
+      "offset": 512,
+      "same_upload": true
+    },
+    "conflicting_manifest": "/dev/ota/begin HTTP 400: Another upload is in progress; abort it first",
+    "out_of_order_chunk": "/dev/ota/chunk HTTP 400: Out-of-order chunk",
+    "changed_retry": "/dev/ota/chunk HTTP 400: Conflicting retried chunk",
+    "incomplete_commit": "/dev/ota/commit HTTP 400: Incomplete upload or SHA-256 mismatch",
+    "sha256_mismatch": "/dev/ota/commit HTTP 400: Incomplete upload or SHA-256 mismatch",
+    "cancel_keeps_active": true,
+    "partial_reboot": {
+      "before": "835c495c25476ade",
+      "after": "60432540dd0ae680",
+      "active_version": "sensor-camera-stress-20261207T162853-855",
+      "stale_session_rejected": "/dev/ota/chunk HTTP 400: Unknown upload"
+    },
+    "confirmed_probe": {
+      "version": "transport-20261207T164650-064",
+      "boot": "b4947fb9aeb71c21"
+    },
+    "confirmed_reboot": "d89e8b8beb180278",
+    "rollback": {
+      "version": "sensor-camera-stress-20261207T162853-855",
+      "boot": "cac7180a7bd8c38c"
+    }
+  },
+  "passed": true,
+  "initial_version": "sensor-camera-stress-20261207T162853-855",
+  "initial_fingerprints": {
+    "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+    "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+    "project_program.py": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+    "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661",
+    "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707"
+  },
+  "camera_before_probe": {
+    "http": 200,
+    "bytes": 38400,
+    "ms": 531,
+    "valid": true,
+    "sha256": "a792ef1ca213bab5bb9e0f82f2d08684554ad961ec473f68be107744c435ce17"
+  },
+  "camera_frame_samples": [
+    {
+      "http": 200,
+      "bytes": 38400,
+      "ms": 2631,
+      "valid": true,
+      "sha256": "91bbc09a49f900b6d3748c71926a04c4cf212767ee642e4efcd7be0b372f168e"
+    },
+    {
+      "http": 200,
+      "bytes": 38400,
+      "ms": 1517,
+      "valid": true,
+      "sha256": "40dc8fa0aceacb82ffb04f7c3e9cbbe007f4c0f40d87f77d6cbf5a7d89581771"
+    },
+    {
+      "http": 200,
+      "bytes": 38400,
+      "ms": 1293,
+      "valid": true,
+      "sha256": "297f6d2a95953ef65fc941058161021f2d7384fa0270e126494d60a73617d26b"
+    },
+    {
+      "http": 200,
+      "bytes": 38400,
+      "ms": 3021,
+      "valid": true,
+      "sha256": "d9047f3452b0aef12b6c06edd52fa31529e2e98c2aaa207ad7341ef91312c8fe"
+    },
+    {
+      "http": 200,
+      "bytes": 38400,
+      "ms": 1384,
+      "valid": true,
+      "sha256": "03575c562ba9117660aaa22f6e0dcb0dd7708c60d98b9c75c62af95567eb2681"
+    },
+    {
+      "http": 200,
+      "bytes": 38400,
+      "ms": 1456,
+      "valid": true,
+      "sha256": "c606ec77fc3f32586ffb52c1f794d1602abce4bb4bf28f01a03cc43ade09a222"
+    },
+    {
+      "http": 200,
+      "bytes": 38400,
+      "ms": 931,
+      "valid": true,
+      "sha256": "8a354bf71ee7465df3cea41d39a3e0f7e9f79b8234406f48e1deda2b1f302cff"
+    }
+  ],
+  "camera_while_staging": {
+    "ok": 7,
+    "total": 7
+  },
+  "finished_at": "2026-12-07T16:48:59.749551+08:00"
+}

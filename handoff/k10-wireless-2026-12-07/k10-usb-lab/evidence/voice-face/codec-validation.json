@@ -1,0 +1,45 @@
+{
+  "transport": "A Dev Wi-Fi HTTP",
+  "usb_data_ports_detected": 1,
+  "previous_version": "voice-face-20261207T015039",
+  "version": "voice-face-20261207T020047",
+  "boot_id": "ea2e95588f9e964f",
+  "board": {
+    "native_events": 0,
+    "asr_ready": true,
+    "dma_stages": [
+      122880,
+      110592,
+      15360,
+      2304
+    ],
+    "scenario": "voice-face",
+    "last_native_id": null,
+    "commands_rendered": 0,
+    "wake_events": 1,
+    "commands_seen": 0,
+    "codec": {
+      "address": 17,
+      "after": [
+        128,
+        58,
+        1,
+        1,
+        16,
+        16
+      ],
+      "before": [
+        128,
+        58,
+        1,
+        1,
+        16,
+        16
+      ]
+    },
+    "last_command_id": 0,
+    "lcd_ready": true,
+    "expression": "ready"
+  },
+  "observations": []
+}

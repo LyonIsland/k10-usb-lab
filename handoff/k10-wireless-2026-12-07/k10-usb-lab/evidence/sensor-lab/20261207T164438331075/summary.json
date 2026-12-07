@@ -1,0 +1,171 @@
+{
+  "time": "2026-12-07T16:44:38.331+08:00",
+  "transport": "Wi-Fi HTTP OTA; USB not opened",
+  "host": "172.20.10.7",
+  "profiles": {
+    "camera_stress": {
+      "polls_ok": 13,
+      "polls_total": 15,
+      "http_errors": [
+        "timed out"
+      ],
+      "counters": {
+        "climate": 10,
+        "light": 29,
+        "acceleration": 29,
+        "buttons": 29
+      },
+      "advances": {
+        "climate": -35,
+        "light": -115,
+        "acceleration": -115,
+        "buttons": -115
+      },
+      "ranges": {
+        "climate": [
+          [
+            36.47,
+            36.69
+          ],
+          [
+            36.89,
+            38.72
+          ]
+        ],
+        "light": [
+          [
+            336.87,
+            337.54
+          ]
+        ],
+        "acceleration": [
+          [
+            -122,
+            -108
+          ],
+          [
+            -42,
+            -33
+          ],
+          [
+            -964,
+            -929
+          ]
+        ],
+        "buttons": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "error_delta": {},
+      "mode_history": [
+        "normal"
+      ],
+      "events": [
+        [
+          2693,
+          "output",
+          "normal"
+        ]
+      ],
+      "pool_dma_min_b": 1920,
+      "pool_python_min_b": 7761472,
+      "mic_max": null,
+      "frames_advanced": -41,
+      "host_frames_ok": 0,
+      "host_frame_requests": 0,
+      "unique_frame_digests": 0,
+      "simultaneous_frame_rounds": [],
+      "last_state": {
+        "capture_ms": 4,
+        "status": {
+          "lcd": true,
+          "profile": "camera_stress",
+          "counts": {
+            "light": 29,
+            "buttons": 29,
+            "climate": 10,
+            "acceleration": 29
+          },
+          "mode": "normal",
+          "frames": 8,
+          "scenario": "sensor-lab",
+          "paused": false
+        },
+        "initialization_errors": {},
+        "rgb": [
+          6,
+          3,
+          0
+        ],
+        "audio_error": null,
+        "output_modes": [
+          "normal"
+        ],
+        "dma_b": [
+          122880,
+          90112,
+          1920
+        ],
+        "python_free_b": 7919328,
+        "audio_capture": null,
+        "mic_max": null,
+        "events": [
+          [
+            2693,
+            "output",
+            "normal"
+          ]
+        ],
+        "sample_period_ms": 120,
+        "frame_period_ms": 420,
+        "values": {
+          "light": 337.54,
+          "buttons": [
+            0,
+            0
+          ],
+          "climate": [
+            36.47,
+            36.89
+          ],
+          "acceleration": [
+            -114,
+            -35,
+            -946
+          ]
+        },
+        "errors": {},
+        "baseline": {
+          "light": 336.87,
+          "climate": [
+            36.53,
+            37.05
+          ],
+          "acceleration": [
+            -113,
+            -40,
+            -948
+          ]
+        }
+      },
+      "checks": {
+        "continued_polling": false,
+        "all_inputs_advanced": false,
+        "values_in_hardware_ranges": true,
+        "no_sensor_errors": true,
+        "screen_update_reported": true,
+        "rgb_output_reported": true
+      }
+    }
+  },
+  "completed": true,
+  "initial_version": "sensor-camera-stress-20261207T162853-855",
+  "finished_at": "2026-12-07T16:45:20.525+08:00"
+}

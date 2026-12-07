@@ -1,0 +1,13 @@
+{"time": 1796573445.0991292, "text": "ESP-ROM:esp32s3-20210327"}
+{"time": 1796573445.099427, "text": "Build:Mar 27 2021"}
+{"time": 1796573445.100234, "text": "rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)"}
+{"time": 1796573445.100538, "text": "Saved PC:0x40383afa"}
+{"time": 1796573445.1019452, "text": "SPIWP:0xee"}
+{"time": 1796573445.102217, "text": "mode:DIO, clock div:1"}
+{"time": 1796573445.104233, "text": "load:0x3fce2820,len:0x105c"}
+{"time": 1796573445.1069162, "text": "load:0x403c8700,len:0x4"}
+{"time": 1796573445.1087801, "text": "load:0x403c8704,len:0xb38"}
+{"time": 1796573445.11119, "text": "load:0x403cb700,len:0x2e40"}
+{"time": 1796573445.118612, "text": "entry 0x403c888c"}
+{"time": 1796573450.065435, "text": "@K10 {\"a\": \"development\", \"b\": \"run\", \"type\": \"boot_select\"}"}
+{"time": 1796573450.067428, "text": "@K10 {\"lab_version\": 1, \"type\": \"ready\", \"adapter\": \"0.3.0\", \"protocol\": 1}"}

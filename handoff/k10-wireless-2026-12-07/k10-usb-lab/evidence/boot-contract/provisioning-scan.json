@@ -1,0 +1,22 @@
+{
+  "device": "K10ID-REDACTED",
+  "installed_at": "2026-12-07T16:05:02.252965+08:00",
+  "project_program_sha256": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+  "first_scan_build_sha256": "be319497e89862eb0d95e5300429702177158312f4d68d1458f9dde21b3f9ecd",
+  "hardware_portal_scan": {
+    "source": "user browser",
+    "target_visible": true,
+    "target_rssi_dbm": -33,
+    "association_error": 201
+  },
+  "retry_fix_installed_at": "2026-12-07T16:14:38.069188+08:00",
+  "retry_fix_hardware_result": {
+    "validated_at": "2026-12-07T16:20:08.458371+08:00",
+    "source": "user confirmed connection from browser",
+    "same_hotspot": true,
+    "wifi_connected": true,
+    "host_ota_verified": false
+  },
+  "wireless_application_deploy_verified": true,
+  "latest_probe_ip": "172.20.10.7"
+}

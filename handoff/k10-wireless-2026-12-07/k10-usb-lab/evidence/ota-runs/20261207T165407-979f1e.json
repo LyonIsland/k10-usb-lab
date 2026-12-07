@@ -1,0 +1,1995 @@
+{
+  "transport": "Wi-Fi HTTP only",
+  "host": "172.20.10.7",
+  "version": "sensor-controls-20261207T164953-062",
+  "before": {
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+      "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661",
+      "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707"
+    },
+    "core_integrity": true,
+    "active_version": "sensor-microphone-20261207T164953-062",
+    "last_error": null,
+    "app_tick_us": 17356,
+    "protocol": 1,
+    "previous_version": "sensor-camera-stress-20261207T162853-855",
+    "app_ticks": 383,
+    "active_slot": "b",
+    "tick_budget_ms": 1500,
+    "application": {
+      "lcd": true,
+      "profile": "microphone",
+      "counts": {
+        "buttons": 123,
+        "mic": 337,
+        "climate": 29,
+        "acceleration": 123,
+        "light": 123
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "upload_in_progress": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "boot_id": "75079d523cd7ac8e",
+    "healthy": true,
+    "pending": false,
+    "core_ready": true,
+    "running_version": "sensor-microphone-20261207T164953-062"
+  },
+  "after": {
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+      "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661",
+      "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707"
+    },
+    "core_integrity": true,
+    "active_version": "sensor-controls-20261207T164953-062",
+    "last_error": null,
+    "app_tick_us": 113,
+    "protocol": 1,
+    "previous_version": "sensor-microphone-20261207T164953-062",
+    "app_ticks": 117,
+    "active_slot": "a",
+    "tick_budget_ms": 1500,
+    "application": {
+      "lcd": true,
+      "profile": "controls",
+      "counts": {
+        "light": 28,
+        "buttons": 28,
+        "climate": 6,
+        "acceleration": 28
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "upload_in_progress": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "boot_id": "aa2869e984966c4a",
+    "healthy": true,
+    "pending": false,
+    "core_ready": true,
+    "running_version": "sensor-controls-20261207T164953-062"
+  },
+  "resident_unchanged": true,
+  "events": [
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 1920.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 1887.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 117.9
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/begin",
+      "sent_bytes": 634,
+      "status": 200,
+      "elapsed_ms": 4254.0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 114.5
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 753,
+      "status": 200,
+      "elapsed_ms": 311.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 220.4
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 755,
+      "status": 200,
+      "elapsed_ms": 292.8
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 133.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1143.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 117.8
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 301.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 179.5
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 430.8
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 110.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1128.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 201.6
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 358.4
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 103.5
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 359.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 208.6
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1036.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 131.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 453.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 118.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 307.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 139.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1098.9
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 149.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 374.0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 231.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1037.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 112.4
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 439.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 129.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 422.0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 121.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1115.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 137.9
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 344.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 139.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 334.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 129.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1158.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 133.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 757,
+      "status": 200,
+      "elapsed_ms": 348.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 195.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 601,
+      "status": 200,
+      "elapsed_ms": 414.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 840.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 755,
+      "status": 200,
+      "elapsed_ms": 465.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 183.6
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 757,
+      "status": 200,
+      "elapsed_ms": 332.4
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 127.8
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 1114.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 104.8
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 306.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 168.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 390.0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 121.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 354,
+      "status": 200,
+      "elapsed_ms": 1087.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 116.9
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 323.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 140.8
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 411.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 115.4
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 759,
+      "status": 200,
+      "elapsed_ms": 998.8
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 167.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 759,
+      "status": 200,
+      "elapsed_ms": 440.0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 161.4
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 759,
+      "status": 200,
+      "elapsed_ms": 373.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 895.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 759,
+      "status": 200,
+      "elapsed_ms": 346.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 136.9
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 119,
+      "status": 200,
+      "elapsed_ms": 388.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 124.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 376.0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 806.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 352,
+      "status": 200,
+      "elapsed_ms": 407.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 106.8
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 174,
+      "status": 200,
+      "elapsed_ms": 249.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 103.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/commit",
+      "sent_bytes": 32,
+      "status": 200,
+      "elapsed_ms": 3929.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 1258.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "link_error": "TimeoutError",
+      "elapsed_ms": 6001.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "link_error": "TimeoutError",
+      "elapsed_ms": 6001.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "link_error": "TimeoutError",
+      "elapsed_ms": 6002.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "link_error": "TimeoutError",
+      "elapsed_ms": 6002.0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "link_error": "TimeoutError",
+      "elapsed_ms": 6001.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 4657.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 807.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 242.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/begin",
+      "sent_bytes": 632,
+      "status": 200,
+      "elapsed_ms": 5588.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 171.6
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 753,
+      "status": 200,
+      "elapsed_ms": 422.4
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 126.8
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 755,
+      "status": 200,
+      "elapsed_ms": 450.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 140.4
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1056.4
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 152.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 456.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 177.6
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 317.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 183.6
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1142.4
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 168.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 380.9
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 197.9
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1052.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 206.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 401.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 106.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 331.8
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 177.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1139.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 126.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 443.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 130.5
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 396.0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 864.4
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 394.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 131.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 394.8
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 142.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1056.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 146.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 386.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 138.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 345.4
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 186.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1166.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 132.5
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 420.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 115.6
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 757,
+      "status": 200,
+      "elapsed_ms": 377.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 178.6
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 757,
+      "status": 200,
+      "elapsed_ms": 1178.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 132.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 441,
+      "status": 200,
+      "elapsed_ms": 320.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 245.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 755,
+      "status": 200,
+      "elapsed_ms": 357.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 795.6
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 757,
+      "status": 200,
+      "elapsed_ms": 370.0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 125.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 372.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 181.6
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 1084.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 155.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 359.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 174.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 354,
+      "status": 200,
+      "elapsed_ms": 297.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 163.9
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1114.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 151.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 323.0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 140.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 759,
+      "status": 200,
+      "elapsed_ms": 548.8
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 714.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 759,
+      "status": 200,
+      "elapsed_ms": 303.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 257.6
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 759,
+      "status": 200,
+      "elapsed_ms": 333.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 157.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 759,
+      "status": 200,
+      "elapsed_ms": 1161.4
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 169.8
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 295,
+      "status": 200,
+      "elapsed_ms": 380.8
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 239.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 306.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 829.4
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 352,
+      "status": 200,
+      "elapsed_ms": 350.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 145.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 170,
+      "status": 200,
+      "elapsed_ms": 260.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 156.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/commit",
+      "sent_bytes": 32,
+      "status": 200,
+      "elapsed_ms": 2220.9
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 1568.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "link_error": "TimeoutError",
+      "elapsed_ms": 6001.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "link_error": "TimeoutError",
+      "elapsed_ms": 6001.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "link_error": "TimeoutError",
+      "elapsed_ms": 6002.4
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 1808.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 131.8
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/confirm",
+      "sent_bytes": 51,
+      "status": 200,
+      "elapsed_ms": 2219.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 1134.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 1817.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 1818.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 167.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/begin",
+      "sent_bytes": 630,
+      "status": 200,
+      "elapsed_ms": 4288.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 182.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 753,
+      "status": 200,
+      "elapsed_ms": 837.9
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 951.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 755,
+      "status": 200,
+      "elapsed_ms": 371.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 150.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 507.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 174.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1176.9
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 191.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 397.9
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 161.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1228.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 148.5
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 481.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 179.5
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 423.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 365.4
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1029.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 141.9
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 443.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 226.4
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1207.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 149.5
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 436.0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 293.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 374.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 878.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 480.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 150.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 417.4
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 941.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 440.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 258.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 354.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 147.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1219.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 156.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 367.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 298.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1095.9
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 180.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 757,
+      "status": 200,
+      "elapsed_ms": 498.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 144.9
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 757,
+      "status": 200,
+      "elapsed_ms": 436.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 1000.6
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 441,
+      "status": 200,
+      "elapsed_ms": 354.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 175.5
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 755,
+      "status": 200,
+      "elapsed_ms": 501.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 140.9
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 757,
+      "status": 200,
+      "elapsed_ms": 1178.0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 146.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 421.4
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 134.8
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 466.8
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 882.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 489.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 153.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 354,
+      "status": 200,
+      "elapsed_ms": 375.0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 140.4
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 3592.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 197.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 450.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 150.5
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 759,
+      "status": 200,
+      "elapsed_ms": 399.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 259.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 759,
+      "status": 200,
+      "elapsed_ms": 1052.4
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 184.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 759,
+      "status": 200,
+      "elapsed_ms": 479.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 133.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 759,
+      "status": 200,
+      "elapsed_ms": 1153.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 185.4
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 295,
+      "status": 200,
+      "elapsed_ms": 325.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 146.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 758,
+      "status": 200,
+      "elapsed_ms": 461.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 147.7
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 352,
+      "status": 200,
+      "elapsed_ms": 1018.4
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 237.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 126,
+      "status": 200,
+      "elapsed_ms": 272.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 141.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/commit",
+      "sent_bytes": 32,
+      "status": 200,
+      "elapsed_ms": 2341.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "link_error": "TimeoutError",
+      "elapsed_ms": 7782.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "link_error": "TimeoutError",
+      "elapsed_ms": 6001.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "link_error": "TimeoutError",
+      "elapsed_ms": 6001.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 1588.9
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 198.6
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/confirm",
+      "sent_bytes": 49,
+      "status": 200,
+      "elapsed_ms": 1158.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 1529.1
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "version": "sensor-camera-stress-20261207T162853-855",
+  "ota_confirmed": true,
+  "core_matches": true,
+  "polls_ok": 22,
+  "polls_total": 22,
+  "http_errors": [],
+  "counters": {
+    "climate": 55,
+    "light": 178,
+    "acceleration": 178,
+    "buttons": 178
+  },
+  "advances": {
+    "climate": 42,
+    "light": 145,
+    "acceleration": 145,
+    "buttons": 145
+  },
+  "ranges": {
+    "climate": [
+      [
+        36.46,
+        36.66
+      ],
+      [
+        38.38,
+        39.33
+      ]
+    ],
+    "light": [
+      [
+        336.87,
+        338.88
+      ]
+    ],
+    "acceleration": [
+      [
+        -119,
+        -107
+      ],
+      [
+        -49,
+        -32
+      ],
+      [
+        -964,
+        -929
+      ]
+    ],
+    "buttons": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "error_delta": {},
+  "mode_history": [
+    "normal"
+  ],
+  "events": [
+    [
+      3052,
+      "output",
+      "normal"
+    ]
+  ],
+  "pool_dma_min_b": 2048,
+  "pool_python_min_b": 7777456,
+  "mic_max": null,
+  "frames_advanced": 49,
+  "host_frames_ok": 12,
+  "host_frame_requests": 12,
+  "unique_frame_digests": 9,
+  "simultaneous_frame_rounds": [
+    [
+      {
+        "http": 200,
+        "bytes": 38400,
+        "ms": 366,
+        "valid": true,
+        "sha256": "58c0fc9c745caf632db816ce2e348f742d5a7040f8fce30401d9659c267c18fd"
+      },
+      {
+        "http": 200,
+        "bytes": 38400,
+        "ms": 423,
+        "valid": true,
+        "sha256": "58c0fc9c745caf632db816ce2e348f742d5a7040f8fce30401d9659c267c18fd"
+      }
+    ],
+    [
+      {
+        "http": 200,
+        "bytes": 38400,
+        "ms": 442,
+        "valid": true,
+        "sha256": "8e46e9e08863fc0f571ff2300e13f6fb5010a86acd42f5784684c83c9e150750"
+      },
+      {
+        "http": 200,
+        "bytes": 38400,
+        "ms": 467,
+        "valid": true,
+        "sha256": "8e46e9e08863fc0f571ff2300e13f6fb5010a86acd42f5784684c83c9e150750"
+      }
+    ],
+    [
+      {
+        "http": 200,
+        "bytes": 38400,
+        "ms": 352,
+        "valid": true,
+        "sha256": "b61efaf1679fd402bccfe886d58d4d5585f34de56f4fc25149a77d6fd02aa5fd"
+      },
+      {
+        "http": 200,
+        "bytes": 38400,
+        "ms": 326,
+        "valid": true,
+        "sha256": "b61efaf1679fd402bccfe886d58d4d5585f34de56f4fc25149a77d6fd02aa5fd"
+      }
+    ],
+    [
+      {
+        "http": 200,
+        "bytes": 38400,
+        "ms": 1119,
+        "valid": true,
+        "sha256": "d09a71d0801d8f0534f1b313111b8534512e7e9317318c84e0fcd0235cbd3611"
+      },
+      {
+        "http": 200,
+        "bytes": 38400,
+        "ms": 1089,
+        "valid": true,
+        "sha256": "d53bc0ca5c95359d48f9fb45e029fae7832c37c963cc774e2abd28ef74844744"
+      }
+    ]
+  ],
+  "last_state": {
+    "capture_ms": 4,
+    "status": {
+      "lcd": true,
+      "profile": "camera_stress",
+      "counts": {
+        "light": 178,
+        "buttons": 178,
+        "climate": 55,
+        "acceleration": 178
+      },
+      "mode": "normal",
+      "frames": 59,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "initialization_errors": {},
+    "rgb": [
+      6,
+      3,
+      0
+    ],
+    "audio_error": null,
+    "output_modes": [
+      "normal"
+    ],
+    "dma_b": [
+      122880,
+      90112,
+      2048
+    ],
+    "python_free_b": 7968624,
+    "audio_capture": null,
+    "mic_max": null,
+    "events": [
+      [
+        3052,
+        "output",
+        "normal"
+      ]
+    ],
+    "sample_period_ms": 120,
+    "frame_period_ms": 420,
+    "values": {
+      "light": 336.87,
+      "buttons": [
+        0,
+        0
+      ],
+      "climate": [
+        36.66,
+        38.63
+      ],
+      "acceleration": [
+        -111,
+        -48,
+        -958
+      ]
+    },
+    "errors": {},
+    "baseline": {
+      "light": 338.65,
+      "climate": [
+        36.57,
+        38.04
+      ],
+      "acceleration": [
+        -111,
+        -37,
+        -940
+      ]
+    }
+  },
+  "checks": {
+    "continued_polling": true,
+    "all_inputs_advanced": true,
+    "values_in_hardware_ranges": true,
+    "no_sensor_errors": true,
+    "screen_update_reported": true,
+    "rgb_output_reported": true,
+    "fresh_frame_path": true,
+    "two_viewers": true,
+    "browser_page": true
+  },
+  "camera_page": {
+    "http": 200,
+    "mime": "text/html; charset=utf-8",
+    "ms": 224,
+    "references_frame": true
+  },
+  "reboot": {
+    "before": "d6a29ae11b2aa69c",
+    "after": "43fcd0207e692462",
+    "passed": true
+  },
+  "rollback": {
+    "passed": true,
+    "reason": "Device rolled back: RuntimeError: sensor-lab intentional OTA rollback check",
+    "recovered": "sensor-camera-stress-20261207T162853-855",
+    "firmware_integrity": true
+  }
+}

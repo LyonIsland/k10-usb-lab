@@ -1,0 +1,38 @@
+{
+  "transport": "A Dev Wi-Fi",
+  "initial": {
+    "frames": 26,
+    "age_s": 1.95,
+    "fresh": true,
+    "frame_sha256": "c260142d26295477cfbb0a74b43b5d9d65e3996748815d9a9600622fd84029a4",
+    "width": 160,
+    "height": 120
+  },
+  "later": {
+    "frames": 29,
+    "age_s": 1.14,
+    "fresh": true,
+    "frame_sha256": "85d108b3c6b7b3d0f59ab1e2ccb15f57a5755af5913845c682583d4bda7d1515",
+    "width": 160,
+    "height": 120
+  },
+  "image_size": [
+    160,
+    120
+  ],
+  "board": {
+    "running_version": "camera-push-20261207T005954-6ea5",
+    "healthy": true,
+    "app_tick_us": 820,
+    "tick_budget_ms": 1200,
+    "application": {
+      "capture_ms": 3,
+      "displayed_url": true,
+      "last_step": "upload",
+      "last_error": null,
+      "frames": 29,
+      "scenario": "camera-push",
+      "dma_before_bytes": 122880
+    }
+  }
+}

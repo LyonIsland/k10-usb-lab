@@ -1,0 +1,118 @@
+{
+  "version": "sensor-climate-20261207T162853-855",
+  "ota_confirmed": true,
+  "core_matches": true,
+  "polls_ok": 8,
+  "polls_total": 8,
+  "http_errors": [],
+  "counters": {
+    "climate": 17
+  },
+  "advances": {
+    "climate": 9
+  },
+  "ranges": {
+    "climate": [
+      [
+        35.21,
+        35.26
+      ],
+      [
+        44.75,
+        44.84
+      ]
+    ]
+  },
+  "error_delta": {},
+  "mode_history": [
+    "ready",
+    "normal"
+  ],
+  "events": [
+    [
+      3697,
+      "output",
+      "ready"
+    ],
+    [
+      4936,
+      "output",
+      "normal"
+    ]
+  ],
+  "pool_dma_min_b": 15360,
+  "pool_python_min_b": 8002272,
+  "mic_max": null,
+  "frames_advanced": 0,
+  "host_frames_ok": 0,
+  "host_frame_requests": 0,
+  "unique_frame_digests": 0,
+  "simultaneous_frame_rounds": [],
+  "last_state": {
+    "values": {
+      "climate": [
+        35.26,
+        44.82
+      ]
+    },
+    "events": [
+      [
+        3697,
+        "output",
+        "ready"
+      ],
+      [
+        4936,
+        "output",
+        "normal"
+      ]
+    ],
+    "status": {
+      "lcd": true,
+      "profile": "climate",
+      "counts": {
+        "climate": 17
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "output_modes": [
+      "ready",
+      "normal"
+    ],
+    "rgb": [
+      6,
+      3,
+      0
+    ],
+    "initialization_errors": {},
+    "mic_max": null,
+    "audio_error": null,
+    "dma_b": [
+      122880,
+      122880,
+      15360
+    ],
+    "sample_period_ms": 160,
+    "python_free_b": 8002272,
+    "capture_ms": null,
+    "baseline": {
+      "climate": [
+        35.26,
+        44.98
+      ]
+    },
+    "frame_period_ms": 0,
+    "errors": {}
+  },
+  "checks": {
+    "continued_polling": true,
+    "all_inputs_advanced": true,
+    "values_in_hardware_ranges": true,
+    "no_sensor_errors": true,
+    "screen_update_reported": true,
+    "rgb_output_reported": true
+  }
+}

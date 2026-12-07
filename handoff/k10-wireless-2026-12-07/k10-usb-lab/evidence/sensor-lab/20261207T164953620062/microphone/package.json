@@ -1,0 +1,37 @@
+{
+  "evidence_only": true,
+  "manifest": {
+    "format": 1,
+    "version": "sensor-microphone-20261207T164953-062",
+    "entry": "app.py",
+    "files": [
+      {
+        "name": "app.py",
+        "size": 11539,
+        "sha256": "bb5cef82886202d40bb90647ae72a6b5f061895ec44533222baf0893c4bd8abe"
+      },
+      {
+        "name": "audio.py",
+        "size": 2769,
+        "sha256": "275ea0ad20ab101caa1b01534d30fec9df0b2783d0747545a2d87833cd58e8c7"
+      },
+      {
+        "name": "inputs.py",
+        "size": 3236,
+        "sha256": "200f210c8058e0c470a849a130ee7b766f684665409b5324454ffdae83586536"
+      },
+      {
+        "name": "profiles.py",
+        "size": 718,
+        "sha256": "243f95a7d764bedb112885bab89f96c5cc12e20b7911868bd17920b8c58ef071"
+      },
+      {
+        "name": "settings.py",
+        "size": 72,
+        "sha256": "8674970a3bcd508e748a5138894065384acd63c52e85dbc26d7ca26dfca5e06c"
+      }
+    ]
+  },
+  "original_package_sha256": "247bed5ae666f50ab6c12724b4bd08e756cd08a95f70f4886defadcbaa058ff8",
+  "note": "历史包含测试凭据或临时链接。保留原始清单和校验值，请用最新源码重新生成可部署包。"
+}

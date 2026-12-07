@@ -1,0 +1,17 @@
+{"method": "GET", "path": "/dev/ota/status", "status": 200, "elapsed_ms": 644.2, "sent_bytes": 0}
+{"method": "GET", "path": "/dev/ota/challenge", "status": 200, "elapsed_ms": 117.1, "sent_bytes": 0}
+{"method": "POST", "path": "/dev/ota/begin", "status": 200, "elapsed_ms": 943.8, "sent_bytes": 189}
+{"method": "GET", "path": "/dev/ota/challenge", "status": 200, "elapsed_ms": 84.8, "sent_bytes": 0}
+{"method": "POST", "path": "/dev/ota/chunk", "status": 200, "elapsed_ms": 439.9, "sent_bytes": 429}
+{"method": "GET", "path": "/dev/ota/challenge", "status": 200, "elapsed_ms": 130.9, "sent_bytes": 0}
+{"method": "POST", "path": "/dev/ota/commit", "status": 200, "elapsed_ms": 880.3, "sent_bytes": 32}
+{"method": "GET", "path": "/dev/ota/status", "status": 200, "elapsed_ms": 767.9, "sent_bytes": 0}
+{"method": "GET", "path": "/dev/ota/status", "status": 200, "elapsed_ms": 1028.1, "sent_bytes": 0}
+{"method": "GET", "path": "/dev/ota/challenge", "status": 200, "elapsed_ms": 86.4, "sent_bytes": 0}
+{"method": "POST", "path": "/dev/ota/confirm", "status": 200, "elapsed_ms": 5030.1, "sent_bytes": 46}
+{"method": "GET", "path": "/dev/ota/status", "status": 200, "elapsed_ms": 570.1, "sent_bytes": 0}
+{"method": "GET", "path": "/dev/ota/status", "status": 200, "elapsed_ms": 618.5, "sent_bytes": 0}
+{"method": "GET", "path": "/dev/ota/challenge", "status": 200, "elapsed_ms": 85.5, "sent_bytes": 0}
+{"method": "POST", "path": "/dev/ota/restart", "status": 200, "elapsed_ms": 97.7, "sent_bytes": 2}
+{"method": "GET", "path": "/dev/ota/status", "status": 200, "elapsed_ms": 579.6, "sent_bytes": 0}
+{"method": "GET", "path": "/dev/ota/status", "status": 200, "elapsed_ms": 726.9, "sent_bytes": 0}

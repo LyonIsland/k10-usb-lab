@@ -1,0 +1,8 @@
+{
+  "scope": "Local loopback HTTP with simulated device hardware and controlled response loss",
+  "returncode": 1,
+  "test_count": 55,
+  "completed": false,
+  "camera_and_sensors": "included in the local software regression suite",
+  "live_board_transfers": "stored in a separate hardware run when reachable"
+}

@@ -1,0 +1,46 @@
+{
+  "version": "camera-push-20261207T010344-1b3f",
+  "viewer": "https://historical-tunnel.invalid",
+  "initial_relay_frames": 95,
+  "passed": false,
+  "error": "timed out",
+  "board_status": {
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "4660dcaa52c8f92fcf74988b4887403d902e80d7031d33d01ebf399a00aae70e",
+      "main.py": "691a07581e8ab63321ea4f72f7c9a80fff58ba2f40708fb538b2609febb8de7e",
+      "ota_runtime.py": "a8b7f37e7d9071a5f61b3021d4f716f45960d594211a52c5a51abb1958ba7cb5"
+    },
+    "core_integrity": true,
+    "active_version": "camera-push-20261207T005954-6ea5",
+    "last_error": null,
+    "app_tick_us": 3187,
+    "protocol": 1,
+    "previous_version": null,
+    "app_ticks": 5590,
+    "active_slot": "a",
+    "tick_budget_ms": 1200,
+    "application": {
+      "capture_ms": 3,
+      "displayed_url": true,
+      "last_step": "capture",
+      "last_error": null,
+      "frames": 96,
+      "scenario": "camera-push",
+      "dma_before_bytes": 122880
+    },
+    "upload_in_progress": true,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "boot_id": "22eb20c6c19bd87a",
+    "healthy": true,
+    "pending": false,
+    "core_ready": true,
+    "running_version": "camera-push-20261207T005954-6ea5"
+  }
+}

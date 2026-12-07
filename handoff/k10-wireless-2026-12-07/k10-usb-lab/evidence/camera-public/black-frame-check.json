@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-07T01:24:06.558534+08:00",
+  "reported_screenshot_mean": 4.84,
+  "url": "https://historical-tunnel.invalid",
+  "local": {
+    "frame": 17,
+    "low_light": false,
+    "luminance_mean": 149.31,
+    "compressed": true
+  },
+  "public": null,
+  "public_errors": [
+    "Command '['curl', '--noproxy', '*', '--compressed', '-fsS', '--max-time', '18', 'https://historical-tunnel.invalid']' returned non-zero exit status 28.",
+    "Command '['curl', '--noproxy', '*', '--compressed', '-fsS', '--max-time', '18', 'https://historical-tunnel.invalid']' returned non-zero exit status 28.",
+    "Command '['curl', '--noproxy', '*', '--compressed', '-fsS', '--max-time', '18', 'https://historical-tunnel.invalid']' returned non-zero exit status 28."
+  ],
+  "board_running_version": "camera-push-20261207T011314-768b",
+  "public_followup": {
+    "url": "https://historical-tunnel.invalid",
+    "state": {
+      "frames": 80,
+      "fresh": true,
+      "low_light": false,
+      "age_s": 0.46
+    },
+    "frame_error": "Command '['curl', '--noproxy', '*', '-fsS', '--compressed', '--max-time', '30', 'https://historical-tunnel.invalid']' returned non-zero exit status 28."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "quiet": [
+    {
+      "scenario": "mic-metrics",
+      "reads": 255,
+      "peaks": [
+        137,
+        152
+      ],
+      "zero_reads": 0,
+      "max_peaks": [
+        1210,
+        1234
+      ]
+    },
+    {
+      "scenario": "mic-metrics",
+      "reads": 271,
+      "peaks": [
+        118,
+        79
+      ],
+      "zero_reads": 0,
+      "max_peaks": [
+        1210,
+        1234
+      ]
+    }
+  ],
+  "local_tts_playback": [
+    {
+      "scenario": "mic-metrics",
+      "reads": 273,
+      "peaks": [
+        120,
+        111
+      ],
+      "zero_reads": 0,
+      "max_peaks": [
+        1210,
+        1234
+      ]
+    },
+    {
+      "scenario": "mic-metrics",
+      "reads": 283,
+      "peaks": [
+        1506,
+        1759
+      ],
+      "zero_reads": 0,
+      "max_peaks": [
+        1506,
+        1759
+      ]
+    },
+    {
+      "scenario": "mic-metrics",
+      "reads": 284,
+      "peaks": [
+        946,
+        1218
+      ],
+      "zero_reads": 0,
+      "max_peaks": [
+        1506,
+        1759
+      ]
+    },
+    {
+      "scenario": "mic-metrics",
+      "reads": 301,
+      "peaks": [
+        822,
+        998
+      ],
+      "zero_reads": 0,
+      "max_peaks": [
+        1767,
+        1871
+      ]
+    },
+    {
+      "scenario": "mic-metrics",
+      "reads": 302,
+      "peaks": [
+        1438,
+        1848
+      ],
+      "zero_reads": 0,
+      "max_peaks": [
+        1767,
+        1871
+      ]
+    },
+    {
+      "scenario": "mic-metrics",
+      "reads": 310,
+      "peaks": [
+        138,
+        156
+      ],
+      "zero_reads": 0,
+      "max_peaks": [
+        1767,
+        1871
+      ]
+    }
+  ]
+}

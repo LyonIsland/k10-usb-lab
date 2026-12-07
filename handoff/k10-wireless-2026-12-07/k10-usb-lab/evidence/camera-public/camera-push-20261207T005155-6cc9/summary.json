@@ -1,0 +1,7 @@
+{
+  "version": "camera-push-20261207T005155-6cc9",
+  "viewer": "http://127.0.0.1:8769/",
+  "initial_relay_frames": 0,
+  "passed": false,
+  "error": "Device rolled back: RuntimeError: Application tick exceeded 200 ms budget"
+}

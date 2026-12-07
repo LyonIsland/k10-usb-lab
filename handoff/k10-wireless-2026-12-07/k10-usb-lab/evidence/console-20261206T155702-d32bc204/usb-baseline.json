@@ -1,0 +1,136 @@
+{
+  "time": "2026-12-06T15:57:02.993102+00:00",
+  "port": "/dev/cu.usbmodem2101",
+  "read_only": true,
+  "lab_status": {
+    "error": "USB telemetry timed out; last values are stale"
+  },
+  "probe": {
+    "board": "unihiker-k10",
+    "adapter": "0.3.0",
+    "platform": "esp32",
+    "protocol": 1,
+    "car_driver": "dfr0548",
+    "ble_auth": 1,
+    "latency_ms": 369.52
+  },
+  "device_status": {
+    "camera": false,
+    "preview": false,
+    "asr": false,
+    "ble_active": true
+  },
+  "sensor_summary": {
+    "temperature_c": {
+      "reads": 8,
+      "valid_reads": 8,
+      "errors": [],
+      "read_pass": true,
+      "changes": 2,
+      "range": [
+        {
+          "min": 28.41,
+          "max": 28.44,
+          "mean": 28.425,
+          "stddev": 0.012247448713916174
+        }
+      ]
+    },
+    "humidity_percent": {
+      "reads": 8,
+      "valid_reads": 8,
+      "errors": [],
+      "read_pass": true,
+      "changes": 2,
+      "range": [
+        {
+          "min": 76.28,
+          "max": 76.41,
+          "mean": 76.35499999999999,
+          "stddev": 0.050497524691808786
+        }
+      ]
+    },
+    "light": {
+      "reads": 8,
+      "valid_reads": 8,
+      "errors": [],
+      "read_pass": true,
+      "changes": 0,
+      "range": [
+        {
+          "min": 73.57,
+          "max": 73.57,
+          "mean": 73.57,
+          "stddev": 0.0
+        }
+      ]
+    },
+    "acceleration": {
+      "reads": 8,
+      "valid_reads": 8,
+      "errors": [],
+      "read_pass": true,
+      "changes": 7,
+      "range": [
+        {
+          "min": 178,
+          "max": 185,
+          "mean": 182.375,
+          "stddev": 2.595067436503337
+        },
+        {
+          "min": -44,
+          "max": -31,
+          "mean": -36.25,
+          "stddev": 3.799671038392666
+        },
+        {
+          "min": -943,
+          "max": -933,
+          "mean": -939.25,
+          "stddev": 3.112474899497183
+        }
+      ]
+    },
+    "button_a": {
+      "reads": 8,
+      "valid_reads": 8,
+      "errors": [],
+      "read_pass": true,
+      "changes": 0,
+      "range": [
+        {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "stddev": 0.0
+        }
+      ],
+      "observed_states": [
+        0
+      ],
+      "both_states_observed": false
+    },
+    "button_b": {
+      "reads": 8,
+      "valid_reads": 8,
+      "errors": [],
+      "read_pass": true,
+      "changes": 0,
+      "range": [
+        {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "stddev": 0.0
+        }
+      ],
+      "observed_states": [
+        0
+      ],
+      "both_states_observed": false
+    }
+  },
+  "sensor_rpc_median_ms": 20.91
+}

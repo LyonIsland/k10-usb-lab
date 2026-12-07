@@ -1,0 +1,11 @@
+{"time": 1796573539.28939, "text": "ESP-ROM:esp32s3-20210327"}
+{"time": 1796573539.289648, "text": "Build:Mar 27 2021"}
+{"time": 1796573539.290443, "text": "rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)"}
+{"time": 1796573539.2907982, "text": "Saved PC:0x40383afa"}
+{"time": 1796573539.292203, "text": "SPIWP:0xee"}
+{"time": 1796573539.29249, "text": "mode:DIO, clock div:1"}
+{"time": 1796573539.2945468, "text": "load:0x3fce2820,len:0x105c"}
+{"time": 1796573539.297123, "text": "load:0x403c8700,len:0x4"}
+{"time": 1796573539.2990808, "text": "load:0x403c8704,len:0xb38"}
+{"time": 1796573539.301471, "text": "load:0x403cb700,len:0x2e40"}
+{"time": 1796573539.3089018, "text": "entry 0x403c888c"}

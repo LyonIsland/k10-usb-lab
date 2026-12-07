@@ -1,0 +1,169 @@
+{
+  "version": "sensor-camera-20261207T162853-855",
+  "ota_confirmed": true,
+  "core_matches": true,
+  "polls_ok": 5,
+  "polls_total": 5,
+  "http_errors": [],
+  "counters": {
+    "climate": 24,
+    "light": 49,
+    "acceleration": 49,
+    "buttons": 49
+  },
+  "advances": {
+    "climate": 17,
+    "light": 35,
+    "acceleration": 35,
+    "buttons": 35
+  },
+  "ranges": {
+    "climate": [
+      [
+        36.85,
+        36.96
+      ],
+      [
+        39.67,
+        42.66
+      ]
+    ],
+    "light": [
+      [
+        279.48,
+        332.89
+      ]
+    ],
+    "acceleration": [
+      [
+        -58,
+        -46
+      ],
+      [
+        77,
+        92
+      ],
+      [
+        -952,
+        -940
+      ]
+    ],
+    "buttons": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "error_delta": {},
+  "mode_history": [
+    "normal"
+  ],
+  "events": [
+    [
+      3799,
+      "output",
+      "normal"
+    ]
+  ],
+  "pool_dma_min_b": 2048,
+  "pool_python_min_b": 7831904,
+  "mic_max": null,
+  "frames_advanced": 21,
+  "host_frames_ok": 5,
+  "host_frame_requests": 5,
+  "unique_frame_digests": 5,
+  "simultaneous_frame_rounds": [],
+  "last_state": {
+    "values": {
+      "light": 323.58,
+      "buttons": [
+        0,
+        0
+      ],
+      "climate": [
+        36.96,
+        39.67
+      ],
+      "acceleration": [
+        -58,
+        78,
+        -949
+      ]
+    },
+    "events": [
+      [
+        3799,
+        "output",
+        "normal"
+      ]
+    ],
+    "status": {
+      "lcd": true,
+      "profile": "camera",
+      "counts": {
+        "light": 49,
+        "buttons": 49,
+        "climate": 24,
+        "acceleration": 49
+      },
+      "mode": "normal",
+      "frames": 32,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "output_modes": [
+      "normal"
+    ],
+    "rgb": [
+      6,
+      3,
+      0
+    ],
+    "initialization_errors": {},
+    "mic_max": null,
+    "audio_error": null,
+    "dma_b": [
+      122880,
+      90112,
+      2048
+    ],
+    "sample_period_ms": 160,
+    "python_free_b": 7831904,
+    "capture_ms": 4,
+    "baseline": {
+      "light": 322.47,
+      "climate": [
+        36.97,
+        42.22
+      ],
+      "acceleration": [
+        -58,
+        80,
+        -951
+      ]
+    },
+    "frame_period_ms": 780,
+    "errors": {}
+  },
+  "checks": {
+    "continued_polling": true,
+    "all_inputs_advanced": true,
+    "values_in_hardware_ranges": true,
+    "no_sensor_errors": true,
+    "screen_update_reported": true,
+    "rgb_output_reported": true,
+    "fresh_frame_path": true,
+    "browser_page": true
+  },
+  "camera_page": {
+    "http": 200,
+    "mime": "text/html; charset=utf-8",
+    "ms": 176,
+    "references_frame": true
+  }
+}

@@ -1,0 +1,42 @@
+K10_DEV running camera a
+K10_DEV running v1 a
+K10_DEV running v1 a
+K10_RUN error App failed in Run
+K10_DEV running v1 a
+K10_DEV rollback RuntimeError: intentional test failure
+K10_DEV running v1 a
+K10_DEV running http-v1 a
+K10_DEV running http-v2 b
+K10_DEV rollback User requested rollback
+K10_DEV running http-v1 a
+Evidence: <原临时目录>/tmpqzktddl5/.local/wifi-transport/20261207T153304-562
+Passed incomplete upload, reconnect, duplicate, cancellation and checksum checks
+K10_DEV running http-v1 a
+Wi-Fi upload: transport-20261207T153304-562
+Verified upload bytes: app.py (2752)
+Verified upload bytes: payload.py (25)
+K10_DEV running transport-20261207T153304-562 b
+Confirmed application: transport-20261207T153304-562; evidence: <原临时目录>/tmpqzktddl5/.local/ota-runs/20261207T153306-acafcf.json
+K10_DEV running transport-20261207T153304-562 b
+K10_DEV rollback User requested rollback
+K10_DEV running http-v1 a
+Passed reboot during staged upload, OTA activation, and rollback
+K10_DEV running v1 a
+K10_DEV running v1 a
+K10_DEV running v2 b
+K10_DEV rollback Trial not confirmed within 60 seconds
+K10_DEV rollback ValueError: tick_budget_ms must be an integer from 200 to 1500
+K10_DEV running v1 a
+K10_DEV running v2 b
+K10_DEV rollback Trial restarted before confirmation
+K10_DEV running v1 a
+K10_DEV running v1 a
+K10_DEV running v1 a
+K10_DEV running v1 a
+K10_DEV running v2 b
+K10_DEV rollback Application watchdog reset
+K10_DEV running v1 a
+----------------------------------------------------------------------
+Ran 62 tests in 18.694s
+
+OK

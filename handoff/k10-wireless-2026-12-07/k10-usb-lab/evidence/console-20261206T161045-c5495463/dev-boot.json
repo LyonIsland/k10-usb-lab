@@ -1,0 +1,41 @@
+{
+  "mode": "select",
+  "audio_muted": true,
+  "ota": null,
+  "camera": {
+    "bytes": 0,
+    "ready": false,
+    "frame_age_ms": null,
+    "fresh": false,
+    "error": "Press A for development or B to run"
+  },
+  "network": {
+    "ap": false,
+    "wifi_enabled": false,
+    "lan": "",
+    "clients": 0
+  },
+  "memory": {
+    "psram": {
+      "largest": 8126464,
+      "total": 8388608,
+      "free": 8254608
+    },
+    "gc": {
+      "total": 8254464,
+      "used": 62752,
+      "free": 8191712
+    },
+    "internal": {
+      "largest": 126976,
+      "total": 249555,
+      "free": 176059
+    },
+    "dma": {
+      "largest": 126976,
+      "total": 241667,
+      "free": 168551
+    }
+  },
+  "usb_rtt_ms": 4990.46
+}

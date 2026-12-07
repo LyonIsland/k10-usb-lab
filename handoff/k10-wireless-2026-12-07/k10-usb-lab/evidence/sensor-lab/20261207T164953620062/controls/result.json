@@ -1,0 +1,169 @@
+{
+  "version": "sensor-controls-20261207T164953-062",
+  "ota_confirmed": true,
+  "core_matches": true,
+  "polls_ok": 15,
+  "polls_total": 15,
+  "http_errors": [],
+  "counters": {
+    "climate": 27,
+    "light": 132,
+    "acceleration": 132,
+    "buttons": 132
+  },
+  "advances": {
+    "climate": 19,
+    "light": 98,
+    "acceleration": 98,
+    "buttons": 98
+  },
+  "ranges": {
+    "climate": [
+      [
+        35.91,
+        35.94
+      ],
+      [
+        40.93,
+        41.58
+      ]
+    ],
+    "light": [
+      [
+        265.51,
+        265.51
+      ]
+    ],
+    "acceleration": [
+      [
+        118,
+        130
+      ],
+      [
+        928,
+        944
+      ],
+      [
+        -375,
+        -356
+      ]
+    ],
+    "buttons": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "error_delta": {
+    "climate": 0
+  },
+  "mode_history": [
+    "normal"
+  ],
+  "events": [
+    [
+      3120,
+      "output",
+      "normal"
+    ]
+  ],
+  "pool_dma_min_b": 15360,
+  "pool_python_min_b": 7995840,
+  "mic_max": null,
+  "frames_advanced": 0,
+  "host_frames_ok": 0,
+  "host_frame_requests": 0,
+  "unique_frame_digests": 0,
+  "simultaneous_frame_rounds": [],
+  "last_state": {
+    "capture_ms": null,
+    "status": {
+      "lcd": true,
+      "profile": "controls",
+      "counts": {
+        "light": 132,
+        "buttons": 132,
+        "climate": 27,
+        "acceleration": 132
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "initialization_errors": {},
+    "rgb": [
+      6,
+      3,
+      0
+    ],
+    "audio_error": null,
+    "output_modes": [
+      "normal"
+    ],
+    "dma_b": [
+      122880,
+      122880,
+      15360
+    ],
+    "python_free_b": 8035728,
+    "audio_capture": null,
+    "mic_max": null,
+    "events": [
+      [
+        3120,
+        "output",
+        "normal"
+      ]
+    ],
+    "sample_period_ms": 150,
+    "frame_period_ms": 0,
+    "values": {
+      "light": 265.51,
+      "buttons": [
+        0,
+        0
+      ],
+      "climate": [
+        35.94,
+        40.93
+      ],
+      "acceleration": [
+        122,
+        932,
+        -361
+      ]
+    },
+    "errors": {
+      "climate": [
+        1,
+        "AHT20 conversion busy"
+      ]
+    },
+    "baseline": {
+      "light": 265.51,
+      "climate": [
+        35.89,
+        40.95
+      ],
+      "acceleration": [
+        125,
+        926,
+        -369
+      ]
+    }
+  },
+  "checks": {
+    "continued_polling": true,
+    "all_inputs_advanced": true,
+    "values_in_hardware_ranges": true,
+    "no_sensor_errors": true,
+    "screen_update_reported": true,
+    "rgb_output_reported": true
+  }
+}

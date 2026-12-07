@@ -1,0 +1,269 @@
+"""A Dev hardware inputs, local controls, browser camera and bounded telemetry."""
+
+import gc
+import time
+from .audio import StereoCapture
+from .inputs import Inputs
+from .profiles import DEFAULT_INPUTS, INPUT_GROUPS, PROFILES
+from .settings import AUDIO_TOKEN, PROFILE
+from project_program import camera_dma_largest
+
+tick_budget_ms = 1500
+COLORS = {'ready': (0, 2, 2), 'normal': (6, 3, 0), 'dark': (0, 0, 7),
+          'tilt': (6, 0, 6), 'humid': (0, 7, 4), 'sound': (7, 0, 0),
+          'paused': (0, 2, 4), 'manual': (0, 6, 0)}
+
+
+def start(board):
+    global lab
+    lab = SensorLab(board)
+
+
+def status():
+    return lab.status()
+
+
+def tick(board, now):
+    lab.tick(now)
+
+
+class SensorLab:
+    def __init__(self, board):
+        camera, microphone, self.poll_ms, self.climate_ms, self.frame_ms = PROFILES[PROFILE]
+        self.web = board._camera_web
+        self.enabled = INPUT_GROUPS.get(PROFILE, DEFAULT_INPUTS)
+        self.camera = None
+        self.mic = None
+        self.audio_error = None
+        self.last_sound = None
+        self.memory = [camera_dma_largest()]
+        if camera:
+            self.web.prepare_camera()
+            if not board.camera_ready:
+                raise RuntimeError('Camera: ' + self.web.camera_error)
+            self.camera = self.web.camera
+            self.camera.read_frame()
+        if microphone:
+            try:
+                if camera and camera_dma_largest() < 24576:
+                    raise MemoryError('Less than 24 KiB contiguous DMA before I2S')
+                self.mic = StereoCapture()
+            except (OSError, MemoryError, ValueError) as exc:
+                self.audio_error = str(exc)[:120]
+        self.memory.append(camera_dma_largest())
+        self.inputs = Inputs(self.enabled)
+        from machine import Pin
+        from neopixel import NeoPixel
+        self.pixels = NeoPixel(Pin(46, Pin.OUT), 3)
+        now = time.ticks_ms()
+        self.started = now
+        self.next_poll = self.next_frame = self.next_aht = now
+        self.aht_due = None
+        self.frame_count = 0
+        self.frame_time_ms = None
+        self.values = {}
+        self.counts = {}
+        self.errors = {}
+        self.events = []
+        self.baseline = {}
+        self.observed_modes = []
+        self.pause = False
+        self.manual = False
+        self.dark = False
+        self.buttons = self.candidate = None
+        self.output = ''
+        self.lcd_text = None
+        self.next_lcd = now
+        self.original_route = None
+        self.original_overlay = self.web.overlay
+        self.web.overlay = self.overlay
+
+    def event(self, kind, value, now):
+        self.events.append((time.ticks_diff(now, self.started), kind, value))
+        if len(self.events) > 28:
+            self.events.pop(0)
+
+    def save(self, name, value):
+        self.values[name] = value
+        self.counts[name] = self.counts.get(name, 0) + 1
+        if name in ('light', 'acceleration', 'climate') and self.counts[name] <= 5:
+            self.baseline[name] = value
+
+    def error(self, name, exc):
+        count, _ = self.errors.get(name, (0, ''))
+        self.errors[name] = (count + 1, str(exc)[:100])
+
+    def read(self, name, reader):
+        try:
+            return reader()
+        except (OSError, ValueError) as exc:
+            self.error(name, exc)
+            return None
+
+    def update_keys(self, keys, now):
+        if self.buttons is None:
+            self.buttons = self.candidate = keys
+        if keys == self.candidate and keys != self.buttons:
+            previous = self.buttons
+            self.buttons = keys
+            for idx, letter in enumerate(('A', 'B')):
+                if keys[idx] != previous[idx]:
+                    self.event(letter, keys[idx], now)
+            # Resolve a chord as a single safe reset.
+            if keys == (1, 1):
+                self.pause = self.manual = False
+            elif keys == (1, 0) and not previous[0]:
+                self.pause = not self.pause
+                self.manual = False
+                self.event('pause', self.pause, now)
+            elif keys == (0, 1) and not previous[1]:
+                self.manual = not self.manual
+                self.event('manual', self.manual, now)
+        self.candidate = keys
+
+    def poll_sensors(self, now):
+        for name, reader in (('light', self.inputs.light), ('acceleration', self.inputs.acceleration),
+                             ('buttons', self.inputs.buttons)):
+            if name not in self.enabled:
+                continue
+            value = self.read(name, reader)
+            if value is not None:
+                self.save(name, value)
+                if name == 'buttons':
+                    self.update_keys(value, now)
+
+    def poll_climate(self, now):
+        if self.aht_due is not None:
+            if time.ticks_diff(now, self.aht_due) >= 0:
+                value = self.read('climate', self.inputs.climate)
+                if value is not None:
+                    self.save('climate', value)
+                self.aht_due = None
+            return
+        if time.ticks_diff(now, self.next_aht) >= 0:
+            self.next_aht = time.ticks_add(now, self.climate_ms)
+            try:
+                self.inputs.trigger_climate()
+                self.aht_due = time.ticks_add(now, 90)
+            except OSError as exc:
+                self.error('climate', exc)
+
+    def poll_mic(self, now):
+        ready = self.read('mic', lambda: self.mic.collect(now))
+        if ready:
+            self.save('mic', self.mic.peak)
+            if max(self.mic.peak) >= 900:
+                self.last_sound = now
+
+    def decide(self, now):
+        current = self.values
+        if self.counts.get('light', 0) > 5:
+            cutoff = max(1, self.baseline['light'] * (0.68 if self.dark else 0.45))
+            self.dark = current['light'] < cutoff
+        tilt = False
+        if self.counts.get('acceleration', 0) > 5:
+            tilt = max(abs(a - b) for a, b in zip(current['acceleration'], self.baseline['acceleration'])) > 260
+        humid = self.counts.get('climate', 0) > 5 and current['climate'][1] > self.baseline['climate'][1] + 4
+        sound = self.last_sound is not None and time.ticks_diff(now, self.last_sound) < 900
+        if self.pause:
+            mode = 'paused'
+        elif self.manual:
+            mode = 'manual'
+        elif sound:
+            mode = 'sound'
+        elif tilt:
+            mode = 'tilt'
+        elif self.dark:
+            mode = 'dark'
+        elif humid:
+            mode = 'humid'
+        else:
+            mode = 'normal' if self.values else 'ready'
+        if mode != self.output:
+            self.pixels.fill(COLORS[mode])
+            self.pixels.write()
+            self.output = mode
+            if mode not in self.observed_modes:
+                self.observed_modes.append(mode)
+            self.event('output', mode, now)
+
+    def tick(self, now):
+        if self.original_route is None:
+            # Dev installs its OTA router after start() and before the first tick.
+            self.original_route = self.web.route
+            self.web.route = self.route
+        if 'climate' in self.enabled:
+            self.poll_climate(now)
+        if self.mic is not None:
+            self.poll_mic(now)
+        if time.ticks_diff(now, self.next_poll) >= 0:
+            self.next_poll = time.ticks_add(now, self.poll_ms)
+            self.poll_sensors(now)
+            self.decide(now)
+        # Reserve and prime the camera before Wi-Fi. Start continuous captures
+        # after the station has an address to leave the initial join time to Wi-Fi.
+        if (self.camera is not None and self.web.ip and not self.pause and
+                time.ticks_diff(now, self.next_frame) >= 0):
+            self.next_frame = time.ticks_add(now, self.frame_ms)
+            started = time.ticks_ms()
+            try:
+                self.camera.read_frame()
+                self.frame_count += 1
+                self.frame_time_ms = time.ticks_diff(time.ticks_ms(), started)
+            except (OSError, ValueError, RuntimeError) as exc:
+                self.error('camera', exc)
+
+    def overlay(self):
+        now = time.ticks_ms()
+        if time.ticks_diff(now, self.next_lcd) < 0:
+            return
+        self.next_lcd = time.ticks_add(now, 2000)
+        if self.web.label is None:
+            self.original_overlay()
+            self.web.label.set_pos(4, 36)
+        text = '%s\n%s  %s\nT/RH %s\nLight %s\nXYZ %s\nA pause  B lamp' % (
+            PROFILE, self.output, self.web.ip, self.values.get('climate', '-'),
+            self.values.get('light', '-'), self.values.get('acceleration', '-'))
+        if text != self.lcd_text:
+            self.web.label.set_text(text)
+            self.lcd_text = text
+
+    def status(self):
+        return {'scenario': 'sensor-lab', 'profile': PROFILE, 'counts': self.counts,
+                'frames': self.frame_count, 'mode': self.output, 'paused': self.pause,
+                'lcd': self.lcd_text is not None}
+
+    def route(self, client):
+        method, path, headers, _ = client['parsed']
+        if method == b'GET' and path == b'/sensor-lab/state':
+            self.web.json_response(client, '200 OK', {
+                'status': self.status(), 'values': self.values, 'errors': self.errors,
+                'initialization_errors': self.inputs.config_errors, 'baseline': self.baseline,
+                'events': self.events, 'output_modes': self.observed_modes,
+                'rgb': COLORS.get(self.output), 'mic_max': self.mic.max_peak if self.mic else None,
+                'audio_capture': self.mic.status() if self.mic else None,
+                'audio_error': self.audio_error,
+                'capture_ms': self.frame_time_ms, 'dma_b': self.memory + [camera_dma_largest()],
+                'python_free_b': gc.mem_free(), 'sample_period_ms': self.poll_ms,
+                'frame_period_ms': self.frame_ms})
+        elif method == b'GET' and path.startswith(b'/sensor-lab/audio/'):
+            if not AUDIO_TOKEN or headers.get(b'x-k10-audio-token') != AUDIO_TOKEN.encode():
+                self.web.json_response(client, '403 Forbidden', {'error': 'Audio receiver is not authorized'})
+                return
+            session, cursor = path.rsplit(b'/', 2)[-2:]
+            if any(not item.isdigit() or len(item) > 10 for item in (session, cursor)):
+                self.web.json_response(client, '400 Bad Request', {'error': 'Expected numeric audio sequence'})
+                return
+            if self.mic is None:
+                self.web.json_response(client, '503 Service Unavailable', {'error': self.audio_error or 'Audio disabled'})
+                return
+            if int(session) not in (0, self.mic.session):
+                self.web.json_response(client, '409 Conflict', {'error': 'Audio source restarted'})
+                return
+            body = self.mic.fetch(int(cursor))
+            if body:
+                self.web.response(client, '200 OK', 'application/octet-stream', body)
+            else:
+                self.web.response(client, '204 No Content', 'application/octet-stream', b'')
+        else:
+            self.original_route(client)

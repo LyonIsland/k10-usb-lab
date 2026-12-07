@@ -1,0 +1,17 @@
+{
+  "manifest": {
+    "format": 1,
+    "version": "sensor-rollback-20261207T162853-855",
+    "entry": "app.py",
+    "files": [
+      {
+        "name": "app.py",
+        "size": 86,
+        "sha256": "ea7c30b79f87c50a27b019bf92a6b9a770569d6d1851a64d4af18382633eae90"
+      }
+    ]
+  },
+  "contents": {
+    "app.py": "ZGVmIHN0YXJ0KGJvYXJkKToKICAgIHJhaXNlIFJ1bnRpbWVFcnJvcignc2Vuc29yLWxhYiBpbnRlbnRpb25hbCBPVEEgcm9sbGJhY2sgY2hlY2snKQo="
+  }
+}

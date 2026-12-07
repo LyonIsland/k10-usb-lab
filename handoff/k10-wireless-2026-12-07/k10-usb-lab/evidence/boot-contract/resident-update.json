@@ -1,0 +1,11 @@
+{
+  "device": "K10ID-REDACTED",
+  "completed_at": "2026-12-07T15:23:10.918948+08:00",
+  "usb_resident_files_sha256": {
+    "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707",
+    "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661"
+  },
+  "backup_requested": false,
+  "application_ota_transport": "Wi-Fi",
+  "regression_count_before_update": 60
+}

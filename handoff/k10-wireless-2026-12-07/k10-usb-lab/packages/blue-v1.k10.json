@@ -1,0 +1,17 @@
+{
+  "manifest": {
+    "format": 1,
+    "version": "blue-v1",
+    "entry": "app.py",
+    "files": [
+      {
+        "name": "app.py",
+        "size": 384,
+        "sha256": "037845357e29da178fe5105de7b8ce4665fa84bcd29e349d6ce0dd7fede57a77"
+      }
+    ]
+  },
+  "contents": {
+    "app.py": "IiIiT1RBIGRlbW8gdjE6IHN0ZWFkeSBsb3ctYnJpZ2h0bmVzcyBibHVlIGxpZ2h0OyBubyBhdWRpby4iIiIKVkVSU0lPTiA9ICdibHVlLXYxJwoKZGVmIHN0YXJ0KGJvYXJkKToKICAgIGJvYXJkLnJnYih7J2NvbG9yJzogJyMyMDQwZmYnLCAnYnJpZ2h0bmVzcyc6IDJ9KQogICAgYm9hcmQudGV4dCh7J3RleHQnOiAnT1RBIGJsdWUtdjFcbldpLUZpIHByb2dyYW0gaW5zdGFsbGVkJywgJ2ZvbnRfc2l6ZSc6IDI0fSkKCmRlZiB0aWNrKGJvYXJkLCBub3cpOgogICAgcGFzcwoKZGVmIHN0YXR1cygpOgogICAgcmV0dXJuIHsndmVyc2lvbic6IFZFUlNJT04sICdiZWhhdmlvcic6ICdzdGVhZHkgYmx1ZScsICdjb2xvcic6ICcjMjA0MGZmJywgJ2F1ZGlvJzogJ2Rpc2FibGVkJ30K"
+  }
+}

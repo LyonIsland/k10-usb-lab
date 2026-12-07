@@ -1,0 +1,135 @@
+{
+  "version": "sensor-accelerometer-20261207T162853-855",
+  "ota_confirmed": true,
+  "core_matches": true,
+  "polls_ok": 9,
+  "polls_total": 9,
+  "http_errors": [],
+  "counters": {
+    "acceleration": 70
+  },
+  "advances": {
+    "acceleration": 47
+  },
+  "ranges": {
+    "acceleration": [
+      [
+        -258,
+        -21
+      ],
+      [
+        25,
+        186
+      ],
+      [
+        -959,
+        -826
+      ]
+    ]
+  },
+  "error_delta": {},
+  "mode_history": [
+    "normal",
+    "tilt"
+  ],
+  "events": [
+    [
+      3119,
+      "output",
+      "normal"
+    ],
+    [
+      12022,
+      "output",
+      "tilt"
+    ],
+    [
+      12685,
+      "output",
+      "normal"
+    ]
+  ],
+  "pool_dma_min_b": 15360,
+  "pool_python_min_b": 8005040,
+  "mic_max": null,
+  "frames_advanced": 0,
+  "host_frames_ok": 0,
+  "host_frame_requests": 0,
+  "unique_frame_digests": 0,
+  "simultaneous_frame_rounds": [],
+  "last_state": {
+    "capture_ms": null,
+    "status": {
+      "lcd": true,
+      "profile": "accelerometer",
+      "counts": {
+        "acceleration": 70
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "initialization_errors": {},
+    "rgb": [
+      6,
+      3,
+      0
+    ],
+    "audio_error": null,
+    "output_modes": [
+      "normal",
+      "tilt"
+    ],
+    "dma_b": [
+      122880,
+      122880,
+      15360
+    ],
+    "python_free_b": 8083120,
+    "audio_capture": null,
+    "mic_max": null,
+    "events": [
+      [
+        3119,
+        "output",
+        "normal"
+      ],
+      [
+        12022,
+        "output",
+        "tilt"
+      ],
+      [
+        12685,
+        "output",
+        "normal"
+      ]
+    ],
+    "sample_period_ms": 160,
+    "frame_period_ms": 0,
+    "values": {
+      "acceleration": [
+        -45,
+        57,
+        -931
+      ]
+    },
+    "errors": {},
+    "baseline": {
+      "acceleration": [
+        -56,
+        84,
+        -950
+      ]
+    }
+  },
+  "checks": {
+    "continued_polling": true,
+    "all_inputs_advanced": true,
+    "values_in_hardware_ranges": true,
+    "no_sensor_errors": true,
+    "screen_update_reported": true,
+    "rgb_output_reported": true
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "url": "https://historical-tunnel.invalid",
+  "version": "camera-push-20261207T011314-768b",
+  "transport": "A Dev Wi-Fi OTA + K10 Wi-Fi frame upload",
+  "board_display_reported": true,
+  "restart": {
+    "old_boot_id": "f3019c62418923a1",
+    "new_boot_id": "6687852292586a78",
+    "board_frames": 2
+  },
+  "public_samples": [
+    {
+      "frames": 65,
+      "age_s": 0.59,
+      "fresh": true,
+      "frame_sha256": "84713aff2129a453443a5dc47859d8af0a6f4a4d0f7acc22ab69910cd4a0a3cf",
+      "width": 160,
+      "height": 120
+    },
+    {
+      "frames": 70,
+      "age_s": 1.55,
+      "fresh": true,
+      "frame_sha256": "b6e587ae92683ac147f55cbf898084d90b34cc035e286eb6d3d74c5948fe395c",
+      "width": 160,
+      "height": 120
+    }
+  ],
+  "public_decoded_frame_size": [
+    160,
+    120
+  ],
+  "public_decoded_pixel_sha256": "889713cd7bc1c824b0e6fcae84d3cf83e74c97b846dfc5fa23dbd52908edccc3",
+  "verified": "2026-12-07T01:15:42.908799+08:00",
+  "previous_tunnel_validation": {
+    "url": "https://historical-tunnel.invalid",
+    "version": "camera-push-20261207T010344-1b3f",
+    "transport": "A Dev Wi-Fi OTA + K10 Wi-Fi frame upload",
+    "board_display_reported": true,
+    "public_samples": [
+      {
+        "frame_size": [
+          160,
+          120
+        ],
+        "pixels_sha256": "832cc8a0b132fae501bd8ac971112bba7c181e5da81d206aa7c8853562007d33",
+        "relay": {
+          "frames": 184,
+          "age_s": 1.79,
+          "fresh": true,
+          "frame_sha256": "63ef717e7f9ef885aad55067d78f9b73c4385d05c1cdfba43c5b6503bd6a086e",
+          "width": 160,
+          "height": 120
+        }
+      },
+      {
+        "frame_size": [
+          160,
+          120
+        ],
+        "pixels_sha256": "64bf9124855575a409da36b8a46cceeb9f5514a4aadac069b4501904872a1bfe",
+        "relay": {
+          "frames": 191,
+          "age_s": 0.66,
+          "fresh": true,
+          "frame_sha256": "9c9c164f220b45c94c8ab40e9a460e63eec9fc744a14eb8b3d0b41f68ead94d2",
+          "width": 160,
+          "height": 120
+        }
+      }
+    ],
+    "verified": "2026-12-07 01:07:29 +0800"
+  }
+}

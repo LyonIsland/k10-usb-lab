@@ -1,0 +1,28 @@
+{
+  "preparation": "evidence/sensor-lab/prepared-20261207T024935-310/preparation.json",
+  "state": "hardware campaign completed on macOS over phone hotspot",
+  "started_at": "2026-12-07T16:31:00.258296+08:00",
+  "first_attempt": "evidence/sensor-lab/20261207T162143665046/summary.json",
+  "after_router_fix": "evidence/sensor-lab/20261207T162853897855/summary.json",
+  "runbook": "evidence/K10-WIRELESS-DEBUG.md",
+  "initial_confirmed_package": "evidence/voice-face/offline-candidate.json",
+  "updated_at": "2026-12-07T17:03:19.223415+08:00",
+  "hardware_results": {
+    "baseline": "sensor-lab/20261207T162853897855/summary.json",
+    "audiovisual_retest": "sensor-lab/20261207T164953620062/summary.json",
+    "physical_stimulus": "sensor-lab/20261207T165806039826/summary.json",
+    "transfer_failure_cases": "wifi-transport/20261207T164650-064/summary.json",
+    "station_recovery": "wifi-transport/sta-20261207T170023-885/summary.json",
+    "runbook": "K10-WIRELESS-DEBUG.md"
+  },
+  "local_regression_count": 71,
+  "board_app_restored": {
+    "confirmed_version": "voice-face-ab-20261207T170257",
+    "record": "voice-face/after-sensor-campaign/summary.json",
+    "physical_B": {
+      "at": "2026-12-07T17:06:16.234350+08:00",
+      "screen": "LISTENING",
+      "source": "user confirmed after RST and B"
+    }
+  }
+}

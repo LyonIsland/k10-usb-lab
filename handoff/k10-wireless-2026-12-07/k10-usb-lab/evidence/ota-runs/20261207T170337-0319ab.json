@@ -1,0 +1,338 @@
+{
+  "transport": "Wi-Fi HTTP only",
+  "host": "172.20.10.7",
+  "version": "voice-face-ab-20261207T170257",
+  "before": {
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+      "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661",
+      "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707"
+    },
+    "core_integrity": true,
+    "active_version": "sensor-controls-20261207T164953-062",
+    "last_error": "User requested rollback",
+    "app_tick_us": 1841,
+    "protocol": 1,
+    "previous_version": null,
+    "app_ticks": 1316,
+    "active_slot": "a",
+    "tick_budget_ms": 1500,
+    "application": {
+      "lcd": true,
+      "profile": "controls",
+      "counts": {
+        "light": 309,
+        "buttons": 309,
+        "climate": 61,
+        "acceleration": 309
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "upload_in_progress": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "boot_id": "2895cc2ab76fe2f1",
+    "healthy": true,
+    "pending": false,
+    "core_ready": true,
+    "running_version": "sensor-controls-20261207T164953-062"
+  },
+  "after": {
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "60028e32a619d0bb56a06371570fc45bae2f8380b8445415662793ab7a3b3f35",
+      "main.py": "9b8ec4f553c07b18be319f4699bf0d881c06a64293d7997bdd7e216083d56661",
+      "ota_runtime.py": "b1715b6b0a34d70ed41e3142e2463b811a5c464196754f25f08cf11f2427d707"
+    },
+    "core_integrity": true,
+    "active_version": "voice-face-ab-20261207T170257",
+    "last_error": null,
+    "app_tick_us": 44,
+    "protocol": 1,
+    "previous_version": "sensor-controls-20261207T164953-062",
+    "app_ticks": 133,
+    "active_slot": "b",
+    "tick_budget_ms": 1500,
+    "application": {
+      "commands_rendered": 0,
+      "asr_ready": false,
+      "lcd_ready": true,
+      "scenario": "voice-face",
+      "dma_before_after_voice": [],
+      "last_command_id": null,
+      "mode": "wifi-update",
+      "expression": "ready"
+    },
+    "upload_in_progress": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "boot_id": "8beab67a021f5d7b",
+    "healthy": true,
+    "pending": false,
+    "core_ready": true,
+    "running_version": "voice-face-ab-20261207T170257"
+  },
+  "resident_unchanged": true,
+  "events": [
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 1187.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 1587.1
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 104.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/begin",
+      "sent_bytes": 187,
+      "status": 200,
+      "elapsed_ms": 3228.4
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 289.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 753,
+      "status": 200,
+      "elapsed_ms": 1825.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 772.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 755,
+      "status": 200,
+      "elapsed_ms": 310.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 128.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 354.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 136.3
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1041.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 149.0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 360.2
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 162.5
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 327.3
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 163.8
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 1047.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 123.1
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 333.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 157.4
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 308.9
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 179.9
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 756,
+      "status": 200,
+      "elapsed_ms": 935.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 178.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "sent_bytes": 196,
+      "status": 200,
+      "elapsed_ms": 231.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 135.8
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/commit",
+      "sent_bytes": 32,
+      "status": 200,
+      "elapsed_ms": 2043.6
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "link_error": "TimeoutError",
+      "elapsed_ms": 7005.9
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "link_error": "TimeoutError",
+      "elapsed_ms": 6001.9
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "link_error": "ConnectionRefusedError",
+      "elapsed_ms": 5044.0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 677.7
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 196.2
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/confirm",
+      "sent_bytes": 43,
+      "status": 200,
+      "elapsed_ms": 882.5
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "sent_bytes": 0,
+      "status": 200,
+      "elapsed_ms": 752.1
+    }
+  ]
+}

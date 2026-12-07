@@ -1,0 +1,21 @@
+"""Profiles matrix. Copy one name into settings.py before packing."""
+
+PROFILES = {
+    'controls': (False, False, 150, 1100, 0),
+    'microphone': (False, True, 150, 1100, 0),
+    'camera_stress': (True, False, 120, 500, 420),
+    'audio_camera': (True, True, 175, 1100, 1150),
+    'camera': (True, False, 160, 1000, 780),
+    'climate': (False, False, 160, 1100, 0),
+    'light': (False, False, 160, 1100, 0),
+    'accelerometer': (False, False, 160, 1100, 0),
+    'buttons': (False, False, 130, 1100, 0),
+}
+
+INPUT_GROUPS = {
+    'climate': ('climate',),
+    'light': ('light',),
+    'accelerometer': ('acceleration',),
+    'buttons': ('buttons',),
+}
+DEFAULT_INPUTS = ('climate', 'light', 'acceleration', 'buttons')

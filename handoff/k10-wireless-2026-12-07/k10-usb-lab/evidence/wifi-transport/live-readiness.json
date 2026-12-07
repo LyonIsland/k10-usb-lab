@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-07T03:17:41.282053+08:00",
+  "mac_lan": "192.168.0.160",
+  "last_known_k10_lan": "192.168.0.254",
+  "arp_for_known_k10": "incomplete",
+  "ota_http_status": "connection timed out",
+  "device_writes_started": false,
+  "usb_used": false,
+  "prepared_real_hardware_runner": "validate_wifi_transport.py",
+  "prepared_camera_and_sensor_runner": "validate_sensor_lab.py",
+  "completed_local_run": "evidence/wifi-transport/loopback-20261207T031639/summary.json"
+}

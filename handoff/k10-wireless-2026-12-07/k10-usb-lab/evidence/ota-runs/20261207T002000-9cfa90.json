@@ -1,0 +1,155 @@
+{
+  "transport": "Wi-Fi HTTP only",
+  "host": "192.168.0.254",
+  "version": "ota-smoke-20261207T001934-a3a41a",
+  "before": {
+    "boot_id": "3b2ee8638ccc75b9",
+    "running_version": null,
+    "healthy": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "active_slot": null,
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "4660dcaa52c8f92fcf74988b4887403d902e80d7031d33d01ebf399a00aae70e",
+      "main.py": "6d844ee7ba6ffafd19247294ac4c259dfed124b297868408faefff4cdbb9629f",
+      "ota_runtime.py": "34739a36fdea288dc239fe882af5baed0fc2067ae66b6e2d79248b72218c0d92"
+    },
+    "previous_version": null,
+    "protocol": 1,
+    "upload_in_progress": false,
+    "app_tick_us": null,
+    "core_ready": true,
+    "active_version": null,
+    "application": {},
+    "last_error": null,
+    "pending": false,
+    "app_ticks": 0,
+    "core_integrity": true
+  },
+  "after": {
+    "boot_id": "f46921d4836e1f5f",
+    "running_version": "ota-smoke-20261207T001934-a3a41a",
+    "healthy": true,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "active_slot": "a",
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "4660dcaa52c8f92fcf74988b4887403d902e80d7031d33d01ebf399a00aae70e",
+      "main.py": "6d844ee7ba6ffafd19247294ac4c259dfed124b297868408faefff4cdbb9629f",
+      "ota_runtime.py": "34739a36fdea288dc239fe882af5baed0fc2067ae66b6e2d79248b72218c0d92"
+    },
+    "previous_version": null,
+    "protocol": 1,
+    "upload_in_progress": false,
+    "app_tick_us": 46,
+    "core_ready": true,
+    "active_version": "ota-smoke-20261207T001934-a3a41a",
+    "application": {
+      "ticks": 74,
+      "scenario": "ota-smoke"
+    },
+    "last_error": null,
+    "pending": false,
+    "app_ticks": 76,
+    "core_integrity": true
+  },
+  "resident_unchanged": true,
+  "events": [
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "status": 200,
+      "elapsed_ms": 644.2,
+      "sent_bytes": 0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "status": 200,
+      "elapsed_ms": 117.1,
+      "sent_bytes": 0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/begin",
+      "status": 200,
+      "elapsed_ms": 943.8,
+      "sent_bytes": 189
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "status": 200,
+      "elapsed_ms": 84.8,
+      "sent_bytes": 0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/chunk",
+      "status": 200,
+      "elapsed_ms": 439.9,
+      "sent_bytes": 429
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "status": 200,
+      "elapsed_ms": 130.9,
+      "sent_bytes": 0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/commit",
+      "status": 200,
+      "elapsed_ms": 880.3,
+      "sent_bytes": 32
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "status": 200,
+      "elapsed_ms": 767.9,
+      "sent_bytes": 0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "status": 200,
+      "elapsed_ms": 1028.1,
+      "sent_bytes": 0
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/challenge",
+      "status": 200,
+      "elapsed_ms": 86.4,
+      "sent_bytes": 0
+    },
+    {
+      "method": "POST",
+      "path": "/dev/ota/confirm",
+      "status": 200,
+      "elapsed_ms": 5030.1,
+      "sent_bytes": 46
+    },
+    {
+      "method": "GET",
+      "path": "/dev/ota/status",
+      "status": 200,
+      "elapsed_ms": 570.1,
+      "sent_bytes": 0
+    }
+  ]
+}

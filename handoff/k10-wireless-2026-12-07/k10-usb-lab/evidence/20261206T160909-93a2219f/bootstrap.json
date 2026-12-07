@@ -1,0 +1,11 @@
+{
+  "device": "K10ID-REDACTED",
+  "resident_hashes": {
+    "ota_runtime.py": "34739a36fdea288dc239fe882af5baed0fc2067ae66b6e2d79248b72218c0d92",
+    "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+    "project_program.py": "4660dcaa52c8f92fcf74988b4887403d902e80d7031d33d01ebf399a00aae70e",
+    "main.py": "6d844ee7ba6ffafd19247294ac4c259dfed124b297868408faefff4cdbb9629f"
+  },
+  "key_reused": false,
+  "application_backup": "<原用户目录>/Documents/ChatGPT/Remotebot/k10-usb-lab/.local/20261206T160909-93a2219f/before-install"
+}

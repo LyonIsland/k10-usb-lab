@@ -1,0 +1,111 @@
+K10_DEV running camera a
+K10_DEV running v1 a
+K10_DEV rollback RuntimeError: intentional test failure
+K10_DEV running v1 a
+K10_DEV running http-v1 a
+K10_DEV running http-v2 b
+K10_DEV rollback User requested rollback
+K10_DEV running http-v1 a
+Evidence: <原临时目录>/tmp614bwppr/.local/wifi-transport/20261207T031242-738
+K10_DEV running v1 a
+K10_DEV running v2 b
+K10_DEV rollback Trial not confirmed within 60 seconds
+K10_DEV rollback ValueError: tick_budget_ms must be an integer from 200 to 1500
+K10_DEV running v1 a
+K10_DEV running v2 b
+K10_DEV rollback Trial restarted before confirmation
+K10_DEV running v1 a
+K10_DEV running v1 a
+K10_DEV running v1 a
+K10_DEV running v1 a
+K10_DEV running v2 b
+K10_DEV rollback Application watchdog reset
+K10_DEV running v1 a
+test_a_and_b_enter_different_modes (test_boot_modes.BootModeTests) ... ok
+test_handoff_is_consumed_once_and_preserves_unrelated_rtc_data (test_boot_modes.BootModeTests) ... ok
+test_selector_reads_the_expander_pins_without_changing_other_pin_directions (test_boot_modes.BootModeTests) ... ok
+test_short_press_and_chord_do_not_select_a_mode (test_boot_modes.BootModeTests) ... ok
+test_frame_response_reports_dark_bright_and_stale_frames (test_camera_relay.CameraViewerTests) ... ok
+test_fragmented_rpc_ignores_stale_reply (test_console.ConsoleTests) ... ok
+test_http_control_and_file_boundaries (test_console.ConsoleTests) ... ok
+test_invalid_ota_package_never_enters_queue (test_console.ConsoleTests) ... ok
+test_missing_trial_data_is_not_board_failure_evidence (test_console.ConsoleTests) ... ok
+test_ota_job_releases_usb_and_uses_wifi_client (test_console.ConsoleTests) ... ok
+test_pause_releases_port_and_serializes_actions (test_console.ConsoleTests) ... ok
+test_two_sessions_in_same_second_keep_separate_evidence (test_console.ConsoleTests) ... ok
+test_malformed_and_oversized_packets_resynchronize (test_device_protocol.DeviceProtocol) ... ok
+test_receives_request_in_bounded_batch (test_device_protocol.DeviceProtocol) ... ok
+test_camera_only_invalidates_native_frame_and_generic_frame_can_replace_it (test_display_frame.DisplayFrameTests) ... ok
+test_failed_capture_restores_screen_ownership (test_display_frame.DisplayFrameTests) ... ok
+test_incomplete_frame_is_rejected_before_display_access (test_display_frame.DisplayFrameTests) ... ok
+test_live_capture_uses_native_frame_without_full_canvas_expansion (test_display_frame.DisplayFrameTests) ... ok
+test_native_preview_needs_no_padded_canvas_and_can_be_disabled (test_display_frame.DisplayFrameTests) ... ok
+test_swap_receives_pixels_and_never_modifies_source_frame (test_display_frame.DisplayFrameTests) ... ok
+test_current_frames_over_usb_and_http (test_k10.CameraCheck) ... ok
+test_historical_frame_does_not_pass (test_k10.CameraCheck) ... ok
+test_device_side_install_and_rollback (test_k10.Transfer) ... ok
+test_build_and_detect_modified_package (test_ota.PackageTests) ... ok
+test_file_and_total_package_limits (test_ota.PackageTests) ... FAIL
+test_application_can_use_a_bounded_longer_tick_budget (test_ota.RuntimeTests) ... ok
+test_bad_start_rolls_back_without_modifying_resident (test_ota.RuntimeTests) ... ok
+test_begin_resumes_partial_upload_without_erasing_bytes (test_ota.RuntimeTests) ... ok
+test_confirmation_requires_executed_healthy_application (test_ota.RuntimeTests) ... ok
+test_core_status_reads_actual_files_instead_of_cached_hashes (test_ota.RuntimeTests) ... ok
+test_corrupt_upload_does_not_activate (test_ota.RuntimeTests) ... ok
+test_development_restart_waits_for_reply_and_calls_mode_hook (test_ota.RuntimeTests) ... ok
+test_duplicate_chunk_is_idempotent_and_conflicts_fail (test_ota.RuntimeTests) ... ok
+test_expired_or_modified_request_rejected (test_ota.RuntimeTests) ... ok
+test_failed_initialization_keeps_existing_http_route (test_ota.RuntimeTests) ... ok
+test_hmac_compatibility_and_replay_rejection (test_ota.RuntimeTests) ... ok
+test_host_upload_through_real_loopback_http_and_rollback (test_ota.RuntimeTests) ... ERROR
+test_http_requires_authorization (test_ota.RuntimeTests) ... ok
+test_invalid_syntax_never_changes_active_slot (test_ota.RuntimeTests) ... ok
+test_rejects_resident_files_and_path_traversal (test_ota.RuntimeTests) ... ok
+test_trial_confirmation_timeout_restores_previous (test_ota.RuntimeTests) ... ok
+test_unbounded_tick_budget_rolls_back (test_ota.RuntimeTests) ... ok
+test_unconfirmed_boot_recovers_previous_slot (test_ota.RuntimeTests) ... ok
+test_upload_interruption_preserves_active_application (test_ota.RuntimeTests) ... ok
+test_watchdog_reset_restores_previous (test_ota.RuntimeTests) ... ok
+test_expiry_restores_console_without_installing (test_ota_continuation.ContinuationTests) ... ok
+test_no_boot_ready_means_no_writes (test_ota_continuation.ContinuationTests) ... ok
+test_only_exact_authorized_usb_identity_is_selected (test_ota_continuation.ContinuationTests) ... ok
+test_each_profile_fits_current_ota_protocol (test_sensor_lab.PackageTests) ... ok
+test_aht20_crc_and_shared_sample (test_sensor_lab.SensorMathTests) ... ok
+test_button_bounce_and_chord (test_sensor_lab.SensorMathTests) ... ok
+test_signed_vendor_acceleration_and_light_ranges (test_sensor_lab.SensorMathTests) ... ok
+test_error_is_retained_and_transitions_reported (test_sensor_validation.SensorValidationTests) ... ok
+test_rejects_nonfinite_and_invalid_humidity (test_sensor_validation.SensorValidationTests) ... ok
+test_zero_button_is_valid_without_claiming_press_test (test_sensor_validation.SensorValidationTests) ... ok
+
+======================================================================
+ERROR: test_host_upload_through_real_loopback_http_and_rollback (test_ota.RuntimeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<原用户目录>/Documents/ChatGPT/Remotebot/k10-usb-lab/tests/test_ota.py", line 322, in test_host_upload_through_real_loopback_http_and_rollback
+    evidence = validate_wifi_transport.run('192.168.0.106')
+  File "<原用户目录>/Documents/ChatGPT/Remotebot/k10-usb-lab/validate_wifi_transport.py", line 147, in run
+    staged_requests(client, package, report['cases'])
+  File "<原用户目录>/Documents/ChatGPT/Remotebot/k10-usb-lab/validate_wifi_transport.py", line 58, in staged_requests
+    upload = client.post('begin', manifest)
+  File "<原用户目录>/Documents/ChatGPT/Remotebot/k10-usb-lab/ota_client.py", line 104, in post
+    return self.request('POST', '/dev/ota/' + path, payload or {}, signed=True)
+  File "<原用户目录>/Documents/ChatGPT/Remotebot/k10-usb-lab/ota_client.py", line 90, in request
+    raise RuntimeError('%s HTTP %s: %s' % (path, response.status, value.get('error', value)))
+RuntimeError: /dev/ota/begin HTTP 400: [Errno 1] Operation not permitted: 'user_apps/b/__pycache__'
+
+======================================================================
+FAIL: test_file_and_total_package_limits (test_ota.PackageTests)
+----------------------------------------------------------------------
+ValueError: File size limit: 32 KiB
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<原用户目录>/Documents/ChatGPT/Remotebot/k10-usb-lab/tests/test_ota.py", line 358, in test_file_and_total_package_limits
+    with self.assertRaisesRegex(ValueError, 'Invalid application file metadata'):
+AssertionError: "Invalid application file metadata" does not match "File size limit: 32 KiB"
+
+----------------------------------------------------------------------
+Ran 55 tests in 15.557s
+
+FAILED (failures=1, errors=1)

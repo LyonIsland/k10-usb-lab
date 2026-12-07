@@ -1,0 +1,4 @@
+HOST = '192.168.0.160'
+PORT = 8768
+UPLOAD_TOKEN = ''
+VIEW_URL = 'http://127.0.0.1:8769/'

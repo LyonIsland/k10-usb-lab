@@ -1,0 +1,96 @@
+{
+  "version": "sensor-light-20261207T162853-855",
+  "ota_confirmed": true,
+  "core_matches": true,
+  "polls_ok": 9,
+  "polls_total": 9,
+  "http_errors": [],
+  "counters": {
+    "light": 79
+  },
+  "advances": {
+    "light": 53
+  },
+  "ranges": {
+    "light": [
+      [
+        320.7,
+        323.58
+      ]
+    ]
+  },
+  "error_delta": {},
+  "mode_history": [
+    "normal"
+  ],
+  "events": [
+    [
+      4168,
+      "output",
+      "normal"
+    ]
+  ],
+  "pool_dma_min_b": 15360,
+  "pool_python_min_b": 8004560,
+  "mic_max": null,
+  "frames_advanced": 0,
+  "host_frames_ok": 0,
+  "host_frame_requests": 0,
+  "unique_frame_digests": 0,
+  "simultaneous_frame_rounds": [],
+  "last_state": {
+    "values": {
+      "light": 323.58
+    },
+    "events": [
+      [
+        4168,
+        "output",
+        "normal"
+      ]
+    ],
+    "status": {
+      "lcd": true,
+      "profile": "light",
+      "counts": {
+        "light": 79
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "output_modes": [
+      "normal"
+    ],
+    "rgb": [
+      6,
+      3,
+      0
+    ],
+    "initialization_errors": {},
+    "mic_max": null,
+    "audio_error": null,
+    "dma_b": [
+      122880,
+      122880,
+      15360
+    ],
+    "sample_period_ms": 160,
+    "python_free_b": 8082304,
+    "capture_ms": null,
+    "baseline": {
+      "light": 322.47
+    },
+    "frame_period_ms": 0,
+    "errors": {}
+  },
+  "checks": {
+    "continued_polling": true,
+    "all_inputs_advanced": true,
+    "values_in_hardware_ranges": true,
+    "no_sensor_errors": true,
+    "screen_update_reported": true,
+    "rgb_output_reported": true
+  }
+}

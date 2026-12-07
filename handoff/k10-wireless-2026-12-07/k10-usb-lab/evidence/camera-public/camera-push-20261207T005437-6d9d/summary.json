@@ -1,0 +1,37 @@
+{
+  "version": "camera-push-20261207T005437-6d9d",
+  "viewer": "http://127.0.0.1:8769/",
+  "initial_relay_frames": 0,
+  "passed": false,
+  "error": "Device rolled back: RuntimeError: Application tick exceeded 200 ms budget",
+  "board_status": {
+    "boot_id": "fc6233add9cd162c",
+    "running_version": null,
+    "healthy": false,
+    "limits": {
+      "chunk_bytes": 512,
+      "package_bytes": 65536,
+      "file_bytes": 32768,
+      "files": 6
+    },
+    "active_slot": null,
+    "core_sha256": {
+      "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+      "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+      "project_program.py": "4660dcaa52c8f92fcf74988b4887403d902e80d7031d33d01ebf399a00aae70e",
+      "main.py": "691a07581e8ab63321ea4f72f7c9a80fff58ba2f40708fb538b2609febb8de7e",
+      "ota_runtime.py": "34739a36fdea288dc239fe882af5baed0fc2067ae66b6e2d79248b72218c0d92"
+    },
+    "previous_version": null,
+    "protocol": 1,
+    "upload_in_progress": false,
+    "app_tick_us": null,
+    "core_ready": true,
+    "active_version": null,
+    "application": {},
+    "last_error": "RuntimeError: Application tick exceeded 200 ms budget",
+    "pending": false,
+    "app_ticks": 0,
+    "core_integrity": true
+  }
+}

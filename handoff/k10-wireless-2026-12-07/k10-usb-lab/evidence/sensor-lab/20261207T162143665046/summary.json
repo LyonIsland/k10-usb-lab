@@ -1,0 +1,147 @@
+{
+  "time": "2026-12-07T16:21:43.665+08:00",
+  "transport": "Wi-Fi HTTP OTA; USB not opened",
+  "host": "172.20.10.7",
+  "profiles": {
+    "climate": {
+      "version": "sensor-climate-20261207T162143-046",
+      "ota_confirmed": true,
+      "core_matches": true,
+      "polls_ok": 0,
+      "polls_total": 8,
+      "counters": {
+        "climate": 0
+      },
+      "advances": {
+        "climate": 0
+      },
+      "ranges": {},
+      "error_delta": {},
+      "mode_history": [],
+      "events": [],
+      "pool_dma_min_b": null,
+      "pool_python_min_b": null,
+      "mic_max": null,
+      "frames_advanced": 0,
+      "host_frames_ok": 0,
+      "host_frame_requests": 0,
+      "unique_frame_digests": 0,
+      "simultaneous_frame_rounds": [],
+      "last_state": {},
+      "checks": {
+        "continued_polling": false,
+        "all_inputs_advanced": false,
+        "values_in_hardware_ranges": false,
+        "no_sensor_errors": true,
+        "screen_update_reported": false,
+        "rgb_output_reported": false
+      }
+    },
+    "light": {
+      "version": "sensor-light-20261207T162143-046",
+      "ota_confirmed": true,
+      "core_matches": true,
+      "polls_ok": 0,
+      "polls_total": 10,
+      "counters": {
+        "light": 0
+      },
+      "advances": {
+        "light": 0
+      },
+      "ranges": {},
+      "error_delta": {},
+      "mode_history": [],
+      "events": [],
+      "pool_dma_min_b": null,
+      "pool_python_min_b": null,
+      "mic_max": null,
+      "frames_advanced": 0,
+      "host_frames_ok": 0,
+      "host_frame_requests": 0,
+      "unique_frame_digests": 0,
+      "simultaneous_frame_rounds": [],
+      "last_state": {},
+      "checks": {
+        "continued_polling": false,
+        "all_inputs_advanced": false,
+        "values_in_hardware_ranges": false,
+        "no_sensor_errors": true,
+        "screen_update_reported": false,
+        "rgb_output_reported": false
+      }
+    },
+    "accelerometer": {
+      "version": "sensor-accelerometer-20261207T162143-046",
+      "ota_confirmed": true,
+      "core_matches": true,
+      "polls_ok": 0,
+      "polls_total": 8,
+      "counters": {
+        "acceleration": 0
+      },
+      "advances": {
+        "acceleration": 0
+      },
+      "ranges": {},
+      "error_delta": {},
+      "mode_history": [],
+      "events": [],
+      "pool_dma_min_b": null,
+      "pool_python_min_b": null,
+      "mic_max": null,
+      "frames_advanced": 0,
+      "host_frames_ok": 0,
+      "host_frame_requests": 0,
+      "unique_frame_digests": 0,
+      "simultaneous_frame_rounds": [],
+      "last_state": {},
+      "checks": {
+        "continued_polling": false,
+        "all_inputs_advanced": false,
+        "values_in_hardware_ranges": false,
+        "no_sensor_errors": true,
+        "screen_update_reported": false,
+        "rgb_output_reported": false
+      }
+    },
+    "buttons": {
+      "version": "sensor-buttons-20261207T162143-046",
+      "ota_confirmed": true,
+      "core_matches": true,
+      "polls_ok": 0,
+      "polls_total": 10,
+      "counters": {
+        "buttons": 0
+      },
+      "advances": {
+        "buttons": 0
+      },
+      "ranges": {},
+      "error_delta": {},
+      "mode_history": [],
+      "events": [],
+      "pool_dma_min_b": null,
+      "pool_python_min_b": null,
+      "mic_max": null,
+      "frames_advanced": 0,
+      "host_frames_ok": 0,
+      "host_frame_requests": 0,
+      "unique_frame_digests": 0,
+      "simultaneous_frame_rounds": [],
+      "last_state": {},
+      "checks": {
+        "continued_polling": false,
+        "all_inputs_advanced": false,
+        "values_in_hardware_ranges": false,
+        "no_sensor_errors": true,
+        "screen_update_reported": false,
+        "rgb_output_reported": false
+      }
+    },
+    "controls": {}
+  },
+  "completed": false,
+  "initial_version": null,
+  "finished_at": "2026-12-07T16:28:06.597+08:00"
+}

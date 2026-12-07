@@ -1,0 +1,113 @@
+{
+  "updated_at": "2026-12-07T17:03:19.223415+08:00",
+  "working_checkouts": "LyonIsland/k10-usb-lab",
+  "previous_hardware_observations": [
+    {
+      "scenario": "Wi-Fi OTA, heartbeat and reboot",
+      "evidence": "evidence/devkit-runs/ota-smoke-20261207T001934-a3a41a/summary.json",
+      "validated": true
+    },
+    {
+      "scenario": "K10 camera over Wi-Fi to local Mac",
+      "evidence": "evidence/camera-public/live-lan-validation.json",
+      "size": [
+        160,
+        120
+      ],
+      "validated": true
+    },
+    {
+      "scenario": "K10 camera via a temporary public tunnel",
+      "evidence": "evidence/camera-public/public-validation.json",
+      "size": [
+        160,
+        120
+      ],
+      "verified_at": "2026-12-07T01:15:42.908799+08:00",
+      "after_reboot": true,
+      "display_url_reported": true
+    },
+    {
+      "scenario": "Dark frame and public tunnel throttling",
+      "evidence": "evidence/camera-public/black-frame-check.json",
+      "reported_dark_mean_8bit": 4.84,
+      "normal_local_luminance_8bit": 149.31,
+      "public_frame_issues_seen": true
+    },
+    {
+      "scenario": "On-board two-channel microphone amplitude",
+      "evidence": "evidence/voice-face/mic-metrics-validation.json",
+      "quiet_peaks": [
+        [
+          137,
+          152
+        ],
+        [
+          118,
+          79
+        ]
+      ],
+      "speech_peaks": [
+        [
+          120,
+          111
+        ],
+        [
+          1506,
+          1759
+        ],
+        [
+          946,
+          1218
+        ],
+        [
+          822,
+          998
+        ],
+        [
+          1438,
+          1848
+        ],
+        [
+          138,
+          156
+        ]
+      ]
+    },
+    {
+      "scenario": "On-board offline speech, two face commands",
+      "evidence": "evidence/voice-face/offline-validation.json",
+      "standalone_results": {
+        "faces": [
+          "smile",
+          "cry"
+        ],
+        "dma": [
+          122880,
+          36864
+        ],
+        "count": 2,
+        "startup_dma": 122880
+      },
+      "deployment": "Wi-Fi OTA"
+    }
+  ],
+  "new_runner": "validate_sensor_lab.py",
+  "new_sources": "apps/sensor_lab",
+  "new_hardware_campaign": "Look for the time-stamped summary.json in this directory",
+  "latest_hardware_run": {
+    "baseline": "sensor-lab/20261207T162853897855/summary.json",
+    "audiovisual_retest": "sensor-lab/20261207T164953620062/summary.json",
+    "physical_stimulus": "sensor-lab/20261207T165806039826/summary.json",
+    "transfer_failure_cases": "wifi-transport/20261207T164650-064/summary.json",
+    "station_recovery": "wifi-transport/sta-20261207T170023-885/summary.json",
+    "runbook": "K10-WIRELESS-DEBUG.md"
+  },
+  "latest_network": {
+    "host_os": "macOS",
+    "network_type": "phone hotspot",
+    "real_k10": true,
+    "hosted_hotspot_tests": "pending for macOS and Windows",
+    "comparable_router_tests": "pending for macOS and Windows"
+  }
+}

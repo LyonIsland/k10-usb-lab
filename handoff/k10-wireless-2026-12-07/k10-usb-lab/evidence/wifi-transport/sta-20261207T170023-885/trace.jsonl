@@ -1,0 +1,16 @@
+{"timestamp": "2026-12-07T17:00:53.470234+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": null, "outage_observed": false, "recovery_ms": null, "scenario": "sta-reconnect"}}
+{"timestamp": "2026-12-07T17:00:54.870746+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": null, "outage_observed": false, "recovery_ms": null, "scenario": "sta-reconnect"}}
+{"timestamp": "2026-12-07T17:00:56.368128+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": null, "outage_observed": false, "recovery_ms": null, "scenario": "sta-reconnect"}}
+{"timestamp": "2026-12-07T17:00:57.882435+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": null, "outage_observed": false, "recovery_ms": null, "scenario": "sta-reconnect"}}
+{"timestamp": "2026-12-07T17:00:59.329243+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": null, "outage_observed": false, "recovery_ms": null, "scenario": "sta-reconnect"}}
+{"timestamp": "2026-12-07T17:01:00.819027+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": null, "outage_observed": false, "recovery_ms": null, "scenario": "sta-reconnect"}}
+{"timestamp": "2026-12-07T17:01:02.385295+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": null, "outage_observed": false, "recovery_ms": null, "scenario": "sta-reconnect"}}
+{"timestamp": "2026-12-07T17:01:03.789336+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": null, "outage_observed": false, "recovery_ms": null, "scenario": "sta-reconnect"}}
+{"timestamp": "2026-12-07T17:01:05.350872+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": null, "outage_observed": false, "recovery_ms": null, "scenario": "sta-reconnect"}}
+{"timestamp": "2026-12-07T17:01:06.761281+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": null, "outage_observed": false, "recovery_ms": null, "scenario": "sta-reconnect"}}
+{"timestamp": "2026-12-07T17:01:08.316492+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": null, "outage_observed": false, "recovery_ms": null, "scenario": "sta-reconnect"}}
+{"timestamp": "2026-12-07T17:01:09.727049+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": null, "outage_observed": false, "recovery_ms": null, "scenario": "sta-reconnect"}}
+{"timestamp": "2026-12-07T17:01:11.191588+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": null, "outage_observed": false, "recovery_ms": null, "scenario": "sta-reconnect"}}
+{"timestamp": "2026-12-07T17:01:12.613054+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": null, "outage_observed": false, "recovery_ms": null, "scenario": "sta-reconnect"}}
+{"timestamp": "2026-12-07T17:01:14.071521+08:00", "error": "TimeoutError"}
+{"timestamp": "2026-12-07T17:01:20.609243+08:00", "boot_id": "aec3d9ac40d9696b", "application": {"disconnected_at_ms": 36751, "outage_observed": true, "recovery_ms": 7073, "scenario": "sta-reconnect"}}

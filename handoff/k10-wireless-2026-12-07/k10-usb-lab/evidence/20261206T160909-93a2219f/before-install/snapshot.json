@@ -1,0 +1,10 @@
+{
+  "device": "K10ID-REDACTED",
+  "sha256": {
+    "ble_protocol.py": "de4143bac9d55f56d1f26b1bf0a47f5c3bbe2b3bb7afc3794b4f8b666b295476",
+    "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+    "k10_ble.py": "c767355803acab2b788ee86afad6ab757f7e72e19d1e2ca863e2ec3121f8d1af",
+    "k10_car.py": "61ffbca3ece2290d85fc9e6cc8690c66a6395341cf0eede63a5096f64deaa890",
+    "main.py": "c25e42349332079e4481422b37d9180499e4768e96d120dcf4d318bb35aa2aca"
+  }
+}

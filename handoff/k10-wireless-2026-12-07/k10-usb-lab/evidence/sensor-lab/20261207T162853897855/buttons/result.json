@@ -1,0 +1,102 @@
+{
+  "version": "sensor-buttons-20261207T162853-855",
+  "ota_confirmed": true,
+  "core_matches": true,
+  "polls_ok": 10,
+  "polls_total": 10,
+  "http_errors": [],
+  "counters": {
+    "buttons": 111
+  },
+  "advances": {
+    "buttons": 79
+  },
+  "ranges": {
+    "buttons": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "error_delta": {},
+  "mode_history": [
+    "normal"
+  ],
+  "events": [
+    [
+      4174,
+      "output",
+      "normal"
+    ]
+  ],
+  "pool_dma_min_b": 15360,
+  "pool_python_min_b": 8003856,
+  "mic_max": null,
+  "frames_advanced": 0,
+  "host_frames_ok": 0,
+  "host_frame_requests": 0,
+  "unique_frame_digests": 0,
+  "simultaneous_frame_rounds": [],
+  "last_state": {
+    "capture_ms": null,
+    "status": {
+      "lcd": true,
+      "profile": "buttons",
+      "counts": {
+        "buttons": 111
+      },
+      "mode": "normal",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "initialization_errors": {},
+    "rgb": [
+      6,
+      3,
+      0
+    ],
+    "audio_error": null,
+    "output_modes": [
+      "normal"
+    ],
+    "dma_b": [
+      122880,
+      122880,
+      15360
+    ],
+    "python_free_b": 8063280,
+    "audio_capture": null,
+    "mic_max": null,
+    "events": [
+      [
+        4174,
+        "output",
+        "normal"
+      ]
+    ],
+    "sample_period_ms": 130,
+    "frame_period_ms": 0,
+    "values": {
+      "buttons": [
+        0,
+        0
+      ]
+    },
+    "errors": {},
+    "baseline": {}
+  },
+  "checks": {
+    "continued_polling": true,
+    "all_inputs_advanced": true,
+    "values_in_hardware_ranges": true,
+    "no_sensor_errors": true,
+    "screen_update_reported": true,
+    "rgb_output_reported": true
+  }
+}

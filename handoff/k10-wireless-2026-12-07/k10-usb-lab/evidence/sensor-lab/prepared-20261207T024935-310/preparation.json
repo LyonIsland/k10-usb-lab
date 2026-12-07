@@ -1,0 +1,31 @@
+{
+  "prepared_at": "2026-12-07T02:49:35.310259+08:00",
+  "profiles": {
+    "controls": {
+      "package": "evidence/sensor-lab/prepared-20261207T024935-310/controls/package.json",
+      "version": "sensor-controls-20261207T024935-310",
+      "bytes": 12677
+    },
+    "microphone": {
+      "package": "evidence/sensor-lab/prepared-20261207T024935-310/microphone/package.json",
+      "version": "sensor-microphone-20261207T024935-310",
+      "bytes": 12679
+    },
+    "camera_stress": {
+      "package": "evidence/sensor-lab/prepared-20261207T024935-310/camera_stress/package.json",
+      "version": "sensor-camera-stress-20261207T024935-310",
+      "bytes": 12682
+    },
+    "camera": {
+      "package": "evidence/sensor-lab/prepared-20261207T024935-310/camera/package.json",
+      "version": "sensor-camera-20261207T024935-310",
+      "bytes": 12675
+    }
+  },
+  "local_regression_tests": 54,
+  "new_hardware_runs": 0,
+  "state": "waiting for A Dev Wi-Fi update mode",
+  "blocking_observation": "192.168.0.254:80 did not respond throughout the A Dev wait",
+  "next_action": "Switch K10 to WI-FI UPDATE MODE and run validate_sensor_lab.py --host 192.168.0.254 --resilience",
+  "device_usb_used_for_this_campaign": false
+}

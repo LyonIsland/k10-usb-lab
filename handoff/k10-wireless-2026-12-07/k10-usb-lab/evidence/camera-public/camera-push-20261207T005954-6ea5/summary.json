@@ -1,0 +1,367 @@
+{
+  "version": "camera-push-20261207T005954-6ea5",
+  "viewer": "http://127.0.0.1:8769/",
+  "initial_relay_frames": 0,
+  "passed": true,
+  "deployment": {
+    "transport": "Wi-Fi HTTP only",
+    "host": "192.168.0.254",
+    "version": "camera-push-20261207T005954-6ea5",
+    "before": {
+      "core_sha256": {
+        "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+        "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+        "project_program.py": "4660dcaa52c8f92fcf74988b4887403d902e80d7031d33d01ebf399a00aae70e",
+        "main.py": "691a07581e8ab63321ea4f72f7c9a80fff58ba2f40708fb538b2609febb8de7e",
+        "ota_runtime.py": "a8b7f37e7d9071a5f61b3021d4f716f45960d594211a52c5a51abb1958ba7cb5"
+      },
+      "core_integrity": true,
+      "active_version": null,
+      "last_error": "RuntimeError: Application tick exceeded 200 ms budget",
+      "app_tick_us": null,
+      "protocol": 1,
+      "previous_version": null,
+      "app_ticks": 0,
+      "active_slot": null,
+      "tick_budget_ms": 200,
+      "application": {},
+      "upload_in_progress": false,
+      "limits": {
+        "chunk_bytes": 512,
+        "package_bytes": 65536,
+        "file_bytes": 32768,
+        "files": 6
+      },
+      "boot_id": "d5634a18ab7e505a",
+      "healthy": false,
+      "pending": false,
+      "core_ready": true,
+      "running_version": null
+    },
+    "after": {
+      "core_sha256": {
+        "forme_k10.py": "d832cbe24122161bfd24eb530eb60038661ea9a363d37a0921e6a1e53d27b53a",
+        "lab_support.py": "71808bc79459409259058169b674b55155657d9fe1f9f5495db4fdae6b4411f2",
+        "project_program.py": "4660dcaa52c8f92fcf74988b4887403d902e80d7031d33d01ebf399a00aae70e",
+        "main.py": "691a07581e8ab63321ea4f72f7c9a80fff58ba2f40708fb538b2609febb8de7e",
+        "ota_runtime.py": "a8b7f37e7d9071a5f61b3021d4f716f45960d594211a52c5a51abb1958ba7cb5"
+      },
+      "core_integrity": true,
+      "active_version": "camera-push-20261207T005954-6ea5",
+      "last_error": null,
+      "app_tick_us": 361,
+      "protocol": 1,
+      "previous_version": null,
+      "app_ticks": 87,
+      "active_slot": "a",
+      "tick_budget_ms": 1200,
+      "application": {
+        "capture_ms": null,
+        "displayed_url": false,
+        "last_step": "upload",
+        "last_error": null,
+        "frames": 0,
+        "scenario": "camera-push",
+        "dma_before_bytes": 122880
+      },
+      "upload_in_progress": false,
+      "limits": {
+        "chunk_bytes": 512,
+        "package_bytes": 65536,
+        "file_bytes": 32768,
+        "files": 6
+      },
+      "boot_id": "22eb20c6c19bd87a",
+      "healthy": true,
+      "pending": false,
+      "core_ready": true,
+      "running_version": "camera-push-20261207T005954-6ea5"
+    },
+    "resident_unchanged": true,
+    "events": [
+      {
+        "method": "GET",
+        "path": "/dev/ota/status",
+        "status": 200,
+        "elapsed_ms": 706.3,
+        "sent_bytes": 0
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 134.8,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/begin",
+        "status": 200,
+        "elapsed_ms": 1992.7,
+        "sent_bytes": 300
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 88.0,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/chunk",
+        "status": 200,
+        "elapsed_ms": 246.1,
+        "sent_bytes": 753
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 81.3,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/chunk",
+        "status": 200,
+        "elapsed_ms": 242.6,
+        "sent_bytes": 755
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 110.1,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/chunk",
+        "status": 200,
+        "elapsed_ms": 247.5,
+        "sent_bytes": 756
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 91.2,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/chunk",
+        "status": 200,
+        "elapsed_ms": 258.6,
+        "sent_bytes": 756
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 90.1,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/chunk",
+        "status": 200,
+        "elapsed_ms": 267.1,
+        "sent_bytes": 756
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 83.3,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/chunk",
+        "status": 200,
+        "elapsed_ms": 324.4,
+        "sent_bytes": 756
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 103.3,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/chunk",
+        "status": 200,
+        "elapsed_ms": 284.2,
+        "sent_bytes": 756
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 89.0,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/chunk",
+        "status": 200,
+        "elapsed_ms": 276.5,
+        "sent_bytes": 756
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 91.5,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/chunk",
+        "status": 200,
+        "elapsed_ms": 227.9,
+        "sent_bytes": 756
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 92.9,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/chunk",
+        "status": 200,
+        "elapsed_ms": 217.8,
+        "sent_bytes": 756
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 95.8,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/chunk",
+        "status": 200,
+        "elapsed_ms": 200.5,
+        "sent_bytes": 396
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 90.8,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/chunk",
+        "status": 200,
+        "elapsed_ms": 200.5,
+        "sent_bytes": 278
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 88.5,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/commit",
+        "status": 200,
+        "elapsed_ms": 1383.2,
+        "sent_bytes": 32
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/status",
+        "status": 200,
+        "elapsed_ms": 809.1,
+        "sent_bytes": 0
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/status",
+        "status": 200,
+        "elapsed_ms": 4923.9,
+        "sent_bytes": 0
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/challenge",
+        "status": 200,
+        "elapsed_ms": 175.2,
+        "sent_bytes": 0
+      },
+      {
+        "method": "POST",
+        "path": "/dev/ota/confirm",
+        "status": 200,
+        "elapsed_ms": 1739.0,
+        "sent_bytes": 46
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/status",
+        "status": 200,
+        "elapsed_ms": 1638.1,
+        "sent_bytes": 0
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/status",
+        "status": 200,
+        "elapsed_ms": 1001.1,
+        "sent_bytes": 0
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/status",
+        "status": 200,
+        "elapsed_ms": 1629.9,
+        "sent_bytes": 0
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/status",
+        "status": 200,
+        "elapsed_ms": 988.9,
+        "sent_bytes": 0
+      },
+      {
+        "method": "GET",
+        "path": "/dev/ota/status",
+        "status": 200,
+        "elapsed_ms": 953.2,
+        "sent_bytes": 0
+      }
+    ]
+  },
+  "camera": {
+    "capture_ms": 4,
+    "displayed_url": true,
+    "last_step": "upload",
+    "last_error": null,
+    "frames": 2,
+    "scenario": "camera-push",
+    "dma_before_bytes": 122880
+  },
+  "relay": {
+    "frames": 2,
+    "age_s": 1.74,
+    "fresh": true,
+    "frame_sha256": "6d7b41f61a0d29b67292c2d0640101b17b3809fc86211a26082540f1d3d0e863",
+    "width": 160,
+    "height": 120
+  }
+}

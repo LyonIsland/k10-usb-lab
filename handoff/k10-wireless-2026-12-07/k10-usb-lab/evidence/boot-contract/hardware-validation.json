@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-07T15:44:31.931198+08:00",
+  "physical_B": "user confirmed saved voice app started",
+  "network_attempts": [
+    {
+      "mode": "select",
+      "development_version": null,
+      "network": {
+        "lan": "",
+        "ap": false,
+        "ap_ip": null,
+        "wifi_state": null,
+        "ap_error": null,
+        "lan_error": null,
+        "http_error": null,
+        "network_error": null
+      }
+    },
+    {
+      "at": "2026-12-07T15:45:40.007836+08:00",
+      "mode": "select",
+      "saved_app_launched": null,
+      "ota_ready": null,
+      "state": {
+        "wifi_state": null,
+        "ap_ip": null,
+        "lan": "",
+        "network_error": null,
+        "http_error": null,
+        "lan_error": null
+      }
+    }
+  ],
+  "provisioning_portal_observation": {
+    "recorded_at": "2026-12-07T16:03:34.808915+08:00",
+    "source": "user screenshot",
+    "mode": "development",
+    "setup_page_reached": true,
+    "configuration_submitted": true,
+    "state": "retry",
+    "error": "No AP found (201)",
+    "lan_obtained": false,
+    "new_scan_feature": "validated on hardware by user; retry fix installed and checksum verified",
+    "updated_at": "2026-12-07T16:20:08.458371+08:00",
+    "regression_tests_passed": 68,
+    "update_evidence": "provisioning-scan.json",
+    "hardware_scan_passed": true,
+    "target_rssi_dbm": -33,
+    "after_selection_error_code": 201,
+    "retry_fix_association": "user confirmed connected on the same hotspot after the update",
+    "sensor_campaign": "awaiting board LAN address and host on the same hotspot"
+  }
+}

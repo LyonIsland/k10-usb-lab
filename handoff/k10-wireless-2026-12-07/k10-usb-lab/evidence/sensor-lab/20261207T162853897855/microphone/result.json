@@ -1,0 +1,357 @@
+{
+  "version": "sensor-microphone-20261207T162853-855",
+  "ota_confirmed": true,
+  "core_matches": true,
+  "polls_ok": 12,
+  "polls_total": 12,
+  "http_errors": [],
+  "counters": {
+    "climate": 27,
+    "light": 60,
+    "acceleration": 60,
+    "buttons": 60,
+    "mic": 145
+  },
+  "advances": {
+    "climate": 16,
+    "light": 38,
+    "acceleration": 38,
+    "buttons": 38,
+    "mic": 105
+  },
+  "ranges": {
+    "climate": [
+      [
+        36.08,
+        36.38
+      ],
+      [
+        42.95,
+        43.34
+      ]
+    ],
+    "light": [
+      [
+        330.01,
+        333.56
+      ]
+    ],
+    "acceleration": [
+      [
+        -103,
+        -89
+      ],
+      [
+        57,
+        69
+      ],
+      [
+        -960,
+        -943
+      ]
+    ],
+    "buttons": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "mic": [
+      [
+        185,
+        1955
+      ],
+      [
+        135,
+        1835
+      ]
+    ]
+  },
+  "error_delta": {},
+  "mode_history": [
+    "normal",
+    "sound"
+  ],
+  "events": [
+    [
+      2710,
+      "output",
+      "normal"
+    ],
+    [
+      3576,
+      "output",
+      "sound"
+    ],
+    [
+      6408,
+      "output",
+      "normal"
+    ],
+    [
+      8789,
+      "output",
+      "sound"
+    ],
+    [
+      19878,
+      "output",
+      "normal"
+    ],
+    [
+      22792,
+      "output",
+      "sound"
+    ],
+    [
+      23726,
+      "output",
+      "normal"
+    ],
+    [
+      23909,
+      "output",
+      "sound"
+    ],
+    [
+      25896,
+      "output",
+      "normal"
+    ],
+    [
+      26063,
+      "output",
+      "sound"
+    ],
+    [
+      29279,
+      "output",
+      "normal"
+    ],
+    [
+      36693,
+      "output",
+      "sound"
+    ],
+    [
+      37734,
+      "output",
+      "normal"
+    ],
+    [
+      37928,
+      "output",
+      "sound"
+    ],
+    [
+      40376,
+      "output",
+      "normal"
+    ],
+    [
+      41171,
+      "output",
+      "sound"
+    ]
+  ],
+  "pool_dma_min_b": 10240,
+  "pool_python_min_b": 7761280,
+  "mic_max": [
+    4052,
+    4396
+  ],
+  "frames_advanced": 0,
+  "host_frames_ok": 0,
+  "host_frame_requests": 0,
+  "unique_frame_digests": 0,
+  "simultaneous_frame_rounds": [],
+  "last_state": {
+    "values": {
+      "buttons": [
+        0,
+        0
+      ],
+      "mic": [
+        1955,
+        1835
+      ],
+      "climate": [
+        36.38,
+        42.95
+      ],
+      "acceleration": [
+        -92,
+        64,
+        -943
+      ],
+      "light": 333.56
+    },
+    "events": [
+      [
+        2710,
+        "output",
+        "normal"
+      ],
+      [
+        3576,
+        "output",
+        "sound"
+      ],
+      [
+        6408,
+        "output",
+        "normal"
+      ],
+      [
+        8789,
+        "output",
+        "sound"
+      ],
+      [
+        19878,
+        "output",
+        "normal"
+      ],
+      [
+        22792,
+        "output",
+        "sound"
+      ],
+      [
+        23726,
+        "output",
+        "normal"
+      ],
+      [
+        23909,
+        "output",
+        "sound"
+      ],
+      [
+        25896,
+        "output",
+        "normal"
+      ],
+      [
+        26063,
+        "output",
+        "sound"
+      ],
+      [
+        29279,
+        "output",
+        "normal"
+      ],
+      [
+        36693,
+        "output",
+        "sound"
+      ],
+      [
+        37734,
+        "output",
+        "normal"
+      ],
+      [
+        37928,
+        "output",
+        "sound"
+      ],
+      [
+        40376,
+        "output",
+        "normal"
+      ],
+      [
+        41171,
+        "output",
+        "sound"
+      ]
+    ],
+    "status": {
+      "lcd": true,
+      "profile": "microphone",
+      "counts": {
+        "buttons": 60,
+        "mic": 145,
+        "climate": 27,
+        "acceleration": 60,
+        "light": 60
+      },
+      "mode": "sound",
+      "frames": 0,
+      "scenario": "sensor-lab",
+      "paused": false
+    },
+    "output_modes": [
+      "normal",
+      "sound"
+    ],
+    "rgb": [
+      7,
+      0,
+      0
+    ],
+    "initialization_errors": {},
+    "mic_max": [
+      4052,
+      4396
+    ],
+    "audio_error": null,
+    "dma_b": [
+      122880,
+      102400,
+      10240
+    ],
+    "sample_period_ms": 150,
+    "python_free_b": 7923008,
+    "capture_ms": null,
+    "baseline": {
+      "light": 333.56,
+      "climate": [
+        36.07,
+        42.89
+      ],
+      "acceleration": [
+        -96,
+        66,
+        -962
+      ]
+    },
+    "frame_period_ms": 0,
+    "errors": {}
+  },
+  "checks": {
+    "continued_polling": true,
+    "all_inputs_advanced": true,
+    "values_in_hardware_ranges": true,
+    "no_sensor_errors": true,
+    "screen_update_reported": true,
+    "rgb_output_reported": true,
+    "mic_reads_nonzero": true,
+    "stereo_pcm_on_host": true,
+    "audio_continuity": false
+  },
+  "audio_startup_error": null,
+  "audio": {
+    "blocks": 51,
+    "bytes": 208896,
+    "last_seq": 133,
+    "missing_blocks": 67,
+    "detected_resets": 0,
+    "max_capture_gap_ms": 3371,
+    "max_network_gap_ms": 3442,
+    "nominal_pcm_seconds": 3.264,
+    "observed_span_s": 27.585,
+    "peak": [
+      1625,
+      1555
+    ],
+    "payload_sha256": "fb773946daaa7a84d3f749703a25a34a03c23895ac5c153c9b9ea04fec623905",
+    "last_errors": []
+  }
+}

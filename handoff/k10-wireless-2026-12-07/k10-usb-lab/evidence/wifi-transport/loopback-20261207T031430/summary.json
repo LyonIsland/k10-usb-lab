@@ -1,0 +1,20 @@
+{
+  "scope": "Local loopback HTTP with simulated device hardware and controlled response loss",
+  "returncode": 0,
+  "test_count": 55,
+  "completed": true,
+  "camera_and_sensors": "included in the local software regression suite",
+  "live_board_transfers": "stored in a separate hardware run when reachable",
+  "confirmed_faults": [
+    "disconnect before manifest",
+    "ack lost after writing chunk",
+    "response lost before and after commit",
+    "partial confirmation response",
+    "staging reconnect and idempotent chunk",
+    "conflicting or incomplete upload",
+    "corrupted payload SHA-256",
+    "staging interrupted by restart",
+    "confirmed reboot and rollback",
+    "32 KiB file / 64 KiB package boundary"
+  ]
+}
