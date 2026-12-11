@@ -1,58 +1,97 @@
-"""One-time USB bootstrap for a resident runtime; subsequent app updates use Wi-Fi."""
+"""Install the A Dev receiver once over USB. Applications then deploy over Wi-Fi."""
 import argparse
+import ast
 import hashlib
 import json
+import os
 import secrets
-import time
 
 import k10
-from console_server import Console
 
 
-def transfer(port, source, name, backup):
-    if k10.mp(port, 'eval', '%r in __import__("os").listdir()' % name, capture=True) == 'True':
-        k10.mp(port, 'fs', 'cp', ':' + name, backup / name)
+def transfer(port, source, name, device):
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    temporary = '_dev_install.tmp'
-    verify = k10.HASH_CODE + "\nif digest(%r) != %r: raise ValueError('Transfer checksum mismatch')\nos.rename(%r,%r)\nos.sync()\nif digest(%r) != %r: raise ValueError('Readback checksum mismatch')" % (temporary, digest, temporary, name, name, digest)
+    temporary = '_dev_' + secrets.token_hex(6) + '.tmp'
+    verify = k10.HASH_CODE + f"""
+try:
+    if binascii.hexlify(__import__('machine').unique_id()).decode() != {device[6:]!r}:
+        raise ValueError('Device changed')
+    if digest({temporary!r}) != {digest!r}:
+        raise ValueError('Transfer checksum mismatch')
+    os.rename({temporary!r}, {name!r})
+    os.sync()
+    if digest({name!r}) != {digest!r}:
+        raise ValueError('Readback checksum mismatch')
+finally:
+    if {temporary!r} in os.listdir():
+        os.remove({temporary!r})
+"""
     k10.mp(port, 'fs', 'cp', source, ':' + temporary, '+', 'exec', verify)
     return digest
 
 
+def private_text(path, content):
+    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), 'w') as out:
+        if hasattr(os, 'fchmod'):
+            os.fchmod(out.fileno(), 0o600)
+        out.write(content)
+
+
 def install(port, expected_device=None):
-    files = ('ota_runtime.py', 'lab_support.py')
-    for name in files:
-        compile((k10.ROOT / 'device' / name).read_bytes(), name, 'exec')
-    folder = k10.run_dir()
-    console = Console(port)
-    try:
-        console.rpc('lab_restart')
-    finally:
-        console.close_port()
-        console.logfile.close()
-        console.samples.close()
-    time.sleep(1.5)
-    device = k10.snapshot(port, folder, k10.FILES)
+    device = k10.checked_id(port)
     if expected_device and device != expected_device:
         raise RuntimeError('Device identity mismatch; no installation performed')
-    key_path = k10.LOCAL / 'dev-key.hex'
-    exists = k10.mp(port, 'eval', "'dev.key' in __import__('os').listdir()", capture=True) == 'True'
-    if exists:
-        k10.mp(port, 'fs', 'cp', ':dev.key', key_path)
+
+    existing = set(ast.literal_eval(k10.mp(port, 'eval', '__import__("os").listdir()', capture=True)))
+    if 'main.py' not in existing:
+        raise RuntimeError('Expected a prepared K10 MicroPython application with main.py')
+
+    sources = {name: k10.ROOT / 'device' / name for name in ('ota_runtime.py', 'lab_support.py')}
+    for name in k10.FILES:
+        if name not in existing:
+            sources[name] = k10.ROOT / 'firmware' / name
+    # Keep the existing board adapter and network configuration on prepared boards.
+    # Write the new main only after the receiver, helper and key are verified.
+    sources['main.py'] = k10.ROOT / 'firmware/main.py'
+    for name, source in sources.items():
+        compile(source.read_bytes(), name, 'exec')
+
+    folder = k10.run_dir()
+    backup = folder / 'before-install'
+    backup.mkdir(mode=0o700)
+    snapshot_names = tuple(sorted(existing & (set(k10.FILES) | {'lab_support.py', 'ota_runtime.py'})))
+    if k10.snapshot(port, backup, snapshot_names) != device:
+        raise RuntimeError('Device changed while saving the backup')
+    print('Saved application backup:', backup, flush=True)
+
+    key_file = folder / 'dev-key.hex'
+    if 'dev.key' in existing:
+        k10.mp(port, 'fs', 'cp', ':dev.key', key_file)
+        os.chmod(key_file, 0o600)
     else:
-        key_path.write_text(secrets.token_hex(32), encoding='ascii')
-        transfer(port, key_path, 'dev.key', folder)
+        private_text(key_file, secrets.token_hex(32))
+    key = key_file.read_text(encoding='ascii').strip()
+    if len(bytes.fromhex(key)) != 32:
+        raise ValueError('Invalid device development key')
+    if 'dev.key' not in existing:
+        transfer(port, key_file, 'dev.key', device)
+
     hashes = {}
-    for name in files:
-        hashes[name] = transfer(port, k10.ROOT / 'device' / name, name, folder)
-    main_backup = folder / 'main-before-activation'
-    main_backup.mkdir()
-    k10.replace_file(port, 'main.py', k10.ROOT / 'firmware/main.py', main_backup, device)
-    hashes['main.py'] = hashlib.sha256((k10.ROOT / 'firmware/main.py').read_bytes()).hexdigest()
-    (folder / 'bootstrap.json').write_text(json.dumps({'device': device, 'resident_hashes': hashes, 'key_reused': exists}, indent=2))
-    k10.mp(port, 'exec', "import os\nwith open('k1001_camera_audio.pending','w') as f:\n f.write('1')\nos.sync()", '+', 'reset')
-    print('Resident runtime installed. Backup:', folder)
-    print('Subsequent application packages must use ota_client.py over Wi-Fi.')
+    for name, source in sources.items():
+        hashes[name] = transfer(port, source, name, device)
+        print('Verified on device:', name, flush=True)
+
+    host_key = k10.LOCAL / 'dev-key.hex'
+    if host_key.exists() and host_key.read_text(encoding='ascii').strip() != key:
+        private_text(folder / 'previous-host-key.hex', host_key.read_text(encoding='ascii'))
+    private_text(host_key, key)
+    (folder / 'bootstrap.json').write_text(json.dumps({
+        'device': device, 'resident_hashes': hashes, 'key_reused': 'dev.key' in existing,
+        'application_backup': str(backup),
+    }, indent=2) + '\n', encoding='utf8')
+    k10.mp(port, 'reset')
+    print('Resident receiver installed. Select A on the K10 before Wi-Fi deployment.', flush=True)
+    return folder
 
 
 if __name__ == '__main__':

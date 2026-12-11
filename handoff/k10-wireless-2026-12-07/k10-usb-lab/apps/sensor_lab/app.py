@@ -4,8 +4,9 @@ import gc
 import time
 from .audio import MAX_RESPONSE_BYTES, StereoCapture
 from .inputs import ClimateBusy, Inputs
-from .profiles import DEFAULT_INPUTS, INPUT_GROUPS, PROFILES
+from .profiles import DEFAULT_INPUTS, INPUT_GROUPS, PROFILES, STREAM_PROFILES
 from .settings import AUDIO_TOKEN, I2S_AFTER_WIFI, MEDIA_TRACE, PROFILE
+from .video import VideoStream, enable_compact_encoder
 from project_program import camera_dma_largest
 
 tick_budget_ms = 1500
@@ -70,6 +71,9 @@ class SensorLab:
         self.web = board._camera_web
         self.enabled = INPUT_GROUPS.get(PROFILE, DEFAULT_INPUTS)
         self.camera = None
+        self.video_stream = None
+        self.video_socket_waits = 0
+        self.wifi_power_save_disabled = None
         self.mic = None
         self.audio_buffers = []
         self.audio_error = None
@@ -80,6 +84,12 @@ class SensorLab:
         self.media_network = None
         self.trace_lines = 0
         self.defer_i2s = self.media_probe and I2S_AFTER_WIFI
+        self.video_encoder_error = None
+        if PROFILE == 'video':
+            try:
+                enable_compact_encoder()
+            except (ImportError, SyntaxError, OSError, RuntimeError, MemoryError) as error:
+                self.video_encoder_error = str(error)[:100]
         self.memory = [camera_dma_largest()]
         self.media_log('start')
         if camera:
@@ -307,11 +317,18 @@ class SensorLab:
             # Dev installs its OTA router after start() and before the first tick.
             self.original_route = self.web.route
             self.web.route = self.route
+        if PROFILE == 'video' and self.web.ip and self.wifi_power_save_disabled is None:
+            try:
+                station = self.web.wlan
+                station.config(pm=getattr(station, 'PM_NONE', 0))
+                self.wifi_power_save_disabled = True
+            except (AttributeError, OSError, TypeError, ValueError):
+                self.wifi_power_save_disabled = False
         if 'climate' in self.enabled:
             self.timed('climate', self.poll_climate, now)
         if self.mic is not None:
             self.timed('i2s_collect', self.poll_mic, now)
-        if time.ticks_diff(now, self.next_poll) >= 0:
+        if self.poll_ms and time.ticks_diff(now, self.next_poll) >= 0:
             self.next_poll = time.ticks_add(now, self.poll_ms)
             if self.enabled:
                 self.timed('inputs', self.poll_sensors, now)
@@ -319,8 +336,10 @@ class SensorLab:
         # Reserve and prime the camera before Wi-Fi. Start continuous captures
         # after the station has an address to leave the initial join time to Wi-Fi.
         if (self.camera is not None and self.web.ip and not self.pause and
+                (PROFILE != 'video' or not self.video_stream or not self.video_stream.parts) and
                 time.ticks_diff(now, self.next_frame) >= 0):
-            self.next_frame = time.ticks_add(now, self.frame_ms)
+            interval = 250 if PROFILE in STREAM_PROFILES and self.video_stream is None else self.frame_ms
+            self.next_frame = time.ticks_add(now, interval)
             started = time.ticks_ms()
             try:
                 self.timed('camera_capture', self.camera.read_frame)
@@ -330,9 +349,15 @@ class SensorLab:
                 self.frame_time_ms = time.ticks_diff(time.ticks_ms(), started)
             except (OSError, ValueError, RuntimeError) as exc:
                 self.error('camera', exc)
+        if PROFILE in STREAM_PROFILES and self.video_stream:
+            if self.pause or not self.web.ip or not self.timed('video_stream', self.video_stream.pump,
+                    time.ticks_ms(), self.frame_count, self.web.frame_at, self.web.latest):
+                self.video_stream.close()
+                self.video_socket_waits += self.video_stream.blocked
+                self.video_stream = None
 
     def overlay(self):
-        if self.mic is not None and self.screen_ip == self.web.ip:
+        if (self.mic is not None or PROFILE in STREAM_PROFILES) and self.screen_ip == self.web.ip:
             return
         now = time.ticks_ms()
         if time.ticks_diff(now, self.next_lcd) < 0:
@@ -344,9 +369,14 @@ class SensorLab:
         if self.web.label is None:
             self.original_overlay()
             self.web.label.set_pos(4, 36)
-        text = '%s\n%s  %s\nT/RH %s\nLight %s\nXYZ %s\nA pause  B lamp' % (
-            PROFILE, self.output, self.web.ip, self.values.get('climate', '-'),
-            self.values.get('light', '-'), self.values.get('acceleration', '-'))
+        if PROFILE == 'video':
+            text = 'VIDEO ONLY\nLAN: %s' % (self.web.ip or 'connecting')
+        elif PROFILE == 'camera':
+            text = 'CAMERA MODE\nLAN: %s\nA pause  B lamp' % (self.web.ip or 'connecting')
+        else:
+            text = '%s\n%s  %s\nT/RH %s\nLight %s\nXYZ %s\nA pause  B lamp' % (
+                PROFILE, self.output, self.web.ip, self.values.get('climate', '-'),
+                self.values.get('light', '-'), self.values.get('acceleration', '-'))
         if text != self.lcd_text:
             self.web.label.set_text(text)
             self.lcd_text = text
@@ -360,8 +390,23 @@ class SensorLab:
     def route(self, client):
         method, path, headers, _ = client['parsed']
         if method == b'GET' and path == b'/sensor-lab/state':
+            board = self.web.board
+            runtime = getattr(board, 'dev_runtime', None)
+            if PROFILE == 'video':
+                waits = self.video_socket_waits + (self.video_stream.blocked if self.video_stream else 0)
+                self.web.json_response(client, '200 OK', {
+                    'status': self.status(), 'boot_mode': getattr(board, 'mode', None),
+                    'running_version': getattr(runtime, 'running_version', None), 'video_stream': True,
+                    'capture_ms': self.frame_time_ms, 'video_socket_waits': waits,
+                    'wifi_power_save_disabled': self.wifi_power_save_disabled,
+                    'video_encoder_error': self.video_encoder_error,
+                    'timing_us': self.timing})
+                return
             self.web.json_response(client, '200 OK', {
                 'status': self.status(), 'values': self.values, 'errors': self.errors,
+                'boot_mode': getattr(board, 'mode', None),
+                'running_version': getattr(runtime, 'running_version', None),
+                'video_stream': PROFILE == 'camera' and self.camera is not None,
                 'initialization_errors': self.inputs.config_errors if self.inputs else {}, 'baseline': self.baseline,
                 'events': self.events, 'output_modes': self.observed_modes,
                 'rgb': COLORS.get(self.output) if self.pixels is not None else None,
@@ -373,6 +418,16 @@ class SensorLab:
                 'timing_us': self.timing,
                 'python_free_b': gc.mem_free(), 'sample_period_ms': self.poll_ms,
                 'frame_period_ms': self.frame_ms})
+        elif method == b'GET' and path == b'/sensor-lab/video' and PROFILE in STREAM_PROFILES:
+            if self.video_stream or self.pause or not self.web.ip or not self.frame_count:
+                self.web.response(client, '503 Service Unavailable', 'text/plain', b'Video unavailable')
+                return
+            # Transfer socket ownership from the resident short-response server.
+            requested = headers.get(b'x-k10-video-format')
+            compact = PROFILE == 'video' and requested != b'rgb565'
+            self.video_stream = VideoStream(client['socket'], time.ticks_ms(), compact=compact, motion=requested != b'rgb332')
+            self.web.clients.remove(client)
+            self.next_frame = time.ticks_ms()
         elif method == b'GET' and path.startswith(b'/sensor-lab/audio/'):
             if not AUDIO_TOKEN or headers.get(b'x-k10-audio-token') != AUDIO_TOKEN.encode():
                 self.web.json_response(client, '403 Forbidden', {'error': 'Audio receiver is not authorized'})

@@ -21,7 +21,7 @@ from ota_client import Client, ROOT, build_package
 
 
 ALL_PROFILES = ('climate', 'light', 'accelerometer', 'buttons', 'controls', 'microphone',
-                'camera_stress', 'audio_camera', 'audio_camera_inputs', 'camera')
+                'camera_stress', 'audio_camera', 'audio_camera_inputs', 'camera', 'video')
 FRAME_BYTES = 160 * 120 * 2
 DURATIONS = {name: 12 for name in INPUT_GROUPS}
 DURATIONS.update(controls=22, microphone=25, camera_stress=30, camera=30, audio_camera=40, audio_camera_inputs=40)

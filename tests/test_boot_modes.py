@@ -50,6 +50,12 @@ class BootModeTests(unittest.TestCase):
         self.assertIsNone(self.take_mode(rtc))
         rtc.memory.assert_called_once_with()
 
+    def test_ota_restart_token_is_distinct_from_physical_a(self):
+        rtc = Mock()
+        rtc.memory.return_value = b'K10:development-resume'
+        self.assertEqual(self.take_mode(rtc), 'development-resume')
+        self.assertEqual(self.choose_from([(0, 1)] * 4), 'development')
+
     def test_selector_reads_the_expander_pins_without_changing_other_pin_directions(self):
         # Board mapping is A on P1.4 and B on P0.2, both active low.
         self.bus.readfrom_mem.side_effect = [bytes([0x80, 0x20]), bytes([0x04, 0x00]), bytes([0x00, 0x10])]

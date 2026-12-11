@@ -118,6 +118,8 @@ class PackageTests(unittest.TestCase):
         lab.original_route = None
         lab.enabled = ()
         lab.mic = lab.camera = None
+        lab.video_stream = None
+        lab.poll_ms = 0
         lab.media_probe = False
         lab.next_poll = 1
         with patch.object(app.time, 'ticks_diff', lambda a, b: a - b, create=True):

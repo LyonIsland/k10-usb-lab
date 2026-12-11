@@ -4,6 +4,12 @@
 
 **2026-12-08 更新**　收录 12 月 7 日晚间的实板补测、原始数据及复用脚本。
 
+**2026-12-11 更新**　原演示台新增 USB 有线视频，继续支持 A 无线部署与 B 启动。USB 演示使用板端 JPEG，默认 160×120，有线基准为 20.97 fps；横屏 240×176 为 13.04 fps，竖屏 240×320 为 9.36 fps。96×96 RGB565 的基准最快，为 24.94 fps。
+
+- [演示台启动与使用](k10-usb-lab/README.md#网页演示台) · [课堂输入开发规范](k10-usb-lab/INPUT_STANDARD.md)
+- [USB 板端程序](k10-usb-lab/device/usb_video_probe.py) · [USB 接收与协议](k10-usb-lab/usb_video.py) · [测试脚本](k10-usb-lab/validate_usb_video.py)
+- [JPEG 安装与编译](k10-usb-lab/native/k10jpeg/README.md) · [实板基准](k10-usb-lab/evidence/usb-video-20261211/benchmark-summary.json) · [Chrome 回放验证](k10-usb-lab/evidence/usb-video-20261211/console-verification.json)
+
 ## 从哪里开始
 
 | 内容 | 文件或目录 |

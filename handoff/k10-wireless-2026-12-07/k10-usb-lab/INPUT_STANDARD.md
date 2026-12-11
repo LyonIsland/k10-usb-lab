@@ -11,6 +11,8 @@
 | 环境光、遮挡 | `light`，`Inputs.light()` | LTR303 两通道换算后的估算照度。记录无遮挡、遮挡、移开和环境灯变化。应用设置启动基线与进入/退出阈值。 | 已实测遮挡触发 `dark`、移开恢复 `normal`。 |
 | 温度、湿度和教室环境 | `climate`，`Inputs.trigger_climate()` / `Inputs.climate()` | `[摄氏度, 相对湿度%]`。触发后异步等待，检查忙位、帧长度、CRC。高负载下采样和 UI 更新各自限速。 | 已通过持续读数，历史记录有一次启动忙超时。绝对精度需要外部仪表对照。 |
 | 静态图像、浏览器预览 | `camera`、`camera_stress` | `GET /frame` 返回 160×120 RGB565，每帧 38,400 字节。用移动镜头或已知图案验收新帧、亮度和字节序。 | 已验证局域网收帧和双客户端短测。浏览器取帧、板端捕获和图像识别是分别验收的能力。 |
+| 视频单独输入，板端 JPEG | `apps/jpeg_camera` | 提前安装原生模块，A 模式无线部署。局域网浏览器打开 `/jpeg`，重启按 B 启动已确认版本。 | `FRAME_QVGA` 在当前固件上输出 240×320 竖屏帧。验收须打开实拍样帧检查排列与方向。编译选项、历史帧率及内存边界见 [K10 原生 JPEG](native/k10jpeg/README.md)。 |
+| 有线视频输入 | `device/usb_video_probe.py`、`usb_video.py` | K10 停在 A/B 菜单，经原生 USB 串行口运行临时脚本。浏览器用本机服务接收 MJPEG。默认 160×120 JPEG。 | 实板基准 20.97 fps。浏览器已用实拍帧回放验证，新增启停流程待实板联调。 |
 | 双麦 PCM、电脑音量输入 | `microphone`，`StereoCapture` 和 `input_audio_receiver.py` | 16 kHz、16 位、双声道、小端 PCM。保留采集相邻间隔、板端产生块数、主机实际收块数和缺块。两声道峰值可用于音量交互候选。 | 当前实板约 91 秒收 1,410 块、零序号缺块。主机最大到达间隔 1,629 ms。适用于允许缓冲的采集，低延时验收待通过。 |
 | 口令、唤醒词 | `apps/voice_face` | 先读原生事件计数，再验证动作。B 模式先用板载识别确认口令，A 模式另测经 Wi‑Fi 回传事件的资源与延迟。 | 板载「笑脸」「苦脸」已实测。识别事件与 Wi‑Fi 同跑属于另一个组合。 |
 | 多种低带宽输入 | `controls` | 温湿度、光照、加速度、按键共享 I²C，按不同速率读取，浏览器读取一次快照。 | 已在同一场景记录四路计数和实物按键、倾斜事件。 |
@@ -53,9 +55,3 @@ python validate_sensor_lab.py --host 192.168.1.50 --profile microphone --profile
 | 多块 K10 同堂、Windows 与 macOS、路由器和电脑热点 | 每块板保存自己的地址和证据。用相同包和采样参数复测部署成功率、收到的数据速率、延迟和断开恢复。校园网络先确认终端可互访。 |
 
 修正和实测数据保存到本机 `.local/sensor-lab/`。选择默认组合之前，在 `summary.json` 核对原始结果、采集时长、持续性判断和失败原因。没有实物刺激、对应外设或对应组网条件的项目保留待验收状态。
-
-## 随附的补测证据
-
-- [双麦 90 秒资格验收](evidence/sensor-lab/20261207T232111961443/microphone/result.json)
-- [相机、双麦、Wi-Fi 的起始顺序](evidence/sensor-lab/av-diagnostics-20261207T230206870387/board-startup-trace.log) · [相机、Wi-Fi、双麦的对照](evidence/sensor-lab/av-diagnostics-20261207T230524919219/trial-window/result.json)
-- [遮光与恢复](evidence/sensor-lab/light-stimulus-20261207T231650686441/summary.json)。从目录根运行 `python validate_light_stimulus.py --host 192.168.1.50 --seconds 120`，等待板上显示 `light` 再操作。两分钟观察需要临时确认应用，结束后脚本会恢复上一版本。

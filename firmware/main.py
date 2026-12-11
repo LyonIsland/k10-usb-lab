@@ -96,7 +96,8 @@ def make_development_screen():
     return display, label
 
 
-_mode_tokens = {b'K10:development': 'development', b'K10:run': 'run'}
+_mode_tokens = {b'K10:development': 'development', b'K10:run': 'run',
+                b'K10:development-resume': 'development-resume'}
 
 
 def take_mode(rtc):
@@ -178,41 +179,66 @@ class DevelopmentBoard:
     asr_ready = False
     lab_reset_at = None
 
-    def __init__(self):
-        import network
+    def __init__(self, mode='development'):
         import project_program
-        interface = getattr(network, 'AP_IF', None)
-        if interface is None:
-            interface = network.WLAN.IF_AP
+        self.mode = mode
+        self.wifi_enabled = False
+        self.display_label = None
         self.startup_ap = None
-        ap_error = ''
-        try:
-            self.startup_ap = network.WLAN(interface)
-        except Exception as error:
-            ap_error = str(error)
         state = project_program.CameraWeb(self)
-        if self.startup_ap is None:
-            state.ap_step = 'driver_failed'
-            state.ap_error = state.describe_error(ap_error, 'AP constructor')
         setup_page = project_program.SETUP_PAGE
         is_bytes = isinstance(setup_page, bytes)
         if is_bytes:
             setup_page = setup_page.decode('utf-8')
         setup_page = setup_page.replace(
-            '<p><a href="/camera">查看摄像头</a></p>', '<p>开发模式 · 摄像头已关闭</p>').replace(
+            '<p><a href="/camera">查看摄像头</a></p>', '<p>开发模式 · 摄像头由当前应用控制</p>').replace(
             "局域网摄像头：http://'+d.ip+'/camera'", "局域网状态：http://'+d.ip+'/status'").replace(
             "address.href='http://'+d.ip+'/camera'", "address.href='http://'+d.ip+'/status'")
         project_program.SETUP_PAGE = setup_page.encode('utf-8') if is_bytes else setup_page
         self._camera_web = state
-        state.camera_error = 'Camera disabled in development mode'
+        self.default_overlay = state.overlay
+        state.overlay = self.default_overlay
+        state.camera_error = 'Camera is not enabled by the application'
         self.next_network = time.ticks_ms()
         self.overlay_enabled = False
+        self.dev_runtime = None
+        self.ota_error = None
+
+    def start_network(self):
+        self.wifi_enabled = True
+        import network
+        interface = getattr(network, 'AP_IF', None)
+        if interface is None:
+            interface = network.WLAN.IF_AP
+        state = self._camera_web
+        try:
+            self.startup_ap = network.WLAN(interface)
+            state.ap = self.startup_ap
+        except Exception as error:
+            state.ap_step = 'driver_failed'
+            state.ap_error = state.describe_error(error, 'AP constructor')
+
+    def start_ota(self, launch_app=True):
+        try:
+            from ota_runtime import Runtime
+            self.dev_runtime = Runtime(self, development=self.mode == 'development', launch_app=launch_app)
+        except Exception as error:
+            # Provisioning and USB diagnostics must still work before OTA is installed.
+            self.ota_error = str(error)
+            emit({'type': 'development_ota_unavailable', 'error': self.ota_error})
+
+    def restart_development(self):
+        token = b'K10:development'
+        if self.dev_runtime is not None and self.dev_runtime.launch_app:
+            token = b'K10:development-resume'
+        machine.RTC().memory(token)
+        machine.reset()
 
     def raise_screen_layer(self, _):
         pass
 
     def camera_start(self, _):
-        raise RuntimeError('Camera disabled in development mode')
+        raise RuntimeError('Camera is not enabled by the application')
 
     def tick(self):
         _startup_watchdog.feed()
@@ -222,17 +248,24 @@ class DevelopmentBoard:
         state = self._camera_web
         if time.ticks_diff(now, self.next_network) >= 0:
             self.next_network = time.ticks_add(now, 300)
-            state.maintain_portal(now)
-            if state.portal_ready():
-                state.poll_network(now)
-                state.maintain_lan_http(now)
+            if self.wifi_enabled:
+                state.maintain_portal(now)
+                if state.portal_ready():
+                    state.poll_network(now)
+                    state.maintain_lan_http(now)
             if self.overlay_enabled:
                 try:
-                    state.overlay()
+                    if self.mode == 'run' and (not self.dev_runtime or not self.dev_runtime.app):
+                        error = self.ota_error or (self.dev_runtime and self.dev_runtime.state.get('last_error'))
+                        self.display_label.set_text('RUN MODE\n\n' + (error or 'NO CONFIRMED APP') + '\n\nReset and press A')
+                    elif self.wifi_enabled or state.overlay is not self.default_overlay:
+                        state.overlay()
                 except Exception as error:
                     self.overlay_enabled = False
                     emit({'type': 'development_display_error', 'error': str(error)})
         state.serve(now)
+        if self.dev_runtime is not None:
+            self.dev_runtime.tick()
 
     def call(self, request):
         method = request.get('method')
@@ -244,8 +277,10 @@ class DevelopmentBoard:
         if method in ('probe', 'lab_status'):
             state = self._camera_web
             report = lab_support.status(self, False)
-            report.update(mode='development', boot='development', sensors_enabled=False)
-            report['network'].update(wifi_enabled=True, ap_ip=state.ap_ip, wifi_state=state.wifi_state,
+            report.update(mode=self.mode, boot=self.mode, sensors_enabled=False)
+            report['ota'] = {'ready': self.mode == 'development' and self.dev_runtime is not None,
+                             'error': self.ota_error}
+            report['network'].update(wifi_enabled=self.wifi_enabled, ap_ip=state.ap_ip, wifi_state=state.wifi_state,
                                      ap_error=state.ap_error, lan_error=state.lan_error,
                                      http_error=state.http_error, network_error=state.network_error)
             return report
@@ -486,21 +521,23 @@ if _selected_mode is None:
     except Exception as error:
         emit({'type': 'boot_display_error', 'error': str(error)})
     wait_for_mode()
-emit({'type': 'boot_mode', 'mode': _selected_mode})
+_mode = 'run' if _selected_mode == 'run' else 'development'
+emit({'type': 'boot_mode', 'mode': _mode})
 _boot_memory('mode_selected')
-if _selected_mode == 'development':
-    _board = DevelopmentBoard()
-    _boot_memory('development_network_created')
-    try:
-        _display, _menu = make_development_screen()
-        _board.overlay_enabled = True
-    except Exception as error:
-        emit({'type': 'development_display_error', 'error': str(error)})
-    serve_board(_board)
-else:
-    _boot_memory('before_peripherals')
-    load_peripherals()
-    _boot_memory('after_peripherals')
-    _board = ProjectBoard()
-    _boot_memory('after_application')
-    serve_board(_board)
+_board = DevelopmentBoard(_mode)
+# A physical A press opens a clean update session. OTA's internal reboot launches its trial.
+_board.start_ota(launch_app=_selected_mode != 'development')
+_boot_memory('application_runtime_ready')
+if _mode == 'development' or (_board.dev_runtime and _board.dev_runtime.needs_wifi()):
+    _board.start_network()
+_boot_memory('network_allocations_ready')
+try:
+    _display, _menu = make_development_screen()
+    _board.display_label = _menu
+    if _mode == 'run':
+        version = _board.dev_runtime and _board.dev_runtime.running_version
+        _menu.set_text('RUN MODE\n\n' + (version or 'NO CONFIRMED APP'))
+    _board.overlay_enabled = True
+except Exception as error:
+    emit({'type': 'development_display_error', 'error': str(error)})
+serve_board(_board)

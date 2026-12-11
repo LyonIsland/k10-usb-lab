@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K10 无线演示台</title>
+  <link rel="stylesheet" href="/demo.css">
+  <script src="/demo.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div>
+        <p class="brand"><strong>K10</strong> 无线演示台</p>
+        <h1>从无线部署到实时输入</h1>
+        <p class="intro-copy">按 A 进入开发模式，选择一个组合。部署确认后，重启按 B 可运行同一版本。</p>
+      </div>
+      <form id="connect" class="connect">
+        <label for="host">K10 局域网地址</label>
+        <div class="connect-row"><input id="host" placeholder="板屏 LAN 地址" autocomplete="off" required><button type="submit" class="quiet">连接</button></div>
+        <p id="connection" role="status">等待连接</p>
+      </form>
+    </header>
+
+    <nav class="transport-switch" aria-label="视频连接方式">
+      <button id="select-wifi" type="button" class="quiet" aria-pressed="true">无线演示</button>
+      <button id="select-usb" type="button" class="quiet" aria-pressed="false">USB 有线视频</button>
+    </nav>
+
+    <section id="usb-panel" class="workspace" aria-labelledby="usb-title" hidden>
+      <section>
+        <h2 id="usb-title" class="section-label">USB 有线视频</h2>
+        <p class="hint">用 USB 数据线连接 K10，按 RST 后停在 A/B 菜单。</p>
+        <label class="usb-field" for="usb-port">数据端口 <select id="usb-port"></select></label>
+        <label class="usb-field" for="usb-quality">画质
+          <select id="usb-quality">
+            <option value="motion">流畅 · 160 × 120</option>
+            <option value="detail">横屏细节 · 240 × 176</option>
+            <option value="portrait">竖屏细节 · 240 × 320</option>
+          </select>
+        </label>
+        <button id="usb-start" type="button" class="primary" disabled>开始 USB 视频</button>
+        <button id="usb-stop" type="button" class="quiet usb-stop" disabled>停止</button>
+        <p id="usb-state" class="hint" role="status">正在检查 USB 端口</p>
+      </section>
+      <section class="monitor" aria-label="有线相机画面">
+        <header class="section-row"><h2>实板画面</h2><span id="usb-stats" class="indicator"></span></header>
+        <div id="usb-placeholder" class="standby"><p>开始后显示 K10 的实时画面</p></div>
+        <img id="usb-image" alt="K10 USB 相机画面" hidden>
+      </section>
+    </section>
+
+    <div id="wifi-panel">
+    <section class="workflow" aria-label="无线部署与 B 启动">
+      <div><span class="key">A</span><div><h2>开发模式</h2><p id="a-status">等待读取</p></div></div>
+      <div><span class="key wire">Wi‑Fi</span><div><h2>应用部署</h2><p id="deployment">选择内置组合</p></div></div>
+      <div><span class="key">B</span><div><h2>运行已确认版本</h2><p id="b-status">等待读取</p></div></div>
+    </section>
+
+    <div class="workspace">
+      <section aria-labelledby="preset-title">
+        <h2 id="preset-title" class="section-label">内置组合</h2>
+        <fieldset id="presets">
+          <legend class="sr-only">选择应用</legend>
+          <label class="preset"><input type="radio" name="profile" value="controls" checked><span><strong>环境与动作</strong><small>温湿度、环境光、三轴加速度、A/B 按键</small></span></label>
+          <label class="preset"><input type="radio" name="profile" value="video"><span><strong>仅视频 · 板端 JPEG</strong><small>160 × 120 流畅档、240 × 320 清晰档</small></span></label>
+          <label class="preset"><input type="radio" name="profile" value="camera"><span><strong>相机与传感器</strong><small>160 × 120 局域网画面与低频传感器</small></span></label>
+          <label class="preset"><input type="radio" name="profile" value="microphone"><span><strong>双麦音频</strong><small>16 kHz 双声道，电脑可试听最近一段</small></span></label>
+        </fieldset>
+        <div id="jpeg-options" hidden>
+          <label for="jpeg-quality">部署画质</label>
+          <select id="jpeg-quality">
+            <option value="motion">流畅 · 160 × 120</option>
+            <option value="detail">清晰 · 240 × 320</option>
+          </select>
+        </div>
+        <button id="deploy" class="primary" type="button" disabled>无线部署所选组合</button>
+        <p id="deploy-note" class="hint">先在 K10 开机菜单按 A。部署确认后，这一版会成为 B 的启动程序。</p>
+        <details id="progress" hidden><summary>查看部署过程</summary><ol id="messages"></ol></details>
+      </section>
+
+      <section class="monitor" aria-labelledby="live-title">
+        <header class="section-row"><h2 id="live-title">实板数据</h2><span id="live-state" class="indicator">等待板端回包</span></header>
+        <div id="standby" class="standby">
+          <strong id="standby-title">等待输入</strong>
+          <p id="standby-text">部署组合后，这里显示板上回传的传感器、画面或音频。</p>
+        </div>
+        <div id="live" hidden>
+          <div class="runtime"><strong id="profile-name"></strong><span id="run-version"></span></div>
+          <figure id="video" hidden>
+            <label id="video-quality" hidden>视频画质 <select id="quality"><option value="motion">流畅 80 × 60</option><option value="detail">清晰 160 × 120</option></select></label>
+            <canvas id="frame" width="160" height="120" aria-label="K10 相机画面"></canvas>
+            <img id="jpeg-frame" alt="K10 相机画面" hidden>
+            <figcaption id="frame-feedback">正在连接相机</figcaption>
+          </figure>
+          <div id="tiles" class="tiles"></div>
+          <div id="activity" class="activity" hidden><span>板端联动</span><strong id="activity-value"></strong></div>
+          <div id="audio" class="audio" hidden>
+            <button id="listen" type="button" class="quiet" disabled>试听最近音频</button>
+            <audio id="player" controls preload="none" aria-label="K10 最近音频"></audio>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="limits" aria-labelledby="limit-title">
+      <header class="section-row"><h2 id="limit-title">目前的性能边界</h2><span class="meta">12 月 7 日 K10 实测</span></header>
+      <div class="limits-grid">
+        <article><p class="limit-kicker">连续 DMA 内存</p><p class="stat">约 2 <small>KiB</small></p><p>相机与 Wi‑Fi 就绪后，连续 DMA 余量约 2 KiB，低于双麦配置的 24 KiB 启动保护线。相机与双麦先启动时，Wi‑Fi 驱动初始化也曾失败。音视频并发尚未通过。</p></article>
+        <article><p class="limit-kicker">双麦网络到达间隔</p><p class="stat">1.629 <small>秒</small></p><p>约 91 秒收到 1,410 块，零缺块。最长到达间隔为 1.629 秒，支持缓冲采集，低延时互动仍待验证。</p></article>
+      </div>
+    </section>
+    </div>
+  </main>
+</body>
+</html>

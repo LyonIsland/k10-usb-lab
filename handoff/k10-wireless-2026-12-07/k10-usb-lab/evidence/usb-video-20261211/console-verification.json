@@ -1,0 +1,21 @@
+{
+  "test_date": "2026-12-11",
+  "test_host": "macOS Chrome",
+  "mode": "Recorded K10 JPEG frames through a replayed USB stream",
+  "preview_and_start_stop_passed": [
+    [
+      160,
+      120
+    ],
+    [
+      240,
+      176
+    ],
+    [
+      240,
+      320
+    ]
+  ],
+  "physical_usb_console_integration": "pending",
+  "board_usb_throughput_evidence": "board-30s-frames.json"
+}

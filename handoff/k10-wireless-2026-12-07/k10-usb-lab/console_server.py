@@ -2,6 +2,7 @@
 import argparse
 from collections import deque
 from datetime import datetime, timezone
+import http.client
 import ipaddress
 import json
 from pathlib import Path
@@ -269,7 +270,7 @@ def experiment_results():
     return results
 
 
-def handler(console, allowed_hosts):
+def handler(console, allowed_hosts, demo=None):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass
@@ -298,6 +299,15 @@ def handler(console, allowed_hosts):
             if not self.host_ok():
                 return self.reply(403, {'error': 'Unrecognized host'})
             path = urlsplit(self.path).path
+            if demo is not None:
+                if path == '/api/demo/usb/stream':
+                    return self.relay_usb()
+                if path == '/api/demo/video':
+                    return self.relay_video(urlsplit(self.path).query == 'quality=detail')
+                if path == '/api/demo/mjpeg':
+                    return self.relay_video(jpeg=True)
+                status, body, mime = demo.get(path)
+                return self.reply(status, body, mime)
             if path == '/api/state':
                 return self.reply(200, console.state())
             if path == '/api/experiments':
@@ -320,11 +330,90 @@ def handler(console, allowed_hosts):
                 return self.reply(200, (k10.ROOT / 'console_web' / filename).read_bytes(), mime)
             self.reply(404, {'error': 'Not found'})
 
+        def relay_usb(self):
+            from validate_jpeg_stream import MJPEG_CONTENT_TYPE
+
+            session = demo.usb.stream_session()
+            if session is None:
+                return self.reply(503, {'error': 'USB 视频未启动'})
+            self.close_connection = True
+            self.connection.settimeout(3)
+            try:
+                self.send_response(200)
+                self.send_header('Content-Type', MJPEG_CONTENT_TYPE)
+                self.send_header('Cache-Control', 'no-store')
+                self.send_header('Connection', 'close')
+                self.end_headers()
+                sequence = 0
+                while True:
+                    item = demo.usb.next_frame(session, sequence)
+                    if item is None:
+                        break
+                    sequence, frame = item
+                    self.wfile.write(b'--k10frame\r\nContent-Type: image/jpeg\r\n'
+                                     b'Content-Length: %d\r\nX-K10-Frame: %d\r\n\r\n' %
+                                     (len(frame), sequence))
+                    self.wfile.write(frame)
+                    self.wfile.write(b'\r\n')
+                self.wfile.write(b'--k10frame--\r\n')
+            except OSError:
+                pass
+
+        def relay_video(self, detail=False, jpeg=False):
+            from apps.sensor_lab.video import PAYLOAD_BYTES
+            from validate_jpeg_stream import MJPEG_CONTENT_TYPE
+            host = demo.video_host()
+            if not host:
+                return self.reply(503, {'error': '视频暂不可用'})
+            upstream = http.client.HTTPConnection(host, 80, timeout=3)
+            try:
+                try:
+                    headers = {'Connection': 'close'}
+                    if detail:
+                        headers['X-K10-Video-Format'] = 'rgb332'
+                    upstream.request('GET', '/jpeg/stream' if jpeg else '/sensor-lab/video',
+                                     headers=headers)
+                    response = upstream.getresponse()
+                except (OSError, http.client.HTTPException):
+                    return self.reply(503, {'error': '等待板端视频连接'})
+                content_type = response.getheader('Content-Type')
+                expected = (MJPEG_CONTENT_TYPE,) if jpeg else PAYLOAD_BYTES
+                if response.status != 200 or content_type not in expected:
+                    return self.reply(503, {'error': '板端暂未开始视频直播'})
+                self.close_connection = True
+                self.connection.settimeout(3)
+                self.send_response(200)
+                self.send_header('Content-Type', content_type)
+                self.send_header('Cache-Control', 'no-store')
+                self.send_header('X-Content-Type-Options', 'nosniff')
+                self.send_header('Connection', 'close')
+                self.end_headers()
+                while demo.video_host() == host:
+                    data = response.read1(32768)
+                    if not data:
+                        break
+                    self.wfile.write(data)
+            except (OSError, http.client.HTTPException):
+                pass
+            finally:
+                upstream.close()
+
         def do_POST(self):
             origin = self.headers.get('Origin')
             if (not self.host_ok() or origin != 'http://' + self.headers.get('Host', '') or
-                    self.headers.get('X-K10-Token') != console.token):
+                    self.headers.get('X-K10-Token') != (demo or console).token):
                 return self.reply(403, {'error': 'Same-origin console control required'})
+            if demo is not None:
+                try:
+                    size = int(self.headers.get('Content-Length', '0'))
+                    if not 0 < size <= 512:
+                        raise ValueError('请求长度无效')
+                    result = demo.submit(self.path, json.loads(self.rfile.read(size)))
+                    return self.reply(202, result)
+                except (TypeError, ValueError) as exc:
+                    return self.reply(400, {'error': str(exc)})
+                except RuntimeError as exc:
+                    return self.reply(409, {'error': str(exc)})
             if self.path != '/api/action':
                 return self.reply(404, {'error': 'Not found'})
             try:
@@ -356,12 +445,30 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', default='COM6')
     parser.add_argument('--http-port', type=int, default=8766)
-    parser.add_argument('--bind', default='0.0.0.0')
+    parser.add_argument('--bind')
     parser.add_argument('--paused', action='store_true')
+    parser.add_argument('--demo', action='store_true', help='Run the local Wi-Fi and USB demo')
+    parser.add_argument('--board', help='Initial K10 LAN IPv4 for --demo')
     args = parser.parse_args()
+    if args.demo:
+        from demo_console import DemoConsole
+        if args.bind not in (None, '127.0.0.1'):
+            parser.error('--demo binds to 127.0.0.1')
+        demo = DemoConsole(args.board)
+        hosts = {f'{host}:{args.http_port}' for host in ('127.0.0.1', 'localhost')}
+        with ConsoleHTTPServer(('127.0.0.1', args.http_port), handler(None, hosts, demo)) as server:
+            print(f'K10 demo: http://127.0.0.1:{args.http_port}/', flush=True)
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                pass
+            finally:
+                demo.usb.close()
+                demo.close()
+        return
     console = Console(args.port, args.paused)
     addresses = local_addresses()
-    server = ConsoleHTTPServer((args.bind, args.http_port), handler(console, {f'{h}:{args.http_port}' for h in addresses}))
+    server = ConsoleHTTPServer((args.bind or '0.0.0.0', args.http_port), handler(console, {f'{h}:{args.http_port}' for h in addresses}))
     console.worker.start()
     print('K10 console:', ', '.join(f'http://{h}:{args.http_port}' for h in sorted(addresses)), flush=True)
     try:

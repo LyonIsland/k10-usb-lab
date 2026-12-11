@@ -18,6 +18,8 @@ MAX_HEADER = 2048
 MAX_BODY = 1024
 WIFI_CONNECT_TIMEOUT_MS = 20000
 WIFI_RETRY_MS = 5000
+SCAN_COOLDOWN_MS = 8000
+MAX_SCAN_NETWORKS = 16
 FRAME_BYTES = 160 * 120 * 2
 CAPTURE_MS = 250
 MAX_CLIENTS = 2
@@ -89,7 +91,13 @@ label{display:block;margin-top:20px}input{display:block;width:100%;margin-top:8p
 button{margin-top:24px;width:100%;padding:14px;background:#d6e9ff;color:#102238;border:0;border-radius:8px;font:inherit;cursor:pointer}button:disabled{opacity:.5}
 #status{margin-top:24px;padding:16px;background:#202a37;border-radius:8px;white-space:pre-line;overflow-wrap:anywhere}
 a{color:#bedcff}small{color:#bdc9d7;line-height:1.6}#address{display:block;margin:12px 0;overflow-wrap:anywhere}[hidden]{display:none!important}
+.scan-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+.scan-head h2{font-size:16px;margin:0}.scan-head button{width:auto;margin:0;padding:8px 12px}
+#networks{list-style:none;padding:0;margin:8px 0;max-height:220px;overflow:auto}
+#networks button{margin-top:4px;padding:10px 12px;text-align:left;background:#202a37;color:#edf2f8;overflow-wrap:anywhere}
 </style><main><h1>K10 Wi-Fi 配网</h1><p>连接 K10 屏幕显示的热点后，填写要加入的 2.4GHz Wi-Fi。连接成功后保存配置；配网热点会继续开启。</p>
+<section id="scan" hidden><div class="scan-head"><h2>附近的 Wi-Fi</h2><button id="rescan" type="button">重新扫描</button></div>
+<p id="scan-status" role="status"></p><ul id="networks"></ul></section>
 <form id="form"><label for="ssid">Wi-Fi 名称</label><input id="ssid" name="ssid" required autocomplete="off" maxlength="32">
 <label for="password">Wi-Fi 密码</label><input id="password" name="password" type="password" autocomplete="new-password" maxlength="64">
 <small>无密码网络可留空。已有密码不会在网页中回显。</small><button id="submit" type="submit" disabled>连接并保存</button></form>
@@ -98,11 +106,41 @@ a{color:#bedcff}small{color:#bdc9d7;line-height:1.6}#address{display:block;margi
 </main><script>
 const form=document.getElementById('form'),ssid=document.getElementById('ssid'),password=document.getElementById('password');
 const statusBox=document.getElementById('status'),submit=document.getElementById('submit'),address=document.getElementById('address');
+const scan=document.getElementById('scan'),rescan=document.getElementById('rescan'),scanStatus=document.getElementById('scan-status'),networks=document.getElementById('networks');
 let token='',busy=false,initialized=false,polling=false;
+let autoScanned=false,requestingScan=false,displayedScan,selectedNetwork;
 async function api(path,options={}){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),8000);
  try{const r=await fetch(path,{...options,signal:ctrl.signal,cache:'no-store'});const d=await r.json();if(!r.ok)throw new Error(d.error||'请求失败');return d}
  finally{clearTimeout(timer)}
+}
+async function requestScan(){
+ if(!token||requestingScan||busy)return;
+ requestingScan=true;rescan.disabled=true;scanStatus.textContent='K10 正在扫描附近的 Wi-Fi…';
+ try{await api('/scan',{method:'POST',headers:{'X-Setup-Token':token}})}
+ catch(e){displayedScan=undefined;scanStatus.textContent='扫描请求未确认，可以重新扫描。'}
+ finally{requestingScan=false;rescan.disabled=false}
+}
+function showScan(d){
+ scan.hidden=!d.can_configure;
+ if(!token)return;
+ if(!autoScanned){autoScanned=true;if(d.scan_state==='idle')requestScan()}
+ if(requestingScan)return;
+ rescan.disabled=busy||d.scan_state==='queued';
+ const update=JSON.stringify([d.scan_state,d.networks,d.scan_error]);
+ if(update===displayedScan)return;
+ displayedScan=update;
+ networks.replaceChildren();
+ if(d.scan_state==='queued'){scanStatus.textContent='K10 正在扫描；若正在连接，会在本次连接结束后扫描。';return}
+ if(d.scan_error){scanStatus.textContent=d.scan_error;return}
+ const entries=d.networks||[];
+ scanStatus.textContent=entries.length?'点击网络名称。隐藏网络可在下方手动填写。':'K10 未扫到可选择的网络。请确认热点已开启 2.4 GHz，再重新扫描。';
+ for(const entry of entries){
+  const row=document.createElement('li'),button=document.createElement('button');
+  button.type='button';button.textContent=entry.ssid+' · '+entry.rssi+' dBm'+(entry.secure?' · 需要密码':' · 开放');
+  button.onclick=()=>{if(busy)return;selectedNetwork=entry;ssid.value=entry.ssid;password.value='';password.focus()};
+  row.append(button);networks.append(row);
+ }
 }
 function show(d){
  token=d.token||'';submit.disabled=busy||!token;
@@ -110,6 +148,10 @@ function show(d){
  const names={unconfigured:'等待填写 Wi-Fi 信息',queued:'已收到配置，准备连接',connecting:'正在连接 Wi-Fi…',retry:'连接未成功，将自动重试',connected:'Wi-Fi 已连接'};
  let message=names[d.wifi_state]||'正在准备配网';
  if(d.network_error)message+='\n'+d.network_error;
+ if(d.wifi_state==='retry'&&d.wifi_status===201){
+  const match=(d.networks||[]).find(entry=>entry.ssid===d.ssid);
+  message+=match?'\nK10 扫描到了这个热点，但连接没有完成。请确认密码和热点安全模式。':'\n请重新扫描，确认热点已开启 2.4 GHz。';
+ }
  if(d.wifi_state==='connected')message+='\n'+(d.saved?'配置已保存，重启后自动连接。':'配置尚未保存。');
  if(d.storage_error)message+='\n'+d.storage_error;
  if(d.lan_error)message+='\n局域网页面暂不可用，请继续使用热点地址。';
@@ -117,6 +159,7 @@ function show(d){
  statusBox.textContent=message;
  address.hidden=!d.ip;
  if(d.ip){address.textContent='局域网摄像头：http://'+d.ip+'/camera';address.href='http://'+d.ip+'/camera'}
+ showScan(d);
 }
 async function poll(){
  if(polling||busy||document.hidden)return;polling=true;
@@ -124,6 +167,9 @@ async function poll(){
 }
 form.onsubmit=async e=>{
  e.preventDefault();if(busy||!token)return;
+ if(selectedNetwork&&selectedNetwork.ssid===ssid.value&&selectedNetwork.secure&&!password.value){
+  alert('这个 Wi-Fi 需要密码。请输入手机热点或路由器的 Wi-Fi 密码。');password.focus();return;
+ }
  const n=new TextEncoder().encode(ssid.value).length,k=new TextEncoder().encode(password.value).length;
  if(n<1||n>32){statusBox.textContent='Wi-Fi 名称须为 1–32 字节。';return}
  if(k!==0&&!(k>=8&&k<=63)&&!(/^[0-9a-fA-F]{64}$/.test(password.value))){statusBox.textContent='密码须为 8–63 字节，或 64 位十六进制密钥；开放网络留空。';return}
@@ -132,6 +178,8 @@ form.onsubmit=async e=>{
  catch(e){statusBox.textContent='提交未确认：'+e.message+'。请查看下方设备状态，必要时重新提交。'}
  finally{busy=false;submit.disabled=!token;poll()}
 };
+ssid.oninput=()=>{selectedNetwork=undefined};
+rescan.onclick=requestScan;
 poll();setInterval(poll,1500);document.addEventListener('visibilitychange',poll);
 </script></html>'''.encode('utf-8')
 
@@ -149,6 +197,34 @@ def validate_credentials(value):
     if size != 0 and not 8 <= size <= 63 and not is_hex:
         raise ValueError('密码须为 8–63 字节；开放网络留空')
     return {'ssid': ssid, 'password': password}
+
+
+def visible_networks(records, own_ssid):
+    """Keep the strongest distinct SSIDs. Limit the list and omit BSSIDs."""
+    networks = []
+    for ssid, _, channel, rssi, security, hidden in records:
+        if hidden or not ssid or not 1 <= channel <= 14:
+            continue
+        try:
+            name = ssid.decode('utf-8') if isinstance(ssid, bytes) else ssid
+        except ValueError:
+            continue
+        if not name or len(ssid) > 32 or '\x00' in name or name == own_ssid:
+            continue
+        for existing in networks:
+            if existing['ssid'] == name:
+                if rssi > existing['rssi']:
+                    existing.update(channel=channel, rssi=rssi, secure=security != 0)
+                break
+        else:
+            if len(networks) == MAX_SCAN_NETWORKS:
+                weakest = min(networks, key=lambda entry: entry['rssi'])
+                if rssi <= weakest['rssi']:
+                    continue
+                networks.remove(weakest)
+            networks.append({'ssid': name, 'channel': channel, 'rssi': rssi, 'secure': security != 0})
+    networks.sort(key=lambda entry: -entry['rssi'])
+    return networks
 
 
 def read_config(path=CONFIG_PATH):
@@ -347,6 +423,10 @@ class CameraWeb:
         self.ssid = self.credentials['ssid'] if self.credentials else ''
         self.wifi_state = 'queued' if self.credentials else 'unconfigured'
         self.wifi_status = None
+        self.scan_queued_at = None
+        self.scan_completed_at = None
+        self.scan_networks = []
+        self.scan_error = ''
         self.network_stage = 'init'
         self.wifi_started = self.last_capture
         self.last_http_try = None
@@ -506,16 +586,47 @@ class CameraWeb:
             self.ap_step = 'ready'
             self.ap_stage = 'AP ready'
 
+    def station(self):
+        if self.wlan is None:
+            import network
+            interface = getattr(network, 'STA_IF', None)
+            if interface is None:
+                interface = network.WLAN.IF_STA
+            self.wlan = network.WLAN(interface)
+        self.network_stage = 'activate'
+        if not self.wlan.active():
+            self.wlan.active(True)
+        return self.wlan
+
+    def queue_scan(self, now):
+        if self.scan_queued_at is None and (self.scan_completed_at is None or
+                time.ticks_diff(now, self.scan_completed_at) >= SCAN_COOLDOWN_MS):
+            self.scan_queued_at = now
+            self.scan_error = ''
+
+    def scan_if_due(self, now):
+        if (self.scan_queued_at is None or time.ticks_diff(now, self.scan_queued_at) < 300 or
+                self.wifi_state in ('queued', 'connecting')):
+            return
+        # Yield time for the HTTP acknowledgement before the synchronous radio scan.
+        previous_stage = self.network_stage
+        try:
+            self.scan_networks = visible_networks(self.station().scan(), self.ap_ssid)
+        except Exception as error:
+            self.scan_networks = []
+            self.scan_error = 'K10 无法扫描附近的 Wi-Fi，可重新扫描或手动输入。'
+            print('K10_WIFI_SCAN_ERROR:', self.describe_error(error, 'STA scan'))
+        finally:
+            self.network_stage = previous_stage
+            self.scan_queued_at = None
+            self.scan_completed_at = time.ticks_ms()
+
     def setup_network(self):
         if self.credentials is None:
             self.wifi_state = 'unconfigured'
             return
         self.network_stage = 'init'
-        import network
-        if self.wlan is None:
-            self.wlan = network.WLAN(network.STA_IF)
-        self.network_stage = 'activate'
-        self.wlan.active(True)
+        self.station()
         try:
             self.wlan.disconnect()
         except Exception:
@@ -659,14 +770,14 @@ class CameraWeb:
             if self.wifi_state == 'connected':
                 self.retry_network(now, 'WiFi disconnected; retrying')
             elif self.wifi_state == 'connecting':
-                status = self.wlan.status()
-                self.wifi_status = status if isinstance(status, int) else None
-                failure = _wifi_failure(status)
-                if failure:
-                    self.retry_network(now, failure)
-                elif time.ticks_diff(now, self.wifi_started) >= WIFI_CONNECT_TIMEOUT_MS:
-                    self.retry_network(now, 'Connect/IP timeout (%s)' % self.wifi_status)
-            elif self.wifi_state == 'retry' and time.ticks_diff(now, self.wifi_started) >= WIFI_RETRY_MS:
+                # ESP32 MicroPython can report the previous disconnect reason
+                # until the new attempt obtains an IP or fails again.
+                if time.ticks_diff(now, self.wifi_started) >= WIFI_CONNECT_TIMEOUT_MS:
+                    status = self.wlan.status()
+                    self.wifi_status = status if isinstance(status, int) else None
+                    self.retry_network(now, _wifi_failure(status) or 'Connect/IP timeout (%s)' % self.wifi_status)
+            elif (self.wifi_state == 'retry' and self.scan_queued_at is None and
+                    time.ticks_diff(now, self.wifi_started) >= WIFI_RETRY_MS):
                 self.setup_network()
         except Exception as error:
             self.retry_network(now, self.describe_error(error, self.network_stage))
@@ -684,7 +795,7 @@ class CameraWeb:
         self.wifi_started = time.ticks_ms()
 
     def public_status(self, can_configure):
-        return {'ssid': self.ssid, 'ip': self.ip, 'ap_ip': self.ap_ip,
+        status = {'ssid': self.ssid, 'ip': self.ip, 'ap_ip': self.ap_ip,
                 'wifi_state': self.wifi_state, 'wifi_status': self.wifi_status,
                 'network_error': self.network_error, 'saved': self.saved,
                 'lan_error': self.lan_error,
@@ -693,6 +804,11 @@ class CameraWeb:
                 'frame_ready': self.latest is not None and time.ticks_diff(time.ticks_ms(), self.frame_at) <= 1500,
                 'can_configure': can_configure,
                 'token': self.setup_token if can_configure else None}
+        if can_configure:
+            status.update(scan_state='queued' if self.scan_queued_at is not None else
+                          'done' if self.scan_completed_at is not None else 'idle',
+                          networks=self.scan_networks, scan_error=self.scan_error)
+        return status
 
     def overlay(self):
         # 独立的 LVGL 顶层文字，不把整块绘图画布盖在摄像头图像上。
@@ -771,9 +887,13 @@ class CameraWeb:
     def route(self, client):
         method, path, headers, body = client['parsed']
         can_configure = client['can_configure']
-        if method == b'POST' and path == b'/configure':
+        if method == b'POST' and path in (b'/configure', b'/scan'):
             if not can_configure or headers.get(b'x-setup-token') != self.setup_token.encode():
                 self.json_response(client, '403 Forbidden', {'error': '请连接 K10 配网热点并刷新页面。'})
+                return
+            if path == b'/scan':
+                self.queue_scan(time.ticks_ms())
+                self.json_response(client, '202 Accepted', {'accepted': True})
                 return
             if headers.get(b'content-type', b'').split(b';', 1)[0].strip().lower() != b'application/json':
                 self.json_response(client, '415 Unsupported Media Type', {'error': '请使用配网页面提交。'})
@@ -903,6 +1023,7 @@ class CameraWeb:
             except Exception as error:
                 print('K10_HTTP_ERROR:', type(error).__name__)
                 self.drop(client)
+        self.scan_if_due(now)
 
     def drop(self, client):
         _close(client['socket'])

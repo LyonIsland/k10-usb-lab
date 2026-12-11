@@ -51,8 +51,9 @@ def mac(key, message):
     if len(key) > 64:
         key = hashlib.sha256(key).digest()
     key += b'\x00' * (64 - len(key))
-    inner = hashlib.sha256(bytes(x ^ 0x36 for x in key) + message).digest()
-    return binascii.hexlify(hashlib.sha256(bytes(x ^ 0x5c for x in key) + inner).digest())
+    inner = bytes(bytearray([x ^ 0x36 for x in key]))
+    outer = bytes(bytearray([x ^ 0x5c for x in key]))
+    return binascii.hexlify(hashlib.sha256(outer + hashlib.sha256(inner + message).digest()).digest())
 
 
 def same(a, b):
@@ -94,14 +95,17 @@ def validate_manifest(manifest):
 
 
 class Runtime:
-    def __init__(self, board):
+    def __init__(self, board, development=True, launch_app=True):
         self.board = board
+        self.development = development
+        self.launch_app = launch_app
         self.web = board._camera_web
         self.original_route = self.web.route
-        with open(KEY) as source:
-            self.key = binascii.unhexlify(source.read().strip())
-        if len(self.key) != 32:
-            raise ValueError('Invalid device development key')
+        if development:
+            with open(KEY) as source:
+                self.key = binascii.unhexlify(source.read().strip())
+            if len(self.key) != 32:
+                raise ValueError('Invalid device development key')
         self.boot_id = binascii.hexlify(os.urandom(8)).decode()
         self.nonces = {}
         self.upload = None
@@ -113,23 +117,34 @@ class Runtime:
         self.app_started = time.ticks_ms()
         self.last_status = self.app_started
         self.last_tick_us = None
+        self.tick_budget_ms = 200
         self.core_hashes = {name: file_hash(name) for name in CORE}
-        for path in (ROOT, ROOT + '/a', ROOT + '/b'):
-            try:
-                os.mkdir(path)
-            except OSError:
-                pass
-            if '__init__.py' not in os.listdir(path):
-                with open(path + '/__init__.py', 'w') as out:
-                    out.write('')
+        if development:
+            for path in (ROOT, ROOT + '/a', ROOT + '/b'):
+                try:
+                    os.mkdir(path)
+                except OSError:
+                    pass
+                if '__init__.py' not in os.listdir(path):
+                    with open(path + '/__init__.py', 'w') as out:
+                        out.write('')
         self.state = read_json(STATE, {'active': None, 'previous': None, 'pending': False, 'attempted': False, 'last_error': None})
-        if self.state.get('pending') and self.state.get('attempted'):
-            self.fallback('Trial restarted before confirmation', reboot=False)
-        elif self.state.get('active') and machine.reset_cause() == machine.WDT_RESET:
-            self.fallback('Application watchdog reset', reboot=False)
-        self.load_application()
-        # Do not replace the working HTTP handler if runtime initialization fails.
-        self.web.route = self.route
+        if development:
+            if self.state.get('pending') and (self.state.get('attempted') or not launch_app):
+                self.fallback('Trial restarted before confirmation', reboot=False)
+            elif launch_app and self.state.get('active') and machine.reset_cause() == machine.WDT_RESET:
+                self.fallback('Application watchdog reset', reboot=False)
+            if launch_app:
+                self.load_application()
+            self.web.route = self.route
+        else:
+            if self.state.get('pending'):
+                # Run the confirmed version while leaving the trial state for Dev.
+                self.state.update(active=self.state.get('previous'), previous=None, pending=False)
+            self.load_application()
+
+    def needs_wifi(self):
+        return bool(self.app and getattr(self.app, 'requires_wifi', True))
 
     def slot(self, name):
         if name not in ('a', 'b'):
@@ -159,6 +174,10 @@ class Runtime:
             module = __import__('user_apps.' + slot + '.app', None, None, ['start'])
             if not callable(getattr(module, 'start', None)):
                 raise ValueError('Application must define start(board)')
+            budget = getattr(module, 'tick_budget_ms', 200)
+            if type(budget) is not int or not 200 <= budget <= 1500:
+                raise ValueError('tick_budget_ms must be an integer from 200 to 1500')
+            self.tick_budget_ms = budget
             self.app = module
             self.running_version = manifest['version']
             self.app_started = time.ticks_ms()
@@ -168,6 +187,13 @@ class Runtime:
             self.fallback(type(error).__name__ + ': ' + str(error))
 
     def fallback(self, reason, reboot=True):
+        if not self.development:
+            self.app = None
+            self.running_version = None
+            self.app_status = {}
+            self.state['last_error'] = str(reason)[:180]
+            print('K10_RUN error', self.state['last_error'])
+            return
         previous = self.state.get('previous')
         try:
             if previous:
@@ -196,6 +222,7 @@ class Runtime:
                 'running_version': self.running_version, 'healthy': self.healthy(),
                 'pending': self.state.get('pending', False), 'last_error': self.state.get('last_error'),
                 'app_ticks': self.app_ticks, 'app_tick_us': self.last_tick_us,
+                'tick_budget_ms': self.tick_budget_ms,
                 'application': self.app_status, 'upload_in_progress': bool(self.upload),
                 'limits': {'package_bytes': MAX_PACKAGE, 'file_bytes': MAX_FILE, 'chunk_bytes': 512, 'files': MAX_FILES}}
 
@@ -204,7 +231,8 @@ class Runtime:
         if self.reset_at is not None:
             elapsed = time.ticks_diff(now, self.reset_at)
             if elapsed >= 0 and (not any(c.get('parts') for c in self.web.clients) or elapsed > 3000):
-                machine.reset()
+                restart = getattr(self.board, 'restart_development', machine.reset)
+                restart()
             return
         if self.state.get('pending') and time.ticks_diff(now, self.app_started) > 60000:
             self.fallback('Trial not confirmed within 60 seconds')
@@ -217,8 +245,9 @@ class Runtime:
             if fn:
                 fn(self.board, now)
             self.last_tick_us = time.ticks_diff(time.ticks_us(), started)
-            if self.last_tick_us > 200000:
-                raise RuntimeError('Application tick exceeded 200 ms budget')
+            if self.last_tick_us > self.tick_budget_ms * 1000:
+                raise RuntimeError('Application tick took %d ms (limit %d ms)' %
+                                   (self.last_tick_us // 1000, self.tick_budget_ms))
             self.app_ticks += 1
             if time.ticks_diff(now, self.last_status) >= 1000:
                 self.last_status = now
@@ -249,7 +278,8 @@ class Runtime:
             if self.upload['manifest'] == manifest:
                 return {'upload_id': self.upload['id'], 'slot': self.upload['slot'], 'offsets': self.upload['offsets']}
             raise ValueError('Another upload is in progress; abort it first')
-        if self.running_version == manifest['version']:
+        active = self.manifest(self.state.get('active'))
+        if active and active['version'] == manifest['version']:
             raise ValueError('Use a new version identifier')
         target = 'b' if self.state.get('active') == 'a' else 'a'
         folder = self.slot(target)
@@ -320,6 +350,7 @@ class Runtime:
         save_json(STATE, self.state)
         version = upload['manifest']['version']
         self.upload = None
+        self.launch_app = True
         self.reset_at = time.ticks_add(time.ticks_ms(), 1200)
         return {'accepted': True, 'version': version}
 

@@ -12,6 +12,8 @@ import uuid
 
 ROOT = Path(__file__).resolve().parent
 KEY_FILE = ROOT / '.local/dev-key.hex'
+LINK_ERRORS = (OSError, http.client.HTTPException)
+MAX_RESPONSE_BYTES = 32768
 
 
 def build_package(folder, version):
@@ -72,16 +74,27 @@ class Client:
             headers.update({'X-Dev-Nonce': nonce, 'X-Dev-Signature': hmac.new(self.key, message, hashlib.sha256).hexdigest()})
         conn = http.client.HTTPConnection(self.host, 80, timeout=6)
         start = time.monotonic()
+        event = {'method': method, 'path': path, 'sent_bytes': len(body)}
         try:
             conn.request(method, path, body, headers)
             response = conn.getresponse()
-            value = json.loads(response.read(32768))
-            self.events.append({'method': method, 'path': path, 'status': response.status,
-                                'elapsed_ms': round((time.monotonic() - start) * 1000, 1), 'sent_bytes': len(body)})
+            event['status'] = response.status
+            data = response.read(MAX_RESPONSE_BYTES + 1)
+            if len(data) > MAX_RESPONSE_BYTES:
+                raise RuntimeError('Board response exceeds the client limit')
+            length = response.getheader('Content-Length', '')
+            if length.isdigit() and len(data) < int(length):
+                raise http.client.IncompleteRead(data, int(length) - len(data))
+            value = json.loads(data)
             if response.status != 200:
                 raise RuntimeError('%s HTTP %s: %s' % (path, response.status, value.get('error', value)))
             return value
+        except LINK_ERRORS as error:
+            event['link_error'] = type(error).__name__
+            raise
         finally:
+            event['elapsed_ms'] = round((time.monotonic() - start) * 1000, 1)
+            self.events.append(event)
             conn.close()
 
     def status(self):
@@ -89,6 +102,18 @@ class Client:
 
     def post(self, path, payload=None):
         return self.request('POST', '/dev/ota/' + path, payload or {}, signed=True)
+
+    def retry_post(self, path, payload, reconcile=None):
+        """Retry idempotent transfer requests, or consult board state before retrying."""
+        for attempt in range(3):
+            try:
+                if attempt and reconcile and reconcile(self.status()):
+                    return None
+                return self.post(path, payload)
+            except LINK_ERRORS:
+                if attempt == 2:
+                    raise
+                time.sleep(0.5 * (attempt + 1))
 
     def wait_application(self, version, previous_boot, timeout=60):
         deadline = time.monotonic() + timeout
@@ -106,12 +131,13 @@ class Client:
             time.sleep(1)
         raise TimeoutError('Application did not become healthy: %r' % last)
 
-    def deploy(self, package, progress=print):
+    def deploy(self, package, progress=print, *, trial_only=False):
         validate_package(package)
         before = self.status()
         manifest = package['manifest']
-        progress('Wi-Fi upload: ' + manifest['version'])
-        upload = self.post('begin', manifest)
+        version = manifest['version']
+        progress('Wi-Fi upload: ' + version)
+        upload = self.retry_post('begin', manifest)
         for item in manifest['files']:
             data = base64.b64decode(package['contents'][item['name']])
             resume_at = upload.get('offsets', {}).get(item['name'], 0)
@@ -120,18 +146,26 @@ class Client:
             for offset in range(resume_at, len(data), 512):
                 payload = {'upload_id': upload['upload_id'], 'name': item['name'], 'offset': offset,
                            'data': base64.b64encode(data[offset:offset + 512]).decode()}
-                ack = self.post('chunk', payload)
+                ack = self.retry_post('chunk', payload)
                 if ack['offset'] != min(offset + 512, len(data)):
                     raise RuntimeError('Unexpected chunk acknowledgment')
             progress('Verified upload bytes: %s (%d)' % (item['name'], len(data)))
-        self.post('commit', {'upload_id': upload['upload_id']})
-        trial = self.wait_application(manifest['version'], before['boot_id'])
+
+        def committed(state):
+            if state['active_version'] == version and not state['upload_in_progress']:
+                return True
+            if state['boot_id'] != before['boot_id'] or not state['upload_in_progress']:
+                raise RuntimeError(state.get('last_error') or 'Upload was lost before activation')
+            return False
+
+        self.retry_post('commit', {'upload_id': upload['upload_id']}, committed)
+        trial = self.wait_application(version, before['boot_id'])
         if trial['core_sha256'] != before['core_sha256']:
             raise RuntimeError('Resident component changed; refusing confirmation')
-        self.post('confirm', {'version': manifest['version']})
-        after = self.status()
-        if after['pending'] or after['running_version'] != manifest['version']:
-            raise RuntimeError('Confirmation did not persist')
+
+        if trial_only:
+            return {'before': before, 'after': trial}
+        after = self.confirm_trial(trial)
         result = {'transport': 'Wi-Fi HTTP only', 'host': self.host, 'version': manifest['version'],
                   'before': before, 'after': after, 'resident_unchanged': True, 'events': self.events}
         folder = ROOT / '.local/ota-runs'
@@ -140,6 +174,21 @@ class Client:
         evidence.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf8')
         progress('Confirmed application: ' + manifest['version'] + '; evidence: ' + str(evidence))
         return result
+
+    def confirm_trial(self, trial):
+        version = trial['running_version']
+
+        def confirmed(state):
+            if (state['running_version'] != version or state['boot_id'] != trial['boot_id'] or
+                    state['core_sha256'] != trial['core_sha256']):
+                raise RuntimeError(state.get('last_error') or 'Trial changed before confirmation')
+            return not state['pending']
+
+        self.retry_post('confirm', {'version': version}, confirmed)
+        after = self.status()
+        if not confirmed(after):
+            raise RuntimeError('Confirmation did not persist')
+        return after
 
     def rollback(self):
         before = self.status()
